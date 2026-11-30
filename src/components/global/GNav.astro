@@ -2,7 +2,7 @@
 /** G | Nav W › nav G | Nav (wf-template conventions.md §1). */
 import { site } from '@/data/site';
 import Button from '@/components/ui/Button.astro';
-import LogoMark from '@/assets/icons/logo-mark.svg';
+import LogoMark from '@/assets/icons/logo.svg';
 import Plus from '@/assets/icons/plus.svg';
 ---
 <div class="g-nav-w" data-component="G | Nav W" data-nav>
@@ -19,7 +19,7 @@ import Plus from '@/assets/icons/plus.svg';
 
 <style>
   .nav { position: relative; display: flex; align-items: center; justify-content: space-between; }
-  .nav-logo :global(svg) { width: 2.125em; height: 2.0625em; }
+  .nav-logo :global(svg) { display: block; width: 7.25em; height: 2.0625em; }   /* full logo, 116 × 33 */
   .nav-menu { position: absolute; left:50%; transform: translateX(-50%); display: flex; gap:3em; }
   .nav-link { display: flex; align-items: center; gap:0.5714em; font-size: 0.875em; line-height: 1; letter-spacing: 0.005em; }
   .nav-link-icon { width: 1em; height: 1em; }

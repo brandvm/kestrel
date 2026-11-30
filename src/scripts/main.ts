@@ -9,6 +9,8 @@ import { initNavState } from './modules/nav-state';
 import { initFeaturesStory } from './modules/features-story';
 import { initReveal } from './modules/reveal';
 import { initArcTransition } from './modules/arc-transition';
+import { initDemoStory } from './modules/demo-story';
+import { initAudienceVisuals } from './modules/audience-visuals';
 import { initFeaturePills } from './modules/feature-pills';
 import { initPerspectiveHover } from './modules/perspective-hover';
 
@@ -38,6 +40,8 @@ function boot() {
   run('feature-pills', initFeaturePills);
   run('perspective-hover', initPerspectiveHover);
   run('arc-transition', initArcTransition);
+  run('demo-story', initDemoStory);
+  run('audience-visuals', initAudienceVisuals);
   // Add project feature initializers here: run('<name>', init<Name>);
 }
 

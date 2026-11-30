@@ -1,5 +1,5 @@
 // Scroll reveals (requested: site-wide, consistent with the features line reveal).
-//   data-reveal="lines"   headings / short copy: masked lines slide up (same as the features copy)
+//   data-reveal="lines"   titles: progressive blur — words sharpen and fade in one after another, rising SHIFT
 //   data-reveal           anything else: fade in while rising SHIFT (8px)
 //   data-reveal-group     on a parent: its [data-reveal] children stagger together
 // Plays once when the element's top passes 85% of the viewport. Off for reduced motion (content just shows).
@@ -25,9 +25,11 @@ export function initReveal() {
     list.forEach((el, i) => {
       const at = i * STAGGER;
       if (el.dataset.reveal === 'lines') {
-        const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'text-line', autoSplit: true });
+        const split = SplitText.create(el, { type: 'words', wordsClass: 'text-word' });
         gsap.set(el, { autoAlpha: 1 });
-        tl.fromTo(split.lines, { yPercent: 110 }, { yPercent: 0, duration: DURATION, ease: EASE_OUT, stagger: STAGGER }, at);
+        tl.fromTo(split.words,
+          { autoAlpha: 0, y: SHIFT, filter: 'blur(0.4em)' },
+          { autoAlpha: 1, y: 0, filter: 'blur(0em)', duration: DURATION * 1.25, ease: EASE_OUT, stagger: STAGGER * 0.75, clearProps: 'filter' }, at);
       } else {
         tl.fromTo(el, { autoAlpha: 0, y: SHIFT }, { autoAlpha: 1, y: 0, duration: DURATION, ease: EASE_OUT }, at);
       }

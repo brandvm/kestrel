@@ -6,13 +6,14 @@
 import Button from '@/components/ui/Button.astro';
 import Dashboard from '@/components/dashboard/Dashboard.astro';
 import { story } from '@/data/story';
+import Wordmark from '@/assets/icons/wordmark.svg';
 import ArrowDown from '@/assets/icons/arrow-down-double.svg';
 ---
 <section class="section is-hero home-hero" id="top" aria-labelledby="home-hero-title">
   <div class="s-wrapper home-hero-wrapper">
     <div class="home-hero-title" data-track="title">
       <p class="label-text text-accent home-hero-eyebrow">{story.hero.eyebrow}</p>
-      <h1 class="d0 home-hero-wordmark" id="home-hero-title">{story.hero.wordmark}</h1>
+      <h1 class="d0 home-hero-wordmark" id="home-hero-title"><span class="sr-only">{story.hero.wordmark}</span><Wordmark class="home-hero-wordmark-svg" aria-hidden="true" /></h1>
       <p class="body-s text-center home-hero-intro">{story.hero.body}</p>
     </div>
 
@@ -34,9 +35,10 @@ import ArrowDown from '@/assets/icons/arrow-down-double.svg';
   .home-hero-title { position: absolute; inset: 0 0 auto; height: 32em; pointer-events: none; will-change: transform, opacity; }
   .home-hero-eyebrow { position: absolute; left: 50%; top: 8.5714em; translate: -50% 0; white-space: nowrap; }       /* 120px: 24px above the wordmark caps */
   .home-hero-wordmark { position: absolute; left: 50%; top: 0.7em; translate: -50% 0; white-space: nowrap; }          /* 140px: Figma 120 + the leading removed by line-height 1 */
+  .home-hero-wordmark-svg { display: block; width: auto; height: 0.74em; }   /* wordmark SVG at the cap height of the old type */
   .home-hero-intro { position: absolute; left: 50%; top: 25.7143em; translate: -50% 0; width: 24.5714em; }            /* 360px · 344px wide */
 
-  .home-hero-dashboard { position: absolute; left: 50%; top: 29.25em; translate: -50% 0; transform-origin: 50% 0; will-change: transform, opacity; } /* 468px */
+  .home-hero-dashboard { position: absolute; left: 50%; top: 29.25em; translate: -50% 0; transform-origin: 50% 0; will-change: transform, opacity; z-index: 3; } /* 468px · above the front hills so it stays visible */
   .home-hero-cta { position: absolute; left: 50%; bottom: 1em; translate: -50% 0; z-index: 10; will-change: transform, opacity; }                    /* 16px */
 
 </style>

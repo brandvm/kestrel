@@ -10,8 +10,9 @@ import { site } from '@/data/site';
 import GNav from '@/components/global/GNav.astro';
 import GFooter from '@/components/global/GFooter.astro';
 
-interface Props { title?: string; description?: string; namespace?: string }
-const { title = site.title, description = site.description, namespace = 'home' } = Astro.props;
+/** footer: false when the page renders the footer itself (home: inside the #demo window). */
+interface Props { title?: string; description?: string; namespace?: string; footer?: boolean }
+const { title = site.title, description = site.description, namespace = 'home', footer = true } = Astro.props;
 ---
 <!doctype html>
 <html lang="en" class="is-loading">
@@ -33,7 +34,7 @@ const { title = site.title, description = site.description, namespace = 'home' }
         <main class="g-main" id="main">
           <slot />
         </main>
-        <GFooter />
+        {footer && <GFooter />}
       </div>
     </div>
     <!-- Film grain (Osmo "Film Grain Effect", SVG variant): fixed texture over the whole page. -->

@@ -18,10 +18,10 @@ export const solutions = {
   body: 'Pick who you are. Each team gets the same live scores and alerts, tuned to the questions it has to answer.',
   cover: { label: 'One risk view', stat: '4 teams', note: 'Open a pill to see how each one uses Kestrel.' },
   items: [
-    { label: 'Hedge funds', body: 'Catch crowded trades early.', detail: 'Volatility and concentration alerts fire before positions hit their limits, so you can trim on your terms.', image: 'images/features/risk.jpg', chip: 'NVDA · 72 / 100' },
-    { label: 'Asset managers', body: 'Watch every fund at once.', detail: 'Sector roll-ups show where pressure is building across mandates, with the holdings driving it.', image: 'images/features/alerts.jpg', chip: '7 active alerts' },
-    { label: 'Family offices', body: 'Explain risk in plain words.', detail: 'Every score comes with a reason you can read out in a review meeting, no quant team needed.', image: 'images/features/insights.jpg', chip: 'Why did my score go up?' },
-    { label: 'Banks', body: 'Prove the process.', detail: 'Every signal, score and alert is logged, so you can show what you knew and when you knew it.', image: 'landscape', chip: 'Audit trail · 24/7' },
+    { label: 'Hedge funds', body: 'Catch crowded trades early.', detail: 'Volatility and concentration alerts fire before positions hit their limits, so you can trim on your terms.', audience: 'hedge' as const },
+    { label: 'Asset managers', body: 'Watch every fund at once.', detail: 'Sector roll-ups show where pressure is building across mandates, with the holdings driving it.', audience: 'asset' as const },
+    { label: 'Family offices', body: 'Explain risk in plain words.', detail: 'Every score comes with a reason you can read out in a review meeting, no quant team needed.', audience: 'family' as const },
+    { label: 'Banks', body: 'Prove the process.', detail: 'Every signal, score and alert is logged, so you can show what you knew and when you knew it.', audience: 'banks' as const },
   ],
 };
 
@@ -37,16 +37,10 @@ export const company = {
 };
 
 export const demo = {
-  eyebrow: 'BOOK A DEMO',
-  title: 'See Kestrel on your own portfolio.',
-  body: 'Tell us a little about your firm and we will set up a 30-minute walkthrough with your holdings.',
-  fields: [
-    { id: 'demo-name', label: 'Name', type: 'text', autocomplete: 'name' },
-    { id: 'demo-email', label: 'Work email', type: 'email', autocomplete: 'email' },
-    { id: 'demo-firm', label: 'Firm', type: 'text', autocomplete: 'organization' },
-  ],
-  submit: 'Request a demo',
-  sent: 'Thanks — we will be in touch within one business day.',
+  eyebrow: 'GET FREE DEMO',
+  title: 'Stay one move ahead.',
+  body: "Book a live demo. We'll connect a sample of your holdings, show your risk score and walk you through the alerts Kestrel would send today.",
+  cta: { label: 'Get my risk check', href: 'mailto:hello@kestrel.ai?subject=Kestrel%20risk%20check' },
 };
 
 /** #features — "What you get" (Figma 31:2463). One pinned visual, three items scrubbed by scroll. */

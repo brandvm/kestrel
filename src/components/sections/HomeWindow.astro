@@ -18,6 +18,13 @@ import { Image } from 'astro:assets';
 import landscape from '@/assets/images/landscape.webp';
 import hillsFront from '@/assets/images/hills-front.png'; // transparent sky (alpha baked from the white original)
 import haze from '@/assets/images/haze.png';
+// Market markers that pin to the ground as the scan line passes (x, y = ring position, % of the window).
+const markers = [
+  { label: 'OIL  −3.1%', x: 23.5, y: 76.5, dot: '#c98a6a' },
+  { label: '10Y  4.31%', x: 36, y: 81, dot: '#8e6e6e' },
+  { label: 'NVDA ▲ 2.4%', x: 69, y: 79, dot: '#b5574b' },
+  { label: 'EU HY +18bp', x: 82, y: 88, dot: '#c98a6a' },
+];
 ---
 <div class="home-pin" data-story>
   <div class="home-pin-sticky">
@@ -26,6 +33,17 @@ import haze from '@/assets/images/haze.png';
         <div class="home-window-layer is-back" data-track="landscape">
           <Image class="home-window-media" data-parallax="12" src={landscape} alt="" width={1672} height={941} loading="eager" quality={88} />
           <canvas class="home-window-clouds" data-ascii-clouds data-parallax="12"></canvas>
+          <!-- Surface scan between frames 11 and 12 (Figma 56:6503): scripts/modules/surface-scan.ts -->
+          <div class="home-window-scan" data-scan>
+            <canvas class="home-window-scan-canvas" data-scan-canvas></canvas>
+            {markers.map((m) => (
+              <div class="scan-marker" data-scan-marker style={`--x: ${m.x}%; --y: ${m.y}%`}>
+                <span class="scan-marker-pill"><i style={`background-color: ${m.dot}`}></i>{m.label}</span>
+                <span class="scan-marker-stem"></span>
+                <span class="scan-marker-ring"></span>
+              </div>
+            ))}
+          </div>
         </div>
         <canvas class="home-window-bird" data-bird></canvas>
       </div>
@@ -40,6 +58,8 @@ import haze from '@/assets/images/haze.png';
           <Image class="home-window-media" data-parallax="-50" data-parallax-end="0.26" src={haze} alt="" width={1790} height={252} />
         </div>
       </div>
+      <!-- Progressive blur along the bottom edge: each layer blurs more and covers less. -->
+      <div class="home-window-pblur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <slot name="over" />
     </div>
   </div>
@@ -79,6 +99,32 @@ import haze from '@/assets/images/haze.png';
   .home-window-haze { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
   /* ASCII clouds sit on the sky and move with it (zoom + parallax). scripts/modules/ascii-clouds.ts */
   .home-window-clouds { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+  /* Surface scan overlay: rides the back layer, so it zooms with the hills. */
+  .home-window-scan { position: absolute; inset: 0; pointer-events: none; }
+  .home-window-scan-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .scan-marker {
+    position: absolute; left: var(--x); top: var(--y); display: flex; flex-direction: column; align-items: center;
+    translate: 0 0; transform: translate(-50%, -100%); opacity: 0;
+    transition: opacity var(--_motion---duration) var(--_motion---ease-out);
+  }
+  .scan-marker.is-on { opacity: 1; }
+  .scan-marker-pill {
+    display: inline-flex; align-items: center; gap: 0.5em; padding: 0.25em 0.5em; border-radius: 999em;
+    background-color: #fffaf6d9; -webkit-backdrop-filter: blur(0.5em); backdrop-filter: blur(0.5em);
+    box-shadow: 0 0.5em 1.5em #45272414; white-space: pre;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.5em; color: var(--_colors---brand--ink);
+    translate: 0 var(--_motion---shift); transition: translate var(--_motion---duration) var(--_motion---ease-out);
+  }
+  .scan-marker.is-on .scan-marker-pill { translate: 0 0; }
+  .scan-marker-pill i { width: 0.5em; height: 0.5em; border-radius: 50%; }
+  .scan-marker-stem { width: 1px; height: 1.25em; background: linear-gradient(#fffaf6e6, #fffaf633); }
+  .scan-marker-ring { width: 1em; height: 0.375em; border: 1px solid #fffaf6; border-radius: 50%; margin-top: -0.25em; box-shadow: 0 0 0.75em #ffffffaa; }
+  .home-window-pblur { position: absolute; inset: auto 0 0; height: 30%; z-index: 4; pointer-events: none; }
+  .home-window-pblur i { position: absolute; inset: 0; }
+  .home-window-pblur i:nth-child(1) { backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px); mask: linear-gradient(transparent 0%, #000 30%); -webkit-mask: linear-gradient(transparent 0%, #000 30%); }
+  .home-window-pblur i:nth-child(2) { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask: linear-gradient(transparent 25%, #000 55%); -webkit-mask: linear-gradient(transparent 25%, #000 55%); }
+  .home-window-pblur i:nth-child(3) { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); mask: linear-gradient(transparent 50%, #000 80%); -webkit-mask: linear-gradient(transparent 50%, #000 80%); }
+  .home-window-pblur i:nth-child(4) { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); mask: linear-gradient(transparent 75%, #000 100%); -webkit-mask: linear-gradient(transparent 75%, #000 100%); }
   .home-window-bird { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 </style>

@@ -93,9 +93,6 @@ const n = features.items.length;
 
         <!-- Copy -->
         <div class="home-features-copy">
-          <ol class="home-features-index" aria-hidden="true">
-            {features.items.map((_, i) => <li class="home-features-tick" data-features-tick>{String(i + 1).padStart(2, '0')}</li>)}
-          </ol>
           <div class="home-features-texts">
             {features.items.map((it) => (
               <article class="home-features-text" data-features-text>
@@ -118,10 +115,10 @@ const n = features.items.length;
 
 <style>
   /* Tucks under the hero card as it shrinks at the end of the story (window bottom ≈ 29em from the top). */
-  .section.home-features { z-index: 0; margin-top: calc(29em - 100svh); padding-top: 4.75em; }
+  .section.home-features { z-index: 0; margin-top: calc(29em - 100svh); padding-top: 9em; }   /* extra air under the closing window (Figma 58:6910) */
   .home-features-wrapper { gap: 4em; }
   /* Only the last screen: the arc rises over the final item as the pin releases. Taller section → higher curve value. */
-  .home-features-arc { color: var(--_colors-semantic---background--surface); height: 100svh; }
+  .home-features-arc { color: var(--_colors-semantic---background--surface); height: 45svh; }   /* was 100svh: a full blank screen */
   .home-features-head { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 1.5em; text-align: center; }
 
   /* Pin: one screen per item; the sticky stage holds still while the timeline scrubs. */
@@ -150,6 +147,12 @@ const n = features.items.length;
   }
   .home-features-ui { position: absolute; inset: 0; }
   .home-features-ui:not(.is-risk) { opacity: 0; visibility: hidden; }
+  /* Requested: the cards float gently in place (6px), each on its own beat. uses transform: the cards position themselves with `translate`, and GSAP moves the wrapper. */
+  .home-features-ui > :global(.fc) { animation: fc-float 6s var(--_motion---ease-in-out) infinite alternate; }
+  .home-features-ui > :global(.fc:nth-child(2)) { animation-duration: 7s; animation-delay: -2.5s; }
+  .home-features-ui > :global(.fc:nth-child(3)) { animation-duration: 8s; animation-delay: -4s; }
+  @keyframes fc-float { from { transform: translateY(-0.1875em); } to { transform: translateY(0.1875em); } }
+  @media (prefers-reduced-motion: reduce) { .home-features-ui > :global(.fc) { animation: none; } }
 
   /* Cards — frosted white, from the Figma Feature UI frames (rounded to the 4px grid) */
   .fc {

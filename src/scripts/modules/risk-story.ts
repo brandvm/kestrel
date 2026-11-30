@@ -1,6 +1,7 @@
 // The Kestrel scroll story: sticky stage + crystal hummingbird.
 // No-ops when the story section isn't on the page.
 import { initScrollStory, birdAt } from '../story/scroll-story';
+import { initSurfaceScan } from './surface-scan';
 
 export function initRiskStory() {
   const root = document.querySelector<HTMLElement>('[data-story]');
@@ -9,7 +10,8 @@ export function initRiskStory() {
   let bird: import('../bird/bird-scene').BirdScene | null = null;
   let progress = 0;
 
-  initScrollStory(root, (p) => { progress = p; bird?.setState(birdAt(p)); });
+  const scan = initSurfaceScan();
+  initScrollStory(root, (p) => { progress = p; bird?.setState(birdAt(p)); scan?.set(p); });
   if (!canvas) return;
 
   // Three.js loads after first paint so the hero text and images come first.

@@ -1,84 +1,49 @@
 ---
-/** #demo — request a demo. Concept form: it validates and confirms on the page, nothing is sent. */
+/** #demo — Figma 56:6204 → 56:6170, then the footer. One pinned window over the hero's landscape and ASCII sky:
+ *  1. the copy lifts and the crystal bird rises in (Figma frames 33 → 32);
+ *  2. the copy and bird blur away and the footer content resolves from a blur in the same window.
+ *  Scrubbed by scripts/modules/demo-story.ts. Figma px ÷ 14 = em (1440 frame). */
+import { Image } from 'astro:assets';
 import Button from '@/components/ui/Button.astro';
+import GFooter from '@/components/global/GFooter.astro';
+import landscape from '@/assets/images/landscape.webp';
 import { demo } from '@/data/sections';
 ---
-<section class="section home-demo" id="demo" aria-labelledby="demo-title">
-  <div class="s-wrapper home-demo-wrapper">
-    <div class="home-demo-card">
-      <img class="home-demo-plate" src="images/features/insights.jpg" alt="" loading="lazy" />
-      <div class="home-demo-text" data-reveal-group>
-        <p class="label-text text-accent" data-reveal>{demo.eyebrow}</p>
-        <h2 class="d2 text-balance" id="demo-title" data-reveal="lines">{demo.title}</h2>
-        <p class="body-s home-demo-body" data-reveal>{demo.body}</p>
-        <ul class="home-demo-proof" data-reveal>
-          <li><i></i>30-minute walkthrough</li>
-          <li><i></i>Your own holdings, scored live</li>
-          <li><i></i>No commitment</li>
-        </ul>
+<section class="home-demo" id="demo" aria-labelledby="demo-title" data-demo>
+  <div class="home-demo-sticky">
+    <div class="home-demo-window" data-demo-window>
+      <div class="home-demo-sky" data-demo-sky aria-hidden="true">
+        <Image class="home-demo-img" src={landscape} alt="" width={1672} height={941} loading="lazy" quality={88} />
+        <canvas class="home-demo-clouds" data-ascii-clouds></canvas>
       </div>
-      <form class="home-demo-form" data-demo-form novalidate data-reveal>
-        <p class="home-demo-form-title">Request a demo</p>
-        {demo.fields.map((f) => (
-          <label class="home-demo-field" for={f.id}>
-            <span class="home-demo-label">{f.label}</span>
-            <input class="home-demo-input" id={f.id} name={f.id} type={f.type} autocomplete={f.autocomplete} required />
-          </label>
-        ))}
-        <Button type="submit" size="large" class="home-demo-submit">{demo.submit}</Button>
-        <p class="home-demo-status" role="status" data-demo-status></p>
-      </form>
+      <!-- The hero's 3D crystal hummingbird (scripts/bird/bird-scene.ts), flown by demo-story.ts. -->
+      <canvas class="home-demo-bird" data-demo-bird aria-hidden="true"></canvas>
+      <div class="home-demo-copy" data-demo-copy>
+        <p class="label-text text-accent">{demo.eyebrow}</p>
+        <h2 class="home-demo-title" id="demo-title" data-reveal="lines">{demo.title}</h2>
+        <p class="body-s home-demo-body">{demo.body}</p>
+        <Button href={demo.cta.href}>{demo.cta.label}</Button>
+      </div>
+      <GFooter embedded />
     </div>
   </div>
 </section>
 
-<script>
-  import { demo } from '@/data/sections';
-  const form = document.querySelector<HTMLFormElement>('[data-demo-form]');
-  const status = document.querySelector<HTMLElement>('[data-demo-status]');
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    if (status) status.textContent = demo.sent;
-    form.reset();
-  });
-</script>
-
 <style>
-  .section.home-demo { padding-top: 0; }
-  .home-demo-card {
-    position: relative; isolation: isolate; align-self: stretch; overflow: hidden;
-    display: grid; grid-template-columns: 1fr 30em; gap: 4em; align-items: center;
-    padding: 5em; border-radius: 2.25em;
+  .home-demo { position: relative; height: 320vh; }
+  .home-demo-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; padding: var(--_layout---window--inset); }
+  .home-demo-window { position: relative; height: 100%; overflow: clip; border-radius: var(--_radius---20); background-color: #f0dbd5; color: var(--_colors---brand--ink); }
+  /* Same sky as the hero window and the footer: landscape + interactive ASCII clouds. */
+  .home-demo-sky { position: absolute; inset: 0; transform-origin: 50% 100%; }
+  .home-demo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  .home-demo-clouds { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .home-demo-copy {
+    position: absolute; left: 50%; top: 23%; translate: -50% 0; width: 34.43em; z-index: 3;
+    display: flex; flex-direction: column; align-items: center; gap: 1.714em; text-align: center;
   }
-  .home-demo-plate { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
-  .home-demo-card::before {          /* soften the image under the copy */
-    content: ''; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(90deg, #fbf6f4e6 0%, #fbf6f499 45%, #fbf6f400 75%);
-  }
-  .home-demo-text { display: flex; flex-direction: column; gap: 1.5em; max-width: 32em; }
-  .home-demo-body { max-width: 26em; }
-  .home-demo-proof { display: flex; flex-direction: column; gap: 0.75em; margin-top: 0.5em; font-size: 0.875em; }
-  .home-demo-proof li { display: flex; align-items: center; gap: 0.75em; }
-  .home-demo-proof i { width: 0.5em; height: 0.5em; border-radius: 50%; background-color: var(--_colors---status--risk-low); }
-
-  /* Form: the frosted white card used across the site. */
-  .home-demo-form {
-    display: flex; flex-direction: column; gap: 1em; padding: 2em;
-    border-radius: 1.5em; background-color: #ffffffe6; border: 1px solid #ffffffb3;
-    -webkit-backdrop-filter: blur(1em); backdrop-filter: blur(1em);
-    box-shadow: 0 0.125em 0.25em #45272408, 0 1.5em 4em #4527241f;
-  }
-  .home-demo-form-title { margin: 0 0 0.5em; font-size: 1.5em; line-height: 1.12; letter-spacing: -0.025em; }
-  .home-demo-field { display: flex; flex-direction: column; gap: 0.5em; }
-  .home-demo-label { font-size: 0.75em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--_colors---ink-tint--ink-muted); }
-  .home-demo-input {
-    height: 3em; padding-inline: 1.25em; border: 1px solid #4527241f; border-radius: 999em;
-    background-color: var(--_colors---brand--blush-soft);
-    font: inherit; font-size: 0.875em; color: var(--_colors-semantic---text--primary);
-  }
-  .home-demo-input:focus-visible { outline: none; border-color: var(--_colors---brand--ink); background-color: #fff; }
-  .home-demo-form :global(.home-demo-submit) { margin-top: 0.5em; align-self: stretch; }
-  .home-demo-form :global(.home-demo-submit .button-color) { width: 100%; }
-  .home-demo-status { margin: 0; min-height: 1.5em; font-size: 0.875em; color: var(--_colors-semantic---text--accent); }
+  .home-demo-title { margin: 0; font-size: 5.571em; font-weight: 400; line-height: 0.9; letter-spacing: -0.04em; }
+  .home-demo-body { max-width: 32em; color: var(--_colors-semantic---text--primary); }
+  /* Smaller than the Figma 752px (requested): ~34em, still centred 15px right of the middle. */
+  .home-demo-bird { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+  .home-demo-window :global(.g-footer-w.is-embedded) { z-index: 4; }
 </style>

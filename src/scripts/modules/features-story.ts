@@ -91,8 +91,8 @@ export function initFeaturesStory() {
       const inCtas = texts[i].querySelector('[data-features-ctas]');
       tl.to(bgs[i], { opacity: 1, duration: X }, at);
 
-      tl.to(uis[i - 1], { autoAlpha: 0, y: `-${SHIFT}`, duration: H, ease: 'power1.in' }, at);
-      tl.fromTo(uis[i], { autoAlpha: 0, y: SHIFT }, { autoAlpha: 1, y: 0, duration: H, ease: 'power1.out' }, at + H);
+      tl.to(uis[i - 1], { autoAlpha: 0, y: `-${SHIFT}`, filter: 'blur(0.75em)', duration: H, ease: 'power1.in' }, at);
+      tl.fromTo(uis[i], { autoAlpha: 0, y: SHIFT, filter: 'blur(0.75em)' }, { autoAlpha: 1, y: 0, filter: 'blur(0em)', duration: H, ease: 'power1.out' }, at + H);
 
       tl.to(lines[i - 1], { yPercent: -130, duration: H * 0.8, ease: 'power2.in', stagger: H * 0.2 / Math.max(1, lines[i - 1].length - 1) }, at);
       tl.to(outCtas, { autoAlpha: 0, y: `-${SHIFT}`, duration: H * 0.6, ease: 'power1.in' }, at);

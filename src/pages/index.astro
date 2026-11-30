@@ -9,7 +9,7 @@ import HomeSolutions from '@/components/sections/HomeSolutions.astro';
 import HomeCompany from '@/components/sections/HomeCompany.astro';
 import HomeDemo from '@/components/sections/HomeDemo.astro';
 ---
-<BaseLayout namespace="home">
+<BaseLayout namespace="home" footer={false}>
   <!-- Pinned: only the Home Hero and Home Intro, inside the window cutout. -->
   <HomeWindow>
     <HomeHero />
@@ -20,5 +20,6 @@ import HomeDemo from '@/components/sections/HomeDemo.astro';
   <HomeSolutions />
   <HomePlatform />
   <HomeCompany />
+  <!-- Get Free Demo turns into the footer on scroll (the footer renders inside it). -->
   <HomeDemo />
 </BaseLayout>

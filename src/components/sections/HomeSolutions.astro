@@ -3,6 +3,7 @@
  *  Blush band; arcs in from the features section above (cover) and lifts off into company below (reveal). */
 import { Image } from 'astro:assets';
 import landscape from '@/assets/images/landscape.webp';
+import AudienceVisual from '@/components/audience/AudienceVisual.astro';
 import { solutions } from '@/data/sections';
 ---
 <section class="section home-solutions" id="solutions" aria-labelledby="solutions-title">
@@ -10,10 +11,11 @@ import { solutions } from '@/data/sections';
     <header class="home-solutions-head" data-reveal-group>
       <p class="label-text text-accent" data-reveal>{solutions.eyebrow}</p>
       <h2 class="d2 text-balance" id="solutions-title" data-reveal="lines">{solutions.title}</h2>
-      <p class="body-s text-secondary home-solutions-body" data-reveal>{solutions.body}</p>
+      <p class="body-s home-solutions-body" data-reveal>{solutions.body}</p>
     </header>
 
-    <div class="feature-pills__wrap" data-reveal data-feature-pills-init data-feature-pills-autoopen data-feature-pills-active="false" data-edit-mode="false" aria-label="Kestrel by team">
+    <div class="home-solutions-track" data-feature-pills-track>
+    <div class="feature-pills__wrap" data-reveal data-feature-pills-init data-feature-pills-autoopen data-feature-pills-scroll data-feature-pills-active="false" data-edit-mode="false" aria-label="Kestrel by team">
       <div class="feature-pills__layout">
         <div class="feature-pills__col">
           <div class="feature-pills__info-collection" data-feature-pills-collection>
@@ -28,7 +30,7 @@ import { solutions } from '@/data/sections';
                   <div class="feature-pills__item-content" data-feature-pills-content aria-hidden="true">
                     <div class="feature-pills__item-mask">
                       <div class="feature-pills__item-inner" data-feature-pills-inner>
-                        <p class="feature-pills__item-body">{s.label}. {s.body}<br /><br /><span class="feature-pills__item-body-span">{s.detail}</span></p>
+                        <p class="body-s feature-pills__item-body">{s.label}. {s.body}<br /><br /><span class="feature-pills__item-body-span">{s.detail}</span></p>
                       </div>
                     </div>
                   </div>
@@ -42,10 +44,7 @@ import { solutions } from '@/data/sections';
             <div class="feature-pills__visual-list">
               {solutions.items.map((s) => (
                 <div class="feature-pills__visual-item" data-feature-pills-visual aria-hidden="true">
-                  {s.image === 'landscape'
-                    ? <Image src={landscape} alt="" class="feature-pills__visual-img" widths={[800, 1400]} sizes="40em" />
-                    : <img src={s.image} alt="" class="feature-pills__visual-img" loading="lazy" />}
-                  <span class="feature-pills__chip">{s.chip}</span>
+                  <AudienceVisual kind={s.audience} />
                 </div>
               ))}
             </div>
@@ -60,11 +59,7 @@ import { solutions } from '@/data/sections';
           </div>
         </div>
       </div>
-      <div class="feature-pills__close">
-        <button class="feature-pills__close-button" data-feature-pills-close aria-hidden="true" aria-label="Close">
-          <span class="feature-pills__item-icon-bar"></span><span class="feature-pills__item-icon-bar is--horizontal"></span>
-        </button>
-      </div>
+    </div>
     </div>
   </div>
   <!-- Arc: blush band lifts away into the white company section. -->
@@ -72,10 +67,13 @@ import { solutions } from '@/data/sections';
 </section>
 
 <style>
-  .section.home-solutions { background-color: var(--_colors-semantic---background--surface); padding-block: 8em 10em; }
+  .section.home-solutions { background-color: var(--_colors-semantic---background--surface); padding-block: 4em 10em; }
   .home-solutions-wrapper { gap: 3em; }
   .home-solutions-head { display: flex; flex-direction: column; gap: 1em; max-width: 40em; }
   .home-solutions-body { max-width: 30em; }
+  /* Scroll-driven tabs: the box sticks in the middle of the viewport while the track scrolls past (one pill per 60vh). */
+  .home-solutions-track { align-self: stretch; height: calc(42em + 4 * 60vh); }
+  .home-solutions-track .feature-pills__wrap { position: sticky; top: calc(50vh - 21em); }
   .home-solutions-arc { color: var(--_colors-semantic---background--page); }
 
   /* Osmo Expanding Feature Pills — restyled to the Kestrel palette (blush-soft card, ink pills). */
@@ -122,8 +120,8 @@ import { solutions } from '@/data/sections';
   .feature-pills__item-content { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
   .feature-pills__item-mask { width: 100%; height: 100%; overflow: hidden; }
   .feature-pills__item-inner { display: flex; flex-direction: column; width: max-content; max-width: var(--content-item-expanded); padding: 1.5em 1.5em 2em; }
-  .feature-pills__item-body { margin: 0; font-size: 1.25em; line-height: 1.3; letter-spacing: -0.015em; }
-  .feature-pills__item-body-span { color: var(--_colors---ink-tint--ink-muted); }
+  .feature-pills__item-body { margin: 0; color: var(--_colors-semantic---text--primary); }   /* body-s, same as the earlier sections */
+  .feature-pills__item-body-span { color: inherit; }
 
   .feature-pills__close { position: absolute; top: 1.75em; right: 1.75em; z-index: 2; }
   .feature-pills__close-button {

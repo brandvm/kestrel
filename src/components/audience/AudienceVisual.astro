@@ -1,0 +1,80 @@
+---
+/** One audience visual for the Solutions pills (Figma 58:7661, each frame 798 × 798).
+ *  Photo (full-resolution original, served as responsive WebP) · soft haze strip with backdrop blur ·
+ *  the "Elements" overlay inlined as live SVG so its parts can animate (scripts/modules/audience-visuals.ts) · mono labels.
+ *  All positions are Figma px as % of 798. */
+import { Image } from 'astro:assets';
+import hedge from '@/assets/audience/hedge.png';
+import asset from '@/assets/audience/asset.png';
+import family from '@/assets/audience/family.png';
+import banks from '@/assets/audience/banks.png';
+import hazeHedge from '@/assets/audience/haze-hedge.png';
+import hazeAsset from '@/assets/audience/haze-asset.png';
+import hazeFamily from '@/assets/audience/haze-family.png';
+import hazeBanks from '@/assets/audience/haze-banks.png';
+import elHedge from '@/assets/audience/el-hedge.svg?raw';
+import elAsset from '@/assets/audience/el-asset.svg?raw';
+import elFamily from '@/assets/audience/el-family.svg?raw';
+import elBanks from '@/assets/audience/el-banks.svg?raw';
+
+type Kind = 'hedge' | 'asset' | 'family' | 'banks';
+interface Props { kind: Kind }
+const { kind } = Astro.props;
+
+const F = 798;
+const pct = (px: number) => `${(px / F) * 100}%`;
+const KINDS = {
+  hedge:  { img: hedge,  crop: { left: 0, top: 0, w: 100, h: 100 },              haze: hazeHedge,  hazeH: 588, flip: false, blur: 10.4, svg: elHedge,
+            labels: [{ text: '92%', x: 588, y: 281, data: 'count' }] },
+  asset:  { img: asset,  crop: { left: -29.33, top: -25.07, w: 150.14, h: 150.14 }, haze: hazeAsset,  hazeH: 686, flip: false, blur: 10.4, svg: elAsset, labels: [] },
+  family: { img: family, crop: { left: -21.69, top: 0, w: 133.33, h: 100 },       haze: hazeFamily, hazeH: 422, flip: false, blur: 15.4, svg: elFamily,
+            labels: [{ text: '32 / 100', x: 370, y: 122, data: 'score' }] },
+  banks:  { img: banks,  crop: { left: -6.37, top: 0.06, w: 117.94, h: 99.94 },    haze: hazeBanks,  hazeH: 490, flip: true,  blur: 15.4, svg: elBanks,
+            labels: [{ text: '01', x: 449.51, y: 468.99 }, { text: '02', x: 412.57, y: 421.71 }, { text: '03', x: 375.63, y: 374.43 }, { text: '04', x: 338.69, y: 327.15 }] },
+}[kind];
+
+// Prefix ids so four inlined SVGs never collide, and let the SVG scale with its box.
+const svg = KINDS.svg
+  .replace(/id="([^"]+)"/g, `id="${kind}-$1"`)
+  .replace(/url\(#([^)]+)\)/g, `url(#${kind}-$1)`)
+  .replace(/ width="798" height="798"/, ' width="100%" height="100%"')
+  .replace(/ style="display: block;"/, '');
+const c = KINDS.crop;
+---
+<div class="aud" data-audience={kind}>
+  <div class="aud-photo" style={`left:${c.left}%;top:${c.top}%;width:${c.w}%;height:${c.h}%`}>
+    <Image src={KINDS.img} alt="" widths={[640, 960, KINDS.img.width]} sizes="(min-width: 1000px) 40em, 90vw" quality={90} class="aud-photo-img" loading="lazy" />
+  </div>
+  <div class:list={['aud-haze', { 'is-top': KINDS.flip }]} style={`height:${pct(KINDS.hazeH)};backdrop-filter:blur(${KINDS.blur / 16}em);-webkit-backdrop-filter:blur(${KINDS.blur / 16}em)`}>
+    <Image src={KINDS.haze} alt="" class="aud-haze-img" quality={90} loading="lazy" />
+  </div>
+  <div class="aud-elements" aria-hidden="true" set:html={svg} />
+  {KINDS.labels.map((l) => (
+    <span class="aud-label" data-aud-label={l.data} style={`left:${pct(l.x)};top:${pct(l.y)}`}>{l.text}</span>
+  ))}
+</div>
+
+<style>
+  .aud { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; }
+  .aud-photo { position: absolute; }
+  .aud-photo :global(.aud-photo-img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Haze: Figma's 4346 px-wide strip, 1119 px left of the frame, 20 px below the bottom (Banks: at the top, flipped). */
+  .aud-haze {
+    position: absolute; left: -140.23%; width: 544.61%; bottom: -2.51%;
+    /* Feather the backdrop blur in from its top edge, so there is no hard line where it starts. */
+    -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%);
+  }
+  .aud-haze.is-top { top: 0; bottom: auto; transform: scaleY(-1); }
+  .aud-haze :global(.aud-haze-img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .aud-elements { position: absolute; inset: 0; }
+  .aud-elements :global(svg) { display: block; width: 100%; height: 100%; overflow: visible; }
+  /* Accent nodes the brief calls red (Figma exports them blush). */
+  .aud :global([data-aud-red]) { fill: var(--_colors---status--risk-high); fill-opacity: 0.9; }
+  /* Family offices: the brief's green arc (exported white). */
+  .aud :global(#family-Vector_74) { stroke: #b9d08f; }
+  /* Geist Mono 12px at 798 → scales with the visual. */
+  .aud-label {
+    position: absolute; font-family: ui-monospace, 'Geist Mono', 'SF Mono', Menlo, monospace;
+    font-size: max(1.5cqi, 0.625rem);   /* Figma's 12px at 798, never below 10px */ letter-spacing: 0.1em; color: #ffffffd9; white-space: nowrap; line-height: 1;
+  }
+</style>

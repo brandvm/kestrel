@@ -108,6 +108,21 @@ export function initFeaturePills() {
       });
     }
 
+    // data-feature-pills-scroll (requested): the box pins in the middle of the viewport and the tabs
+    // step through on scroll, one pill per ~60% of a screen. Clicking a pill still works.
+    const track = wrap.closest<HTMLElement>('[data-feature-pills-track]');
+    if (wrap.hasAttribute('data-feature-pills-scroll') && track) {
+      let last = -1;
+      ScrollTrigger.create({
+        trigger: track, start: () => `top+=${0} ${innerHeight / 2 - wrap.offsetHeight / 2}px`, end: () => `bottom ${innerHeight / 2 + wrap.offsetHeight / 2}px`,
+        invalidateOnRefresh: true,
+        onUpdate: (st) => {
+          const i = Math.min(items.length - 1, Math.floor(st.progress * items.length));
+          if (i !== last) { last = i; switchTo(i); }
+        },
+      });
+    }
+
     let t: number | undefined;
     addEventListener('resize', () => {
       clearTimeout(t);

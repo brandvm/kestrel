@@ -1,4 +1,5 @@
 ---
+import Wordmark from '@/assets/icons/wordmark.svg';
 /** G | Footer W › footer G | Footer — Figma 31:2632, a rounded landscape card inset 10px from the page.
  *  Parallax (scrubbed): the landscape rises into place and the wordmark drifts the other way as the footer scrolls in. */
 import { site } from '@/data/site';
@@ -6,28 +7,33 @@ import { footer } from '@/data/footer';
 import { Image } from 'astro:assets';
 import landscape from '@/assets/images/landscape.webp';
 const year = new Date().getFullYear();
+/** embedded: only the footer content, no card or sky — used inside the home #demo window,
+ *  which turns into the footer on scroll (scripts/modules/demo-story.ts). */
+interface Props { embedded?: boolean }
+const { embedded = false } = Astro.props;
+const R = embedded ? {} : { 'data-reveal': '' };
 ---
-<div class="g-footer-w" id="contact" data-component="G | Footer W">
-  <footer class="g-footer" data-parallax-root>
-    <div class="g-footer-bg" aria-hidden="true">
+<div class:list={['g-footer-w', { 'is-embedded': embedded }]} id="contact" data-component="G | Footer W" data-demo-footer={embedded ? '' : undefined}>
+  <footer class="g-footer" data-parallax-root={embedded ? undefined : ''}>
+    {!embedded && <div class="g-footer-bg" aria-hidden="true">
       <!-- Same sky as the hero window: the landscape plus the interactive ASCII cloud layer, moving together. -->
       <div class="g-footer-sky" data-parallax-enter="-2">
         <Image class="g-footer-img" src={landscape} alt="" width={1672} height={941} loading="lazy" quality={88} />
         <canvas class="g-footer-clouds" data-ascii-clouds></canvas>
       </div>
-    </div>
+    </div>}
 
-    <p class="g-footer-wordmark" aria-hidden="true" data-parallax-enter="0.5">{site.name}</p>
+    <div class="g-footer-wordmark" aria-hidden="true" data-parallax-enter={embedded ? undefined : '0.5'}><Wordmark class="g-footer-wordmark-svg" /></div>
 
     <div class="g-footer-inner">
-      <p class="g-footer-headline" data-reveal="lines">{footer.headline.map((l, i) => <>{l}{i < footer.headline.length - 1 && <br />}</>)}</p>
+      <p class="g-footer-headline" data-reveal={embedded ? undefined : "lines"}>{footer.headline.map((l, i) => <>{l}{i < footer.headline.length - 1 && <br />}</>)}</p>
 
       <div class="g-footer-bottom">
-        <div class="g-footer-links" data-reveal-group>
-          <p class="g-footer-tagline" data-reveal>{footer.tagline.map((l) => <span>{l}</span>)}</p>
+        <div class="g-footer-links" data-reveal-group={embedded ? undefined : ''}>
+          <p class="g-footer-tagline" {...R}>{footer.tagline.map((l) => <span>{l}</span>)}</p>
           <nav class="g-footer-cols" aria-label="Footer">
             {footer.columns.map((c) => (
-              <div class="g-footer-col" data-reveal>
+              <div class="g-footer-col" {...R}>
                 <p class="g-footer-col-title">{c.title}</p>
                 <ul>{c.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
               </div>
@@ -62,6 +68,7 @@ const year = new Date().getFullYear();
     position: absolute; right: 0.5em; top: 0.08em; margin: 0;          /* em of the wordmark itself */
     font-size: 17.5em; font-weight: 400; line-height: 1; letter-spacing: -0.045em; white-space: nowrap;
   }
+  .g-footer-wordmark-svg { display: block; width: auto; height: 0.74em; margin-top: 0.13em; }
   .g-footer-inner { position: relative; display: flex; flex-direction: column; gap: 6em; padding: 12em 7.857em 6em; }
   .g-footer-headline { margin: 0; font-size: 2.857em; line-height: 1.1; letter-spacing: -0.035em; }
   .g-footer-bottom { display: flex; flex-direction: column; gap: 3.4286em; }
@@ -80,4 +87,8 @@ const year = new Date().getFullYear();
   .g-footer-legal p { margin: 0; }
   .g-footer-social { display: flex; gap: 2em; }
   .g-footer-social img { display: block; width: 1.5em; height: 1.5em; }
+  /* Embedded in the #demo window: no frame or card of its own, fills the window. */
+  .g-footer-w.is-embedded { position: absolute; inset: 0; padding: 0; background: none; }
+  .g-footer-w.is-embedded .g-footer { height: 100%; min-height: 0; border-radius: 0; background: none; overflow: visible; }
+  .g-footer-w.is-embedded .g-footer-inner { height: 100%; justify-content: space-between; }
 </style>
