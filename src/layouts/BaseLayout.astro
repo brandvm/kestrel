@@ -11,8 +11,8 @@ import GNav from '@/components/global/GNav.astro';
 import GFooter from '@/components/global/GFooter.astro';
 
 /** footer: false when the page renders the footer itself (home: inside the #demo window). */
-interface Props { title?: string; description?: string; namespace?: string; footer?: boolean }
-const { title = site.title, description = site.description, namespace = 'home', footer = true } = Astro.props;
+interface Props { title?: string; description?: string; namespace?: string; footer?: boolean; nav?: boolean }
+const { title = site.title, description = site.description, namespace = 'home', footer = true, nav = true } = Astro.props;
 ---
 <!doctype html>
 <html lang="en" class="is-loading">
@@ -29,7 +29,7 @@ const { title = site.title, description = site.description, namespace = 'home', 
     <div class="g-components" aria-hidden="true" data-component="G | Components"></div>
     <div class="g-page-w" data-component="G | Page W" data-barba="wrapper">
       <a class="skip-link" href="#main">Skip to content</a>
-      <GNav />
+      {nav && <GNav />}
       <div class="g-main-w" data-barba="container" data-barba-namespace={namespace}>
         <main class="g-main" id="main">
           <slot />

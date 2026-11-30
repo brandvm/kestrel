@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import CardHeader from './CardHeader.astro';
+import aiMark from '@/assets/platform/ai-mark.svg';
+import send from '@/assets/platform/icon-send.svg';
+---
+<div class="pf-card">
+  <CardHeader />
+  <p class="pf-card-title">AI insights</p>
+  <div class="pf-question-row"><p class="pf-question" data-agent-target="question">Why did my risk score go up this week?</p></div>
+  <div class="pf-ai-by"><Image src={aiMark} alt="" class="pf-ai-mark" /><span class="pf-ai-name">Kestrel AI</span><span class="pf-ai-time">just now</span></div>
+  <p class="pf-answer" data-agent-target="answer">Your portfolio risk rose from 58 to 72. Most of the change comes from <strong data-agent-target="answer-tesla">Tesla</strong>: its price swings are 18% above normal, and it has grown to 6.2% of your portfolio. Energy also moved up after the latest <span data-agent-target="answer-energy">supply news</span>.</p>
+  <div class="pf-suggests">
+    <span class="pf-suggest" data-agent-target="suggest-trim">What should I trim?</span>
+    <span class="pf-suggest" data-agent-target="suggest-energy">Show Energy exposure</span>
+  </div>
+  <span class="pf-spacer" />
+  <div class="pf-ask" data-agent-target="ask"><span>Ask Kestrel about your portfolio…</span><span class="pf-send" data-agent-target="send"><Image src={send} alt="" /></span></div>
+</div>

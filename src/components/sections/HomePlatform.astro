@@ -1,13 +1,9 @@
 ---
 /** #platform — compact 3D hero visual (Osmo 3D Perspective Hover) plus three UI concepts of the tool.
- *  The concepts live in src/components/tool/; the hover module is perspective-hover.ts. */
+ *  Below: How it works (HomeHowItWorks, Figma 56:6032). The hover module is perspective-hover.ts. */
 import StressTest from '@/components/tool/StressTest.astro';
-import ScoreRing from '@/components/tool/ScoreRing.astro';
-import AlertTimeline from '@/components/tool/AlertTimeline.astro';
-import SectorHeatmap from '@/components/tool/SectorHeatmap.astro';
+import HomeHowItWorks from '@/components/sections/HomeHowItWorks.astro';
 import { platform } from '@/data/sections';
-const concepts = [ScoreRing, AlertTimeline, SectorHeatmap];
-const backdrops = ['images/features/risk.jpg', 'images/features/alerts.jpg', 'images/features/insights.jpg'];
 ---
 <section class="section home-platform" id="platform" aria-labelledby="platform-title">
   <div class="s-wrapper home-platform-wrapper">
@@ -35,23 +31,7 @@ const backdrops = ['images/features/risk.jpg', 'images/features/alerts.jpg', 'im
       </div>
     </div>
 
-    <ul class="home-platform-concepts" data-reveal-group>
-      {platform.points.map((p, i) => {
-        const Concept = concepts[i];
-        return (
-          <li class="home-platform-concept" data-reveal>
-            <div class="home-platform-concept-visual" data-3d-hover-target data-max-rotate="8">
-              <img class="home-platform-concept-plate" src={backdrops[i]} alt="" loading="lazy" />
-              <div class="home-platform-concept-ui" data-3d-hover-inner="layer-1" aria-hidden="true"><Concept /></div>
-            </div>
-            <div class="home-platform-concept-text">
-              <h3 class="home-platform-concept-title">{p.title}</h3>
-              <p class="body-s">{p.body}</p>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+    <HomeHowItWorks />
   </div>
 </section>
 
@@ -81,12 +61,4 @@ const backdrops = ['images/features/risk.jpg', 'images/features/alerts.jpg', 'im
   .home-platform-float-pill { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.25em 0.625em; border-radius: 999em; background-color: #b5574b1f; color: var(--_colors---status--risk-high); font-size: 0.85em; }
   .home-platform-float-pill i { width: 0.45em; height: 0.45em; border-radius: 50%; background-color: currentColor; }
 
-  /* Three concepts of the tool, each on its own image plate. */
-  .home-platform-concepts { align-self: stretch; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2em; }
-  .home-platform-concept { display: flex; flex-direction: column; gap: 1.5em; }
-  .home-platform-concept-visual { position: relative; aspect-ratio: 1 / 1.05; border-radius: 1.75em; display: grid; place-items: center; }
-  .home-platform-concept-plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
-  .home-platform-concept-ui { position: relative; width: 78%; }
-  .home-platform-concept-text { display: flex; flex-direction: column; gap: 0.5em; padding-top: 1.5em; border-top: 1px solid var(--_colors-semantic---border--subtle); }
-  .home-platform-concept-title { margin: 0; font-size: 1.5em; font-weight: 400; line-height: 1.12; letter-spacing: -0.025em; }
 </style>

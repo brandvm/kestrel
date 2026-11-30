@@ -1,0 +1,405 @@
+---
+/**
+ * Platform page — feature sections (Figma n5kKZkwBFHqs0wobqCWY2A, node 80:4291).
+ * Six feature beats + "Built for how your team already works".
+ * Every floating chip from the design is an AI agent cursor (Figma-multiplayer style)
+ * driven by src/scripts/platform/agent-cursors.ts. Nothing else moves except the
+ * site-wide data-reveal entrances.
+ */
+import FeatureSection, { type Agent } from './sections/FeatureSection.astro';
+import CardRiskScores from './sections/CardRiskScores.astro';
+import CardBreakdown from './sections/CardBreakdown.astro';
+import CardAlerts from './sections/CardAlerts.astro';
+import CardAct from './sections/CardAct.astro';
+import CardAsk from './sections/CardAsk.astro';
+import CardNextStep from './sections/CardNextStep.astro';
+import IntegrationsSection from './sections/IntegrationsSection.astro';
+
+const a = {
+  riskScores: [
+    { name: 'Scout', color: 'terracotta', steps: [
+      { target: 'score-tesla', label: 'Rescoring Tesla', action: 'hover', dwell: 1.4 },
+      { target: 'row-tesla', label: 'Tesla moved 58 → 72', action: 'select', dwell: 2.4, fx: 0.3 },
+      { target: 'filter-high', label: 'Filtering high risk', action: 'click', dwell: 1.8 },
+      { target: 'filter-all', label: 'Back to all holdings', action: 'click', dwell: 1.6 },
+    ] },
+    { name: 'Sentinel', color: 'olive', steps: [
+      { target: 'score-jpm', label: 'Updated 12 sec ago', action: 'hover', dwell: 2.2 },
+      { target: 'score-msft', label: 'Scanning MSFT news', action: 'click', dwell: 1.8 },
+      { target: 'row-pfizer', label: 'Checking credit · PFE', action: 'select', dwell: 2, fx: 0.35 },
+      { target: 'score-exxon', label: 'Updated 12 sec ago', action: 'hover', dwell: 1.8 },
+    ] },
+  ],
+  breakdown: [
+    { name: 'Analyst', color: 'terracotta', steps: [
+      { target: 'factor-volatility', label: 'Price volatility · 82', action: 'select', dwell: 2.4, fx: 0.75 },
+      { target: 'factor-news', label: 'Reading 214 headlines', action: 'hover', dwell: 1.8, fx: 0.6 },
+      { target: 'factor-size', label: 'Position size · 58', action: 'click', dwell: 1.8, fx: 0.5 },
+      { target: 'factor-credit', label: 'Credit & rates · 22', action: 'hover', dwell: 1.6, fx: 0.2 },
+    ] },
+    { name: 'Historian', color: 'amber', steps: [
+      { target: 'history-end', label: '+14 this week', action: 'click', dwell: 2.4 },
+      { target: 'gauge', label: 'Score 72 · High', action: 'hover', dwell: 1.8, fx: 0.55, fy: 0.4 },
+      { target: 'history', label: 'Tracing 30-day history', action: 'select', dwell: 2, fx: 0.4 },
+    ] },
+  ],
+  alerts: [
+    { name: 'Sentinel', color: 'olive', steps: [
+      { target: 'crossing', label: 'Crossed threshold 09:16', action: 'click', dwell: 2.4 },
+      { target: 'threshold-label', label: 'Watching the 30-day range', action: 'hover', dwell: 1.8 },
+      { target: 'watch-energy', label: 'Monitoring Energy', action: 'select', dwell: 2, fx: 0.4 },
+      { target: 'watch-reits', label: 'Monitoring REITs', action: 'hover', dwell: 1.6, fx: 0.4 },
+    ] },
+    { name: 'Courier', color: 'terracotta', steps: [
+      { target: 'alert', label: 'Drafting the alert', action: 'select', dwell: 2, fx: 0.7, fy: 0.35 },
+      { target: 'alert', label: 'Sent to Slack #risk-desk', action: 'click', dwell: 2.4, fx: 0.85, fy: 0.15 },
+      { target: 'watch-energy', label: 'Queued for email digest', action: 'hover', dwell: 1.6, fx: 0.8 },
+    ] },
+  ],
+  act: [
+    { name: 'Desk agent', color: 'olive', steps: [
+      { target: 'btn-ack', label: 'Acknowledged', action: 'click', dwell: 2.4 },
+      { target: 'btn-snooze', label: 'Snooze 24h?', action: 'hover', dwell: 1.6 },
+      { target: 'btn-adjust', label: 'Proposing new threshold', action: 'click', dwell: 2 },
+      { target: 'status', label: 'Status set', action: 'hover', dwell: 1.4 },
+    ] },
+    { name: 'Auditor', color: 'ink', steps: [
+      { target: 'activity-ack', label: 'Logging for your team', action: 'select', dwell: 2.2, fx: 0.5 },
+      { target: 'fact-score', label: 'Risk score 58 → 72', action: 'hover', dwell: 1.8, fx: 0.85 },
+      { target: 'fact-sent', label: 'Delivered · Email, Slack', action: 'hover', dwell: 1.8, fx: 0.85 },
+    ] },
+  ],
+  ask: [
+    { name: 'Kestrel AI', color: 'terracotta', steps: [
+      { target: 'question', label: 'Reading the question', action: 'hover', dwell: 1.6 },
+      { target: 'answer-tesla', label: 'Answered in 2 sec', action: 'select', dwell: 2.4 },
+      { target: 'answer-energy', label: 'Citing supply news', action: 'hover', dwell: 1.6 },
+      { target: 'suggest-trim', label: 'Suggesting a follow-up', action: 'click', dwell: 2 },
+    ] },
+    { name: 'Analyst', color: 'amber', steps: [
+      { target: 'ask', label: 'Listening…', action: 'hover', dwell: 2.2, fx: 0.4 },
+      { target: 'suggest-energy', label: 'Pulling Energy exposure', action: 'click', dwell: 2 },
+      { target: 'send', label: 'Ready for the next question', action: 'hover', dwell: 1.8 },
+    ] },
+  ],
+  nextStep: [
+    { name: 'Kestrel AI', color: 'ink', steps: [
+      { target: 'btn-review', label: 'Review suggestion', action: 'click', dwell: 2.4 },
+      { target: 'impact-after', label: 'Risk 72 → 55 after trim', action: 'select', dwell: 2.2, fx: 0.55 },
+      { target: 'suggestion', label: 'Sizing the trim · 4%', action: 'hover', dwell: 1.8, fx: 0.4 },
+    ] },
+    { name: 'Analyst', color: 'olive', steps: [
+      { target: 'change-consumer', label: 'Consumer 48 → 72', action: 'select', dwell: 2.2, fx: 0.85 },
+      { target: 'change-energy', label: 'Energy 41 → 54', action: 'hover', dwell: 1.8, fx: 0.85 },
+      { target: 'change-financials', label: 'Financials unchanged', action: 'hover', dwell: 1.6, fx: 0.85 },
+    ] },
+  ],
+} satisfies Record<string, Agent[]>;
+---
+<div id="platform-sections" class="pf-sections">
+  <!-- One pinned section (requested): the panel stays while scrolling steps through the six beats;
+       the pills follow Risk score / Early alerts / AI insights. scripts/platform/features-pin.ts -->
+  <section class="pf-section pf-pinned" id="platform-features" aria-label="Platform features" data-pf-pin>
+    <div class="pf-pin-sticky">
+      <div class="pf-stack">
+      <FeatureSection pinned id="platform-risk-scores" side="left" active={0} agents={a.riskScores}
+        eyebrow="Risk score" title="Every holding, scored from 0 to 100."
+        body="One live number per stock, bond and fund, built from price swings, news, credit and macro data.">
+        <CardRiskScores />
+      </FeatureSection>
+      <FeatureSection pinned id="platform-score-breakdown" side="right" active={0} agents={a.breakdown}
+        eyebrow="Risk score" title="See exactly what drives it."
+        body="Every score breaks down into clear factors, with a 30-day history so you know where risk came from.">
+        <CardBreakdown />
+      </FeatureSection>
+      <FeatureSection pinned id="platform-alerts" side="left" active={1} agents={a.alerts}
+        eyebrow="Early alerts" title="Warned before positions hit their limits."
+        body="Kestrel spots the small shifts that come before a drop, such as rising volatility or widening spreads, and tells you right away.">
+        <CardAlerts />
+      </FeatureSection>
+      <FeatureSection pinned id="platform-act" side="right" active={1} agents={a.act}
+        eyebrow="Early alerts" title="Act on it in one click."
+        body="Acknowledge, snooze or adjust the threshold right from the alert. Every action is logged for your team.">
+        <CardAct />
+      </FeatureSection>
+      <FeatureSection pinned id="platform-ask-ai" side="left" active={2} agents={a.ask}
+        eyebrow="AI insights" title="Ask about your portfolio in plain English."
+        body="No dashboards to decode. Ask a question and get a clear answer you can read out in a meeting.">
+        <CardAsk />
+      </FeatureSection>
+      <FeatureSection pinned id="platform-next-step" side="right" active={2} agents={a.nextStep}
+        eyebrow="AI insights" title="Every answer ends with a next step."
+        body="Kestrel shows what changed, then suggests a move and its effect on your risk, so you can decide fast.">
+        <CardNextStep />
+      </FeatureSection>
+        <ul class="pf-progress" aria-label="Jump to a feature">
+          {['Risk score', 'Early alerts', 'AI insights'].map((p, i) => (
+            <li><button type="button" class:list={['pf-progress-pill', { 'is-active': i === 0 }]} data-pf-pill={i}><span class="pf-dot" />{p}</button></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <IntegrationsSection />
+</div>
+
+<script>
+  import { initAgentCursors } from '@/scripts/platform/agent-cursors';
+  import { initFeaturesPin } from '@/scripts/platform/features-pin';
+  initFeaturesPin();
+  initAgentCursors();
+</script>
+
+<style is:global>
+  /* Platform sections — Figma px ÷ 14 = em on the 1440 frame. */
+  .pf-sections {
+    --pf-ink: var(--_colors---brand--ink);
+    --pf-muted: var(--_colors---ink-tint--ink-muted);
+    --pf-high: var(--_colors---status--risk-high);
+    --pf-medium: var(--_colors---status--risk-medium);
+    --pf-low: var(--_colors---status--risk-low);
+    --pf-soft: var(--_colors---brand--blush-soft);
+    display: flex; flex-direction: column;
+    background: var(--_colors---brand--paper);
+  }
+  .pf-section { position: relative; padding: 0.7143em; }
+  .pf-panel {
+    position: relative; display: grid; grid-template-columns: 1fr 32.8571em 1fr; align-items: center;
+    min-height: 75.7143em;
+    background: var(--_colors---brand--blush); border-radius: 1.4286em; overflow: clip;
+  }
+  .pf-card-slot { grid-column: 2; grid-row: 1; align-self: start; margin-top: 12.8571em; }
+  .pf-copy { grid-row: 1; display: flex; flex-direction: column; gap: 1.1429em; width: 25.7143em; }
+  .is-copy-left .pf-copy { grid-column: 1; justify-self: start; margin-left: 6.4286em; }
+  .is-copy-right .pf-copy { grid-column: 3; justify-self: start; margin-left: 2.8571em; }
+  .pf-eyebrow { font-family: var(--_typography-scale---family--ui); font-weight: 500; font-size: 0.8571em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pf-high); }
+  .pf-title { font-size: 2.8571em; line-height: 1.04; letter-spacing: -0.04em; font-weight: 400; color: var(--pf-ink); }
+  .pf-title.is-large { font-size: 3.4286em; }
+  .pf-body { font-size: 1.1429em; line-height: 1.55; letter-spacing: -0.01em; color: var(--pf-muted); max-width: 20em; }
+
+  /* Pinned beats: a tall track; the sticky blush panel holds six stacked beats, one shown at a time. */
+  .pf-pinned { height: calc(100svh + 5 * 75svh); padding: 0; }
+  .pf-pin-sticky { position: sticky; top: 0; height: 100svh; padding: 0.7143em; }
+  .pf-stack { position: relative; height: 100%; background: var(--_colors---brand--blush); border-radius: 1.4286em; overflow: clip; }
+  .pf-beat { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 32.8571em 1fr; align-items: center; }
+  .pf-beat .pf-card-slot { margin-top: 0; align-self: center; transform-origin: 50% 50%; }
+  .pf-beat:not(.is-shown) { visibility: hidden; }
+  .pf-progress-pill { border: 0; cursor: pointer; transition: background-color var(--_motion---duration-fast) var(--_motion---ease-out), color var(--_motion---duration-fast) var(--_motion---ease-out); }
+  .pf-progress { z-index: 5; margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 899px) {
+    .pf-pinned { height: auto; }
+    .pf-pin-sticky { position: relative; height: auto; }
+    .pf-stack { height: auto; display: flex; flex-direction: column; gap: 4em; padding-block: 4em 7em; }
+    .pf-beat { position: relative; inset: auto; display: flex; flex-direction: column; gap: 2em; }
+    .pf-beat:not(.is-shown) { visibility: visible; }
+  }
+  .pf-progress { position: absolute; left: 50%; bottom: 2.8571em; translate: -50% 0; display: flex; gap: 0.4286em; }
+  .pf-progress-pill {
+    display: flex; align-items: center; gap: 0.5714em; padding: 0.5714em 1em 0.5714em 0.8571em; border-radius: 999em;
+    font-family: var(--_typography-scale---family--ui); font-size: 0.8571em; color: var(--pf-muted); background: #ffffff59; white-space: nowrap;
+  }
+  .pf-progress-pill .pf-dot { background: #8e6e6e66; }
+  .pf-progress-pill.is-active { background: #ffffffe6; color: var(--pf-ink); font-weight: 500; }
+  .pf-progress-pill.is-active .pf-dot { background: var(--pf-high); }
+
+  /* App card */
+  .pf-card {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1.2857em;
+    height: 45.7143em; padding: 1.5714em 1.8571em 1.8571em; overflow: clip;
+    background: #fff; border: 1px solid #ffffffe6; border-radius: 1.8571em; box-shadow: 0 2.1429em 5.7143em #4527241f;
+    font-family: var(--_typography-scale---family--ui); color: var(--pf-ink); letter-spacing: -0.01em;
+  }
+  .pf-card > * { flex-shrink: 0; }
+  .pf-card > :not(.pf-question-row):not(.pf-suggests):not(.pf-ai-by):not(.pf-asset):not(.pf-filters):not(.pf-buttons):not(.pf-act-title):not(.pf-card-title):not(.pf-micro) { width: 100%; }
+  .pf-card-head { display: flex; }
+  .pf-card-logo { width: 1.518em; height: auto; }
+  .pf-card-title { font-size: 1.8571em; letter-spacing: -0.03em; line-height: 1.2; }
+  .pf-dot { display: inline-block; flex: none; width: 0.5em; height: 0.5em; border-radius: 50%; background: currentColor; }
+  .pf-dot.is-high { background: var(--pf-high); } .pf-dot.is-medium { background: var(--pf-medium); } .pf-dot.is-low { background: var(--pf-low); }
+  .pf-micro { font-size: 0.7143em; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pf-muted); }
+  .pf-pill { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.3333em 0.75em; border-radius: 999em; font-size: 0.8571em; font-weight: 500; white-space: nowrap; }
+  .pf-pill .pf-dot { width: 0.5em; height: 0.5em; }
+  .pf-pill.is-high { background: #b5574b1f; color: var(--pf-high); }
+  .pf-pill.is-low { background: #7e8b5a1f; color: var(--pf-low); }
+  .pf-track { display: block; height: 0.2143em; border-radius: 1em; background: linear-gradient(90deg, var(--c) var(--v), #45272414 var(--v)); }
+  .pf-track.is-thick { height: 0.2857em; } .pf-track.is-bar { height: 0.4286em; }
+  .pf-track.is-high { --c: var(--pf-high); } .pf-track.is-medium { --c: var(--pf-medium); } .pf-track.is-low { --c: var(--pf-low); }
+  .pf-avatar { display: grid; place-items: center; flex: none; border-radius: 0.5714em; background: var(--pf-ink); color: var(--_colors---brand--cream); font-size: 0.7143em; font-weight: 500; }
+  .pf-avatar { width: 3em; height: 3em; }
+  .pf-avatar.is-large { width: 3.5em; height: 3.5em; font-size: 0.8571em; }
+
+  /* 1 Risk scores */
+  .pf-filters { display: flex; gap: 0.4286em; }
+  .pf-filter { padding: 0.5em 1em; border-radius: 999em; border: 1px solid #4527241f; font-size: 0.8571em; transition: background-color .3s, color .3s; }
+  .pf-filter.is-on { background: var(--pf-ink); border-color: var(--pf-ink); color: var(--_colors---brand--cream); }
+  .pf-holding { display: flex; flex-direction: column; gap: 0.7143em; padding: 0.7857em 1em 0.7857em 0.8571em; border-radius: 0.8571em; background: var(--pf-soft); border: 1px solid transparent; }
+  .pf-holding.is-featured { background: #fff; border-color: #b5574b59; box-shadow: 0 0.4286em 1.1429em #4527240f; }
+  .pf-holding-top { display: flex; align-items: center; justify-content: space-between; }
+  .pf-holding-id { display: flex; align-items: center; gap: 0.7143em; }
+  .pf-holding-text { display: flex; flex-direction: column; gap: 0.0714em; }
+  .pf-holding-name { font-size: 1em; font-weight: 500; }
+  .pf-holding-meta { font-size: 0.7857em; color: var(--pf-muted); }
+  .pf-holding-score { display: flex; align-items: center; gap: 0.4444em; font-size: 1.2857em; letter-spacing: -0.02em; }
+  .pf-holding-score .pf-dot { width: 0.3889em; height: 0.3889em; }
+
+  /* 2 Breakdown */
+  .pf-asset { display: flex; align-items: center; gap: 0.8571em; }
+  .pf-asset-text { display: flex; flex-direction: column; gap: 0.1429em; }
+  .pf-asset-name { font-size: 1.7143em; letter-spacing: -0.02em; line-height: 1.2; }
+  .pf-asset-meta { font-size: 0.9286em; color: var(--pf-muted); }
+  .pf-score-row { display: flex; align-items: flex-end; justify-content: space-between; }
+  .pf-score-block { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1429em; }
+  .pf-score-block .pf-micro { font-size: 0.7857em; }
+  .pf-score-big { font-size: 4.2857em; letter-spacing: -0.04em; line-height: 1.2; display: flex; align-items: baseline; gap: 0.0833em; }
+  .pf-score-big span { font-size: 0.2667em; letter-spacing: -0.01em; color: var(--pf-muted); }
+  .pf-gauge { width: 12.1429em; height: 6.5714em; }
+  .pf-rule { height: 1px; background: #45272412; }
+  .pf-subhead { font-size: 1.0714em; font-weight: 500; }
+  .pf-factor { display: flex; flex-direction: column; gap: 0.5em; }
+  .pf-factor-top { display: flex; justify-content: space-between; font-size: 0.9286em; }
+  .pf-factor-v { font-size: 0.923em; color: var(--pf-muted); }
+  .pf-history { position: relative; height: 5.7143em; }
+  .pf-history-area, .pf-history-line { position: absolute; left: 0; width: 100%; }
+  .pf-history-area { top: 15%; height: 85%; }
+  .pf-history-line { top: 13.1%; height: 67.5%; }
+  .pf-history-end { position: absolute; right: 0; top: 15%; width: 0.4em; height: 0.4em; }
+
+  /* 3 Alerts */
+  .pf-alert { display: flex; flex-direction: column; gap: 0.5714em; padding: 1em 1.1429em; border-radius: 1em; background: #fff; border: 1px solid #b5574b59; box-shadow: 0 0.7143em 1.7143em #4527241a; }
+  .pf-alert-top, .pf-chart-top, .pf-watch-top, .pf-act-meta, .pf-fact, .pf-impact-top { display: flex; align-items: center; justify-content: space-between; }
+  .pf-alert-time { font-size: 0.8571em; color: var(--pf-muted); }
+  .pf-alert-title { font-size: 1.1429em; font-weight: 500; }
+  .pf-alert-body { font-size: 0.9286em; line-height: 1.45; color: var(--pf-muted); }
+  .pf-chart { display: flex; flex-direction: column; gap: 0.7143em; padding: 1em 1.1429em; border-radius: 1em; background: var(--pf-soft); }
+  .pf-chart-name { font-size: 0.9286em; font-weight: 500; }
+  .pf-chart-note { font-size: 0.7857em; color: var(--pf-muted); }
+  .pf-chart-plot { position: relative; height: 8.5714em; }
+  .pf-chart-plot img { position: absolute; }
+  .pf-vol-area { left: 0; width: 100%; top: 10%; height: 90%; }
+  .pf-vol-line { left: 0; width: 100%; top: 9.06%; height: 71.65%; }
+  .pf-vol-threshold { left: 0; width: 100%; top: 50%; height: 1px; }
+  .pf-vol-ring { left: 58.09%; right: 36.52%; top: 40.83%; bottom: 40.83%; width: 5.39%; height: 18.34%; }
+  .pf-vol-marker { left: 59.31%; top: 45%; width: 2.98%; height: 10%; }
+  .pf-watch { display: flex; flex-direction: column; gap: 0.4286em; padding: 0.7857em 1em; border-radius: 0.8571em; background: var(--pf-soft); opacity: 0.7; }
+  .pf-watch-top { font-size: 0.7857em; color: var(--pf-muted); }
+  .pf-watch-status { display: flex; align-items: center; gap: 0.5em; font-weight: 500; color: var(--pf-medium); }
+  .pf-watch-status .pf-dot { width: 0.5455em; height: 0.5455em; }
+  .pf-watch p { font-size: 0.9286em; }
+
+  /* 4 Act */
+  .pf-act-date { display: flex; align-items: center; gap: 0.5em; font-size: 0.8571em; color: var(--pf-muted); }
+  .pf-act-date img { width: 1.1667em; height: 1.1667em; }
+  .pf-act-title { display: flex; align-items: center; gap: 0.5em; font-size: 1.4286em; letter-spacing: -0.02em; }
+  .pf-act-badge { display: grid; place-items: center; width: 1em; height: 1em; border-radius: 0.25em; background: var(--pf-low); }
+  .pf-act-badge img { width: 0.65em; height: 0.65em; }
+  .pf-act-body { font-size: 1em; line-height: 1.55; color: var(--pf-muted); }
+  .pf-facts { display: flex; flex-direction: column; }
+  .pf-fact { padding: 0.7857em 0; border-bottom: 1px solid #45272412; font-size: 0.9286em; }
+  .pf-fact:last-child { border-bottom: 0; }
+  .pf-fact-k, .pf-change-k { display: flex; align-items: center; gap: 0.7143em; color: var(--pf-muted); }
+  .pf-change-k { color: var(--pf-ink); }
+  .pf-fact-k img { width: 1.1538em; height: 1.1538em; }
+  .pf-fact-v { font-weight: 500; }
+  .pf-buttons { display: flex; gap: 0.5714em; }
+  .pf-btn { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.75em 1.1667em; border-radius: 0.3333em; border: 1px solid #4527242e; font-size: 0.8571em; white-space: nowrap; }
+  .pf-btn img { width: 1.0833em; height: 1.0833em; }
+  .pf-btn.is-primary { background: var(--pf-low); border-color: var(--pf-low); color: #fff; }
+  .pf-btn.is-ink { background: var(--pf-ink); border-color: var(--pf-ink); color: var(--_colors---brand--cream); padding: 0.6667em 1.1667em; }
+  .pf-activity { display: flex; flex-direction: column; gap: 0.5714em; padding: 0.8571em 1em; border-radius: 0.8571em; background: var(--pf-soft); }
+  .pf-activity p { display: flex; gap: 0.8333em; font-size: 0.8571em; }
+  .pf-activity p span { color: var(--pf-muted); }
+
+  /* 5 Ask / 6 Next step */
+  .pf-question-row { display: flex; justify-content: flex-end; width: 100%; }
+  .pf-question { padding: 0.7143em 1em; border-radius: 1em 1em 0.2857em 1em; background: var(--pf-ink); color: var(--_colors---brand--cream); font-size: 0.9286em; }
+  .pf-ai-by { display: flex; align-items: center; gap: 0.5714em; }
+  .pf-ai-mark { width: 1.3406em; height: 1.2857em; }
+  .pf-ai-name { font-size: 0.9286em; font-weight: 500; }
+  .pf-ai-time { font-size: 0.8571em; color: var(--pf-muted); }
+  .pf-answer { font-size: 1.0714em; line-height: 1.55; }
+  .pf-answer strong { font-weight: 500; color: var(--pf-high); }
+  .pf-suggests { display: flex; gap: 0.4286em; }
+  .pf-suggest { padding: 0.5833em 1em; border-radius: 999em; border: 1px solid #45272424; font-size: 0.8571em; white-space: nowrap; }
+  .pf-card > .pf-spacer { flex: 1 1 0; min-height: 0; }
+  .pf-ask { display: flex; align-items: center; justify-content: space-between; padding: 0.4286em 0.4286em 0.4286em 1.1429em; border-radius: 999em; border: 1px solid #4527241a; background: var(--pf-soft); font-size: 0.9286em; color: #beb2b0; }
+  .pf-send { display: grid; place-items: center; width: 2.4615em; height: 2.4615em; border-radius: 50%; background: var(--pf-ink); }
+  .pf-send img { width: 1.0769em; height: 1.0769em; }
+  .pf-changes { display: flex; flex-direction: column; padding: 0.2857em 1.1429em; border-radius: 0.8571em; background: var(--pf-soft); }
+  .pf-suggestion { display: flex; align-items: center; justify-content: space-between; padding: 1em 1em 1em 1.1429em; border-radius: 0.8571em; background: #7e8b5a1a; border: 1px solid #7e8b5a4d; }
+  .pf-suggestion-text { display: flex; flex-direction: column; gap: 0.2143em; font-weight: 500; }
+  .pf-suggestion-text > :first-child { font-size: 1em; }
+  .pf-suggestion-effect { font-size: 0.8571em; color: var(--pf-low); }
+  .pf-impact { display: flex; flex-direction: column; gap: 0.5714em; padding: 1em 1.1429em; border-radius: 0.8571em; background: var(--pf-soft); }
+  .pf-impact-row { display: flex; flex-direction: column; gap: 0.4286em; }
+  .pf-impact-top { font-size: 0.8571em; color: var(--pf-muted); }
+  .pf-impact-top span:last-child { color: var(--pf-ink); font-weight: 500; }
+
+  /* 7 And more */
+  .pf-panel.is-more { display: flex; flex-direction: column; align-items: flex-start; gap: 5.6429em; padding: 8.5714em 7.8571em 10em; }
+  .pf-more-head { display: flex; flex-direction: column; gap: 1.1429em; max-width: 34.5em; }
+  .pf-more-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.7143em; width: 100%; }
+  .pf-more-card { display: flex; flex-direction: column; gap: 1.7143em; padding: 0.8571em 0.8571em 2.2857em; border-radius: 1.7143em; background: #ffffffbf; border: 1px solid #ffffffe6; box-shadow: 0 1.4286em 4.2857em #45272414; font-family: var(--_typography-scale---family--ui); color: var(--pf-ink); }
+  .pf-visual { position: relative; aspect-ratio: 562 / 340; border-radius: 1.1429em; background: var(--pf-soft); overflow: clip; }
+  .pf-visual-bg { position: absolute; left: 0; top: 0; width: 100.36%; height: 100%; }
+  .pf-hub, .pf-shield { position: absolute; display: grid; place-items: center; background: #fff; box-shadow: 0 0.8571em 2.1429em #4527241f; }
+  .pf-hub { left: 42.7%; top: 37.65%; width: 6em; height: 6em; border-radius: 1.4286em; }
+  .pf-hub img { width: 2.979em; height: auto; }
+  .pf-shield { left: 19.93%; top: 35.88%; width: 6.8571em; height: 6.8571em; border-radius: 1.7143em; }
+  .pf-shield img { width: 3.1429em; height: 3.1429em; }
+  .pf-int { position: absolute; display: flex; align-items: center; gap: 0.5385em; padding: 0.6923em 1.0769em 0.6923em 0.9231em; border-radius: 999em; background: #fff; box-shadow: 0 0.4615em 1.2308em #45272414; font-size: 0.9286em; font-weight: 500; white-space: nowrap; }
+  .pf-int .pf-dot { width: 0.5385em; height: 0.5385em; }
+  .pf-checklist { position: absolute; left: 51.6%; top: 23.2%; width: 17.8571em; padding: 0.4286em 1.2857em; border-radius: 1.1429em; background: #fff; box-shadow: 0 0.7143em 1.7143em #45272414; }
+  .pf-check { display: flex; align-items: center; gap: 0.8571em; padding: 0.8571em 0; border-bottom: 1px solid #45272412; }
+  .pf-check:last-child { border-bottom: 0; }
+  .pf-check-icon { display: grid; place-items: center; width: 2.2857em; height: 2.2857em; border-radius: 0.5714em; background: #f0dbd599; }
+  .pf-check-icon img { width: 1.1429em; height: 1.1429em; }
+  .pf-check-text { display: flex; flex-direction: column; gap: 0.0714em; }
+  .pf-check-text > :first-child { font-size: 0.9286em; font-weight: 500; }
+  .pf-check-text > :last-child { font-size: 0.8571em; color: var(--pf-muted); }
+  .pf-more-text { display: flex; flex-direction: column; gap: 0.7143em; padding: 0 1.4286em; }
+  .pf-more-text h3 { font-size: 1.8571em; letter-spacing: -0.03em; line-height: 1.2; font-weight: 400; }
+  .pf-more-text p { font-size: 1.0714em; line-height: 1.55; color: var(--pf-muted); max-width: 30.6667em; }
+
+  /* Agent cursors (Figma multiplayer style) */
+  .pf-agents { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+  .pf-agent { position: absolute; left: 0; top: 0; --agent: var(--pf-high); opacity: 0; will-change: transform; }
+  .pf-agent.is-terracotta { --agent: #b5574b; } .pf-agent.is-olive { --agent: #7e8b5a; }
+  .pf-agent.is-amber { --agent: #c9925e; } .pf-agent.is-ink { --agent: #452724; }
+  .pf-agent-arrow { display: block; width: 1.5714em; height: 1.5714em; margin: -0.1em 0 0 -0.2em; transform-origin: 20% 15%; filter: drop-shadow(0 0.1429em 0.2857em #45272433); }
+  .pf-agent-arrow path { fill: var(--agent); }
+  .pf-agent-label {
+    position: absolute; left: 1.1429em; top: 1.2857em; display: flex; align-items: center; gap: 0.4286em;
+    padding: 0.3571em 0.7143em 0.3571em 0.5em; border-radius: 0.2857em 0.8571em 0.8571em 0.8571em;
+    background: var(--agent); color: #fff; box-shadow: 0 0.4286em 1.1429em #4527242e;
+    font-family: var(--_typography-scale---family--ui); font-size: 0.8571em; line-height: 1.3; white-space: nowrap;
+  }
+  .pf-agent-name { font-weight: 600; display: flex; align-items: center; gap: 0.3333em; }
+  .pf-agent-name::before { content: ''; width: 0.4167em; height: 0.4167em; border-radius: 50%; background: currentColor; opacity: 0.85; }
+  .pf-agent-sep { opacity: 0.55; }
+  .pf-agent-text { display: inline-block; }
+  .pf-agent-ripple { position: absolute; left: 0; top: 0; width: 2em; height: 2em; margin: -1em 0 0 -1em; border-radius: 50%; border: 0.1429em solid var(--agent); opacity: 0; }
+  [data-agent-target] { transition: box-shadow .45s ease, background-color .45s ease; }
+  .is-agent-focus { box-shadow: 0 0 0 0.1429em var(--agent-focus, #b5574b) !important; border-radius: 0.5em; }
+  .pf-holding.is-agent-focus, .pf-alert.is-agent-focus, .pf-watch.is-agent-focus, .pf-suggestion.is-agent-focus { border-radius: 0.8571em; }
+  .is-agent-press { background-color: color-mix(in srgb, var(--agent-focus, #b5574b) 12%, transparent); }
+
+  /* Narrow: copy above the card */
+  @media (max-width: 900px) {
+    .pf-sections { font-size: max(var(--size-font), 15px); }
+    .pf-panel { display: flex; flex-direction: column; align-items: center; gap: 3em; min-height: 0; padding: 4em 1.25em 6em; }
+    .pf-copy, .is-copy-left .pf-copy, .is-copy-right .pf-copy { margin: 0; width: 100%; max-width: 32.8571em; }
+    .pf-card-slot { width: 100%; max-width: 32.8571em; margin-top: 0; }
+    .pf-card { height: auto; min-height: 40em; }
+    .pf-progress { bottom: 1.5em; }
+    .pf-panel.is-more { padding: 4em 1.25em; gap: 3em; }
+    .pf-more-cards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .pf-card { padding: 1.25em; }
+    .pf-buttons, .pf-suggests { flex-wrap: wrap; }
+    .pf-act-title { font-size: 1.2em; }
+    .pf-question { white-space: normal; }
+    .pf-visual { font-size: 0.7em; }
+    .pf-checklist { left: 44%; }
+  }
+</style>

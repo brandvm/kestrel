@@ -67,12 +67,12 @@ import { solutions } from '@/data/sections';
 </section>
 
 <style>
-  .section.home-solutions { background-color: var(--_colors-semantic---background--surface); padding-block: 4em 10em; }
+  .section.home-solutions { background-color: var(--_colors-semantic---background--surface); padding-block: 4em 5em; }
   .home-solutions-wrapper { gap: 3em; }
   .home-solutions-head { display: flex; flex-direction: column; gap: 1em; max-width: 40em; }
   .home-solutions-body { max-width: 30em; }
   /* Scroll-driven tabs: the box sticks in the middle of the viewport while the track scrolls past (one pill per 60vh). */
-  .home-solutions-track { align-self: stretch; height: calc(42em + 4 * 60vh); }
+  .home-solutions-track { align-self: stretch; height: calc(42em + 3 * 50vh); }   /* one 50vh step between each of the 4 tabs, none after the last */
   .home-solutions-track .feature-pills__wrap { position: sticky; top: calc(50vh - 21em); }
   .home-solutions-arc { color: var(--_colors-semantic---background--page); }
 

@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import CardHeader from './CardHeader.astro';
+import aiMark from '@/assets/platform/ai-mark.svg';
+import send from '@/assets/platform/icon-send.svg';
+const changes = [
+  { id: 'consumer', name: 'Consumer (Tesla)', v: '48 → 72', tone: 'high' },
+  { id: 'energy', name: 'Energy', v: '41 → 54', tone: 'medium' },
+  { id: 'financials', name: 'Financials', v: '28 → 28', tone: 'low' },
+];
+---
+<div class="pf-card">
+  <CardHeader />
+  <div class="pf-ai-by"><Image src={aiMark} alt="" class="pf-ai-mark" /><span class="pf-ai-name">Kestrel AI</span><span class="pf-ai-time">just now</span></div>
+  <span class="pf-micro">What changed</span>
+  <div class="pf-changes">
+    {changes.map((c) => (
+      <div class="pf-fact" data-agent-target={`change-${c.id}`}><span class="pf-change-k"><span class={`pf-dot is-${c.tone}`} />{c.name}</span><span class="pf-fact-v">{c.v}</span></div>
+    ))}
+  </div>
+  <span class="pf-micro">Suggested next step</span>
+  <div class="pf-suggestion" data-agent-target="suggestion">
+    <span class="pf-suggestion-text"><span>Trim Tesla to 4% of the portfolio</span><span class="pf-suggestion-effect">Expected risk score 72 → 55</span></span>
+    <span class="pf-btn is-ink" data-agent-target="btn-review">Review</span>
+  </div>
+  <div class="pf-impact">
+    <div class="pf-impact-row" data-agent-target="impact-today"><div class="pf-impact-top"><span>Risk score today</span><span>72</span></div><span class="pf-track is-bar is-high" style="--v:72%" /></div>
+    <div class="pf-impact-row" data-agent-target="impact-after"><div class="pf-impact-top"><span>After trimming Tesla</span><span>55</span></div><span class="pf-track is-bar is-medium" style="--v:55%" /></div>
+  </div>
+  <span class="pf-spacer" />
+  <div class="pf-ask"><span>Ask Kestrel about your portfolio…</span><span class="pf-send"><Image src={send} alt="" /></span></div>
+</div>

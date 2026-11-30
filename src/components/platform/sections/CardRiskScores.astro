@@ -1,0 +1,32 @@
+---
+import CardHeader from './CardHeader.astro';
+const rows = [
+  { id: 'tesla', av: 'TS', name: 'Tesla', meta: 'TSLA · Consumer', score: 72, tone: 'high' },
+  { id: 'exxon', av: 'XO', name: 'Exxon Mobil', meta: 'XOM · Energy', score: 54, tone: 'medium' },
+  { id: 'pfizer', av: 'PF', name: 'Pfizer', meta: 'PFE · Healthcare', score: 46, tone: 'medium' },
+  { id: 'msft', av: 'MS', name: 'Microsoft', meta: 'MSFT · Technology', score: 31, tone: 'low' },
+  { id: 'jpm', av: 'JP', name: 'JPMorgan', meta: 'JPM · Financials', score: 28, tone: 'low' },
+];
+---
+<div class="pf-card">
+  <CardHeader />
+  <p class="pf-card-title">Risk scores</p>
+  <div class="pf-filters">
+    <span class="pf-filter is-on" data-agent-target="filter-all">All</span>
+    <span class="pf-filter" data-agent-target="filter-high">High</span>
+    <span class="pf-filter">Medium</span>
+    <span class="pf-filter">Low</span>
+  </div>
+  {rows.map((r, i) => (
+    <div class:list={['pf-holding', { 'is-featured': i === 0 }]} data-agent-target={`row-${r.id}`}>
+      <div class="pf-holding-top">
+        <div class="pf-holding-id">
+          <span class="pf-avatar">{r.av}</span>
+          <span class="pf-holding-text"><span class="pf-holding-name">{r.name}</span><span class="pf-holding-meta">{r.meta}</span></span>
+        </div>
+        <span class="pf-holding-score" data-agent-target={`score-${r.id}`}><span class={`pf-dot is-${r.tone}`} />{r.score}</span>
+      </div>
+      <span class={`pf-track is-${r.tone}`} style={`--v:${r.score}%`} />
+    </div>
+  ))}
+</div>

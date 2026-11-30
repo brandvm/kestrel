@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import CardHeader from './CardHeader.astro';
+import gauge from '@/assets/platform/gauge.svg';
+import area from '@/assets/platform/history-area.svg';
+import line from '@/assets/platform/history-line.svg';
+const factors = [
+  { id: 'volatility', name: 'Price volatility', v: 82, tone: 'high' },
+  { id: 'news', name: 'News sentiment', v: 64, tone: 'medium' },
+  { id: 'size', name: 'Position size', v: 58, tone: 'medium' },
+  { id: 'credit', name: 'Credit & rates', v: 22, tone: 'low' },
+];
+---
+<div class="pf-card">
+  <CardHeader />
+  <div class="pf-asset">
+    <span class="pf-avatar is-large">TS</span>
+    <span class="pf-asset-text"><span class="pf-asset-name">Tesla</span><span class="pf-asset-meta">TSLA · 6.2% of portfolio</span></span>
+  </div>
+  <div class="pf-score-row">
+    <div class="pf-score-block" data-agent-target="score">
+      <span class="pf-micro">Risk score</span>
+      <span class="pf-score-big">72<span>/ 100</span></span>
+      <span class="pf-pill is-high"><span class="pf-dot is-high" />High</span>
+    </div>
+    <Image src={gauge} alt="" class="pf-gauge" data-agent-target="gauge" />
+  </div>
+  <span class="pf-rule" />
+  <p class="pf-subhead">What drives the score</p>
+  {factors.map((f) => (
+    <div class="pf-factor" data-agent-target={`factor-${f.id}`}>
+      <div class="pf-factor-top"><span>{f.name}</span><span class="pf-factor-v">{f.v} / 100</span></div>
+      <span class={`pf-track is-thick is-${f.tone}`} style={`--v:${f.v}%`} />
+    </div>
+  ))}
+  <div class="pf-history" data-agent-target="history">
+    <Image src={area} alt="" class="pf-history-area" />
+    <Image src={line} alt="" class="pf-history-line" />
+    <span class="pf-history-end" data-agent-target="history-end" />
+  </div>
+</div>

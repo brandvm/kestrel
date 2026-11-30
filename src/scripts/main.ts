@@ -11,6 +11,7 @@ import { initReveal } from './modules/reveal';
 import { initArcTransition } from './modules/arc-transition';
 import { initDemoStory } from './modules/demo-story';
 import { initAudienceVisuals } from './modules/audience-visuals';
+import { initHowItWorks } from './modules/how-it-works';
 import { initFeaturePills } from './modules/feature-pills';
 import { initPerspectiveHover } from './modules/perspective-hover';
 
@@ -42,8 +43,17 @@ function boot() {
   run('arc-transition', initArcTransition);
   run('demo-story', initDemoStory);
   run('audience-visuals', initAudienceVisuals);
+  run('how-it-works', initHowItWorks);
   // Add project feature initializers here: run('<name>', init<Name>);
 }
+
+// Scroll-driven sections measure their positions at boot; images and fonts that finish loading later shift
+// the layout, so measure again once everything is in (otherwise e.g. the pill tabs switch at the wrong place).
+import { ScrollTrigger } from './modules/gsap';
+const remeasure = () => ScrollTrigger.refresh();
+if (document.readyState === 'complete') requestAnimationFrame(remeasure);
+else addEventListener('load', remeasure, { once: true });
+document.fonts?.ready.then(remeasure);
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', boot, { once: true });

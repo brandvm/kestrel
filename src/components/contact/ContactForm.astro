@@ -1,0 +1,185 @@
+---
+/** Contact form side — Figma 63:8522. Concept only: validated on the page, nothing is sent.
+ *  1em = 14px at the 1440 frame (Figma px ÷ 14). */
+import Logo from '@/assets/icons/logo.svg';
+import ArrowLeft from '@/assets/icons/contact/arrow-left.svg';
+import ChevronDown from '@/assets/icons/contact/chevron-down.svg';
+import Check from '@/assets/icons/contact/check.svg';
+import Button from '@/components/ui/Button.astro';
+
+const home = import.meta.env.BASE_URL;
+const roles = ['Portfolio manager', 'CIO', 'Risk / Compliance', 'Analyst', 'Other'];
+const aums = ['<$100M', '$100M–$1B', '$1B–$10B', '$10B+'];
+const notes = ['20-minute call', 'No setup needed', 'Your data stays private'];
+---
+<div class="contact-side">
+  <header class="contact-top">
+    <a href={home} class="contact-logo" aria-label="Kestrel home"><Logo /></a>
+    <Button href={home} variant="outline" class="contact-back"><ArrowLeft class="contact-back-icon" aria-hidden="true" />Back to site</Button>
+  </header>
+
+  <div class="contact-body">
+    <div class="contact-intro">
+      <p class="label-text text-accent">For funds &amp; asset managers</p>
+      <h1 class="contact-title" id="contact-title">Book a demo</h1>
+      <p class="contact-lede">See your portfolio’s risk in 20 minutes. We’ll show your risk score and the alerts Kestrel would send today.</p>
+    </div>
+
+    <form class="contact-form" data-contact-form novalidate aria-labelledby="contact-title">
+      <div class="contact-fields">
+        <div class="contact-row">
+          <div class="contact-field">
+            <label for="cf-first">First name</label>
+            <input id="cf-first" name="firstName" type="text" autocomplete="given-name" placeholder="Jane" required aria-describedby="cf-first-err" />
+            <p class="contact-err" id="cf-first-err"></p>
+          </div>
+          <div class="contact-field">
+            <label for="cf-last">Last name</label>
+            <input id="cf-last" name="lastName" type="text" autocomplete="family-name" placeholder="Cooper" required aria-describedby="cf-last-err" />
+            <p class="contact-err" id="cf-last-err"></p>
+          </div>
+        </div>
+        <div class="contact-field">
+          <label for="cf-email">Work email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="jane@yourfund.com" required aria-describedby="cf-email-err" />
+          <p class="contact-err" id="cf-email-err"></p>
+        </div>
+        <div class="contact-field">
+          <label for="cf-company">Company</label>
+          <input id="cf-company" name="company" type="text" autocomplete="organization" placeholder="Northwind Capital" required aria-describedby="cf-company-err" />
+          <p class="contact-err" id="cf-company-err"></p>
+        </div>
+        <div class="contact-row">
+          <div class="contact-field">
+            <label for="cf-role">Role</label>
+            <div class="contact-select">
+              <select id="cf-role" name="role" required aria-describedby="cf-role-err">
+                <option value="" selected disabled>Select</option>
+                {roles.map((r) => <option>{r}</option>)}
+              </select>
+              <ChevronDown class="contact-chevron" aria-hidden="true" />
+            </div>
+            <p class="contact-err" id="cf-role-err"></p>
+          </div>
+          <div class="contact-field">
+            <label for="cf-aum">Assets under management</label>
+            <div class="contact-select">
+              <select id="cf-aum" name="aum" required aria-describedby="cf-aum-err">
+                <option value="" selected disabled>Select</option>
+                {aums.map((a) => <option>{a}</option>)}
+              </select>
+              <ChevronDown class="contact-chevron" aria-hidden="true" />
+            </div>
+            <p class="contact-err" id="cf-aum-err"></p>
+          </div>
+        </div>
+      </div>
+
+      <Button type="submit" class="contact-submit">Book a demo</Button>
+
+      <ul class="contact-notes">
+        {notes.map((n) => <li><Check class="contact-check" aria-hidden="true" />{n}</li>)}
+      </ul>
+    </form>
+
+    <div class="contact-success" data-contact-success role="status" tabindex="-1" hidden>
+      <Check class="contact-success-icon" aria-hidden="true" />
+      <p>Thanks — we’ll be in touch within one business day.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .contact-side { position: relative; display: flex; flex-direction: column; min-height: 100%; padding: 1.2857em 1.4286em; color: var(--_colors---brand--ink); }
+  .contact-top { display: flex; align-items: center; justify-content: space-between; }
+  .contact-logo { display: block; line-height: 0; }
+  .contact-logo :global(svg) { width: 8.2857em; height: 2.3571em; }   /* 116 × 33 */
+  .contact-back { font-size: 0.8571em; }                                 /* 12px label */
+  .contact-back :global(.button-size) { font-size: 1em; height: 3.0833em; padding: 0 1.3333em 0 1em; display: flex; align-items: center; }
+  .contact-back :global(.button-content) { gap: 0.5em; align-items: center; letter-spacing: -0.02em; }
+  .contact-back :global(.button-color.is-outline) { background-color: transparent; box-shadow: inset 0 0 0 1px var(--_colors---brand--cream); }
+  .contact-back:hover :global(.button-color.is-outline) { background-color: var(--_colors---brand--blush-soft); }
+  .contact-back-icon { width: 1.3333em; height: 1.3333em; }
+
+  .contact-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2.2857em 0; }
+  .contact-intro { display: flex; flex-direction: column; align-items: center; gap: 1.1429em; text-align: center; width: 32em; max-width: 100%; }
+  .contact-intro p { margin: 0; }
+  .contact-title { margin: 0; font-size: 2.8571em; font-weight: 400; line-height: 1.2; letter-spacing: -0.04em; }
+  .contact-lede { line-height: 1.56; letter-spacing: -0.01em; }
+
+  .contact-form { display: flex; flex-direction: column; align-items: center; gap: 2.2857em; width: 31.4286em; max-width: 100%; margin-top: 2.2857em; }
+  .contact-fields { display: flex; flex-direction: column; gap: 1.1429em; width: 100%; }
+  .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8571em; }
+  .contact-field { display: flex; flex-direction: column; gap: 0.5em; min-width: 0; font-family: var(--_typography-scale---family--ui); }
+  .contact-field label { font-size: 0.9286em; letter-spacing: -0.01em; }
+  .contact-field input, .contact-field select {
+    width: 100%; height: 3.2857em; padding: 0 1em; border: 1px solid #4527241f; border-radius: 0.5714em;
+    background-color: var(--_colors---brand--paper); color: var(--_colors---brand--ink);
+    font: inherit; font-size: 1em; letter-spacing: -0.01em; appearance: none; -webkit-appearance: none;
+  }
+  .contact-field input::placeholder { color: #beb2b0; opacity: 1; }
+  .contact-field input:focus-visible, .contact-field select:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 1px; }
+  .contact-select { position: relative; }
+  .contact-select select { padding-right: 2.5em; cursor: pointer; }
+  .contact-select select:invalid { color: #beb2b0; }
+  .contact-select option { color: var(--_colors---brand--ink); }
+  .contact-chevron { position: absolute; right: 1em; top: 50%; translate: 0 -50%; width: 1.1429em; height: 1.1429em; pointer-events: none; }
+  .contact-err { margin: 0; font-size: 0.8571em; color: var(--_colors---brand--accent); }
+  .contact-err:empty { display: none; }
+  .contact-field.is-invalid input, .contact-field.is-invalid select { border-color: var(--_colors---brand--accent); }
+
+  .contact-submit { width: 100%; font-family: var(--_typography-scale---family--ui); }
+  .contact-submit :global(.button-color) { width: 100%; }
+  .contact-submit :global(.button-size) { font-size: 1em; padding: 0; display: flex; justify-content: center; align-items: center; height: 3.4286em; }
+  .contact-submit :global(.button-content) { letter-spacing: -0.01em; }
+
+  .contact-notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5em 1.2857em; margin: 0; padding: 0; list-style: none; font-family: var(--_typography-scale---family--ui); font-size: 0.8571em; color: var(--_colors---ink-tint--ink-muted); }
+  .contact-notes li { display: flex; align-items: center; gap: 0.5em; }
+  .contact-check { width: 1.0833em; height: 1.0833em; flex: none; }
+
+  .contact-success { display: flex; flex-direction: column; align-items: center; gap: 1.1429em; width: 31.4286em; max-width: 100%; margin-top: 2.2857em; padding: 2.2857em; border-radius: 1.1429em; background-color: var(--_colors---brand--paper); text-align: center; outline: none; }
+  .contact-success[hidden] { display: none; }
+  .contact-success p { margin: 0; font-size: 1.1429em; line-height: 1.5; }
+  .contact-success-icon { width: 2.2857em; height: 2.2857em; }
+
+  @media (max-width: 479px) {
+    .contact-row { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const success = form.parentElement?.querySelector<HTMLElement>('[data-contact-success]');
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select'));
+
+    const message = (el: HTMLInputElement | HTMLSelectElement) => {
+      const v = el.value.trim();
+      if (!v) return el.tagName === 'SELECT' ? 'Please choose an option.' : 'This field is required.';
+      if (el.type === 'email' && !EMAIL.test(v)) return 'Enter a valid email address.';
+      return '';
+    };
+    const check = (el: HTMLInputElement | HTMLSelectElement) => {
+      const msg = message(el);
+      const wrap = el.closest('.contact-field');
+      const err = document.getElementById(`${el.id}-err`);
+      wrap?.classList.toggle('is-invalid', !!msg);
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (err) err.textContent = msg;
+      return !msg;
+    };
+
+    fields.forEach((el) => {
+      el.addEventListener('blur', () => { if (el.value || el.closest('.is-invalid')) check(el); });
+      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => { if (el.closest('.is-invalid')) check(el); });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bad = fields.filter((el) => !check(el));
+      if (bad.length) { bad[0].focus(); return; }
+      form.hidden = true;
+      if (success) { success.hidden = false; success.focus(); }
+    });
+  });
+</script>

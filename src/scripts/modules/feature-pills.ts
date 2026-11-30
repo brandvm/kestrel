@@ -117,7 +117,7 @@ export function initFeaturePills() {
         trigger: track, start: () => `top+=${0} ${innerHeight / 2 - wrap.offsetHeight / 2}px`, end: () => `bottom ${innerHeight / 2 + wrap.offsetHeight / 2}px`,
         invalidateOnRefresh: true,
         onUpdate: (st) => {
-          const i = Math.min(items.length - 1, Math.floor(st.progress * items.length));
+          const i = Math.round(st.progress * (items.length - 1));   // last tab lands as the box releases
           if (i !== last) { last = i; switchTo(i); }
         },
       });

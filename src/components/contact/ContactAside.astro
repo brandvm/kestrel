@@ -1,0 +1,44 @@
+---
+/** Contact image panel — Figma 63:8586: the site landscape + ASCII clouds, headline, frosted testimonial. */
+import { Image } from 'astro:assets';
+import landscape from '@/assets/images/landscape.webp';
+import Avatar from '@/assets/icons/contact/avatar.svg';
+---
+<aside class="contact-aside" aria-label="Why Kestrel">
+  <div class="contact-sky" aria-hidden="true">
+    <Image class="contact-img" src={landscape} alt="" width={1672} height={941} loading="eager" quality={88} />
+    <canvas class="contact-clouds" data-ascii-clouds></canvas>
+  </div>
+  <p class="contact-headline">See risk<br />before it moves.</p>
+  <figure class="contact-quote">
+    <Avatar class="contact-avatar" aria-hidden="true" />
+    <blockquote><p>“Kestrel flagged our tech concentration three days before the sell-off. That call paid for the year.”</p></blockquote>
+    <figcaption>Portfolio Manager, Northwind Capital</figcaption>
+  </figure>
+</aside>
+
+<style>
+  .contact-aside { position: relative; overflow: hidden; isolation: isolate; border-radius: 1.1429em; background-color: #f0dbd5; color: var(--_colors---brand--ink); }
+  .contact-sky { position: absolute; inset: 0; z-index: -1; }
+  .contact-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  .contact-clouds { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .contact-headline {
+    position: absolute; left: 0; right: 0; top: 25.8%; margin: 0; padding: 0 1em; text-align: center;
+    font-size: 2.8571em; line-height: 1.2; letter-spacing: -0.04em;
+  }
+  .contact-quote {
+    position: absolute; left: 1em; bottom: 1em; width: 30em; max-width: calc(100% - 2em); margin: 0;
+    display: flex; flex-direction: column; gap: 0.7143em; padding: 1.2857em 1.4286em;
+    border-radius: 1em; background-color: #ffffffd1; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    font-family: var(--_typography-scale---family--ui);
+  }
+  .contact-avatar { width: 2.7857em; height: 2.7857em; }
+  .contact-quote blockquote { margin: 0; }
+  .contact-quote blockquote p { margin: 0; font-size: 1.0714em; line-height: 1.5; letter-spacing: -0.01em; }
+  .contact-quote figcaption { font-size: 0.8571em; color: var(--_colors---ink-tint--ink-muted); }
+
+  @media (max-width: 899px) {
+    .contact-aside { min-height: 40em; }
+    .contact-headline { top: 4em; font-size: 2.2857em; }
+  }
+</style>

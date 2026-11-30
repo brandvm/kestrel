@@ -1,0 +1,72 @@
+---
+/** Figma 80:4207: "Built for how your team already works." — integrations + security cards. */
+import { Image } from 'astro:assets';
+import lines from '@/assets/platform/lines.svg';
+import hub from '@/assets/platform/hub-mark.svg';
+import rings from '@/assets/platform/rings.svg';
+import shield from '@/assets/platform/shield.svg';
+import lock from '@/assets/platform/icon-lock.svg';
+import doc from '@/assets/platform/icon-doc.svg';
+import eye from '@/assets/platform/icon-eye.svg';
+const integrations = [
+  { id: 'ibkr', name: 'IBKR', x: 57.5, y: 63 },
+  { id: 'schwab', name: 'Schwab', x: 27, y: 173 },
+  { id: 'fidelity', name: 'Fidelity', x: 89.5, y: 268 },
+  { id: 'slack', name: 'Slack', x: 405, y: 58 },
+  { id: 'teams', name: 'Teams', x: 441.5, y: 168 },
+  { id: 'csv', name: 'CSV', x: 398.5, y: 268 },
+];
+const checks = [
+  { icon: lock, k: 'Encrypted', v: 'In transit and at rest' },
+  { icon: doc, k: 'Logged', v: 'Every signal, score and alert' },
+  { icon: eye, k: 'Private', v: 'Never used to train models' },
+];
+const agents = [
+  { name: 'Connector', color: 'olive', steps: [
+    { target: 'int-ibkr', label: 'Syncing IBKR positions', action: 'click', dwell: 2.2 },
+    { target: 'hub', label: 'Scoring 214 holdings', action: 'hover', dwell: 1.8 },
+    { target: 'int-slack', label: 'Routing alerts to Slack', action: 'click', dwell: 2 },
+    { target: 'int-csv', label: 'Importing CSV', action: 'select', dwell: 2 },
+    { target: 'int-teams', label: 'Connecting Teams', action: 'click', dwell: 2 },
+  ] },
+];
+---
+<section class="pf-section" id="platform-integrations" data-agent-stage>
+  <div class="pf-panel is-more" data-agent-bounds>
+    <div class="pf-more-head" data-reveal-group>
+      <p class="pf-eyebrow" data-reveal>And more</p>
+      <h2 class="pf-title is-large" data-reveal="lines">Built for how your team already works.</h2>
+    </div>
+    <div class="pf-more-cards">
+      <article class="pf-more-card" data-reveal>
+        <div class="pf-visual">
+          <Image src={lines} alt="" class="pf-visual-bg" />
+          <span class="pf-hub" data-agent-target="hub"><Image src={hub} alt="Kestrel" /></span>
+          {integrations.map((n) => (
+            <span class="pf-int" style={`left:${(n.x / 562) * 100}%;top:${(n.y / 340) * 100}%`} data-agent-target={`int-${n.id}`}><span class="pf-dot is-low" />{n.name}</span>
+          ))}
+        </div>
+        <div class="pf-more-text">
+          <h3>Works with the tools you already use.</h3>
+          <p>Connect brokers and custodians in minutes, or upload a CSV. Alerts go to email, Slack or Teams.</p>
+        </div>
+      </article>
+      <article class="pf-more-card" data-reveal>
+        <div class="pf-visual">
+          <Image src={rings} alt="" class="pf-visual-bg" />
+          <span class="pf-shield"><Image src={shield} alt="" /></span>
+          <div class="pf-checklist">
+            {checks.map((c) => (
+              <div class="pf-check"><span class="pf-check-icon"><Image src={c.icon} alt="" /></span><span class="pf-check-text"><span>{c.k}</span><span>{c.v}</span></span></div>
+            ))}
+          </div>
+        </div>
+        <div class="pf-more-text">
+          <h3>Built for regulated teams.</h3>
+          <p>Data encrypted in transit and at rest, every signal and action logged for audit, and your holdings never shared or used to train models.</p>
+        </div>
+      </article>
+    </div>
+    <div class="pf-agents" aria-hidden="true" data-agents={JSON.stringify(agents)}></div>
+  </div>
+</section>

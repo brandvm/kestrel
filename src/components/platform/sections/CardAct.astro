@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import CardHeader from './CardHeader.astro';
+import calendar from '@/assets/platform/icon-calendar.svg';
+import badge from '@/assets/platform/icon-check-badge.svg';
+import iThreshold from '@/assets/platform/icon-threshold.svg';
+import iScore from '@/assets/platform/icon-score.svg';
+import iSend from '@/assets/platform/icon-send-to.svg';
+import check from '@/assets/platform/icon-check.svg';
+const facts = [
+  { id: 'threshold', icon: iThreshold, k: 'Threshold', v: 'Outside 30-day range' },
+  { id: 'score', icon: iScore, k: 'Risk score', v: '58 → 72' },
+  { id: 'sent', icon: iSend, k: 'Sent to', v: 'Email · Slack' },
+];
+---
+<div class="pf-card">
+  <CardHeader />
+  <div class="pf-act-meta">
+    <span class="pf-act-date"><Image src={calendar} alt="" />Tue, 2 Dec · 09:16</span>
+    <span class="pf-pill is-low" data-agent-target="status"><span class="pf-dot is-low" />Acknowledged</span>
+  </div>
+  <div class="pf-act-title"><span class="pf-act-badge"><Image src={badge} alt="" /></span>Tesla volatility above 30-day range</div>
+  <p class="pf-act-body">Daily price swings on Tesla moved above their 30-day range this morning. The position is close to your 7% limit.</p>
+  <div class="pf-facts">
+    {facts.map((f) => (
+      <div class="pf-fact" data-agent-target={`fact-${f.id}`}><span class="pf-fact-k"><Image src={f.icon} alt="" />{f.k}</span><span class="pf-fact-v">{f.v}</span></div>
+    ))}
+  </div>
+  <div class="pf-buttons">
+    <span class="pf-btn is-primary" data-agent-target="btn-ack"><Image src={check} alt="" />Acknowledged</span>
+    <span class="pf-btn" data-agent-target="btn-snooze">Snooze 24h</span>
+    <span class="pf-btn" data-agent-target="btn-adjust">Adjust threshold</span>
+  </div>
+  <div class="pf-activity" data-agent-target="activity">
+    <span class="pf-micro">Activity</span>
+    <p><span>09:16</span>Alert sent to Email and Slack</p>
+    <p data-agent-target="activity-ack"><span>09:18</span>Acknowledged by Jane Cooper</p>
+  </div>
+</div>

@@ -1,0 +1,304 @@
+---
+/**
+ * Platform hero (Figma 63:9170 · 65:11433 · 65:12570): blush window over the hills, copy, tab switch and
+ * a live app window. Each tab swaps the list and detail panes; a scripted cursor demos each tab
+ * (scripts/platform/hero-demo.ts, ported from the user's prototype artifact).
+ * Sizes: Figma px ÷ 14 = em on the 1440 frame, on the 4px grid.
+ */
+import { Image, getImage } from 'astro:assets';
+import landscape from './assets/platform-landscape.png';
+import haze from '@/assets/images/haze.png';
+import LogoMark from '@/assets/icons/logo-mark-small.svg';
+import tesla from './assets/logo-tesla.png';
+import exxon from './assets/logo-exxon.png';
+import pfizer from './assets/logo-pfizer.png';
+import microsoft from './assets/logo-microsoft.png';
+import jpmorgan from './assets/logo-jpmorgan.png';
+import apple from './assets/logo-apple.png';
+import { ic, C } from '@/scripts/platform/hero-data';
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const northwind = `${base}images/northwind-logo.png`;
+
+// Logos: 192px wide covers the largest avatar (35px, logos cropped up to 140%) at 2× and the 1920 frame.
+const logoSrc = { tesla, exxon, pfizer, microsoft, jpmorgan, apple };
+const logos: Record<string, string> = {};
+for (const [k, src] of Object.entries(logoSrc)) logos[k] = (await getImage({ src, width: 192, format: 'webp', quality: 90 })).src;
+
+const tabs = [['risk', 'Risk score', 'gauge'], ['alerts', 'Early alerts', 'bell'], ['ai', 'AI insights', 'spark']];
+const nav = [['Overview', 'grid', '', ''], ['Risk scores', 'gauge', '48', 'risk'], ['Alerts', 'bell', '7', 'alerts'], ['AI insights', 'spark', '', 'ai'], ['Reports', 'file', '', '']];
+const watch = [['Core equities', C.low], ['Credit book', C.med], ['Growth tech', C.high]];
+---
+<section class="section platform-hero" aria-labelledby="platform-hero-title" data-platform-hero data-hero-pin data-logos={JSON.stringify(logos)} data-northwind={northwind}>
+  <div class="pf-window" data-hero-window>
+    <div class="pf-bg" aria-hidden="true">
+      <Image class="pf-bg-media" src={landscape} alt="" widths={[960, 1440, 1673]} sizes="100vw" loading="eager" quality={90} />
+      <canvas class="pf-bg-clouds" data-ascii-clouds></canvas>
+    </div>
+
+    <div class="pf-inner" data-hero-inner>
+      <div class="pf-copy">
+        <p class="label-text text-accent pf-eyebrow">The platform</p>
+        <h1 class="pf-title" id="platform-hero-title">Your whole portfolio's risk, in one view.</h1>
+        <p class="body-s pf-intro">Kestrel connects to your holdings, watches the market around the clock and tells you what needs attention, in plain language.</p>
+      </div>
+
+      <div class="pf-tabs" role="tablist" aria-label="Platform features">
+        {tabs.map(([k, l, i], n) => (
+          <button type="button" class:list={['pf-tab', { 'is-on': n === 0 }]} role="tab" id={`pf-tab-${k}`} data-tab={k} aria-selected={n === 0 ? 'true' : 'false'} aria-controls="pf-app">
+            <span class="pf-tab-icon" set:html={ic(i)} />{l}
+          </button>
+        ))}
+      </div>
+
+      <div class="pf-app" id="pf-app" role="tabpanel" aria-labelledby="pf-tab-risk" data-app>
+        <aside class="pf-side">
+          <div class="pf-sb"><LogoMark class="pf-side-logo" aria-hidden="true" /><span class="pf-ico pf-muted" set:html={ic('side')} /></div>
+          <div class="pf-sb pf-ws">
+            <span class="pf-row"><img class="pf-av" src={northwind} alt="" width="21" height="21" /><span class="pf-medium">Northwind Capital</span></span>
+            <span class="pf-ico pf-ico-s pf-muted" set:html={ic('ud')} />
+          </div>
+          <div class="pf-sb pf-search pf-muted"><span class="pf-row pf-row-s"><span class="pf-ico" set:html={ic('search')} />Search</span><kbd>/</kbd></div>
+          <ul class="pf-nav">
+            {nav.map(([l, i, n, t]) => (
+              <li class:list={['pf-ni', { 'is-on': t === 'risk' }]} data-nav={t}><span class="pf-row"><span class="pf-ico" set:html={ic(i)} />{l}</span><span class="pf-count">{n}</span></li>
+            ))}
+          </ul>
+          <p class="pf-cap">Watchlists</p>
+          <ul class="pf-nav">
+            {watch.map(([l, c]) => <li class="pf-wl"># {l}<span class="pf-dot" style={`background:${c}`}></span></li>)}
+          </ul>
+        </aside>
+        <section class="pf-list" aria-label="List">
+          <div class="pf-pane is-on" id="pf-L-risk"></div><div class="pf-pane" id="pf-L-alerts"></div><div class="pf-pane" id="pf-L-ai"></div>
+        </section>
+        <section class="pf-detail" aria-label="Detail" aria-live="polite">
+          <div class="pf-pane is-on" id="pf-D-risk"></div><div class="pf-pane" id="pf-D-alerts"></div><div class="pf-pane" id="pf-D-ai"></div>
+        </section>
+        <div class="pf-cursor" data-cursor aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 2.5l15.5 9.2-6.7 1.6 3.8 7.1-2.6 1.4-3.8-7.1-4.9 4.6z" fill="#fff" stroke="#452724" stroke-width="1.5" stroke-linejoin="round" /></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Haze and progressive blur fade the app window into the field (Figma 63:9335). -->
+    <div class="pf-haze" aria-hidden="true"><Image class="pf-haze-media" src={haze} alt="" width={1790} height={252} /></div>
+    <div class="pf-pblur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/platform/hero-demo';
+  import { initHeroPin } from '@/scripts/platform/hero-pin';
+  initHeroPin();
+</script>
+
+<style>
+  .platform-hero { position: relative; padding: var(--_layout---window--inset); background-color: var(--_colors-semantic---background--page); }
+  .pf-window {
+    position: relative; overflow: clip; isolation: isolate;
+    height: max(calc(100svh - 2 * var(--_layout---window--inset)), 56em);
+    border-radius: var(--_radius---20, 1.25em);
+    background-color: var(--_colors-semantic---background--surface);
+  }
+  .pf-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .pf-bg :global(.pf-bg-media) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; }
+  .pf-bg-clouds { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* Pinned (requested): the window sticks while the copy + app slide up until the whole app is in view.
+     The track's extra height (--pin-travel) is measured by scripts/platform/hero-pin.ts. */
+  .platform-hero[data-hero-pin] { height: calc(100svh + var(--pin-travel, 0px)); }
+  .platform-hero[data-hero-pin] .pf-window { position: sticky; top: var(--_layout---window--inset); }
+  .pf-inner { will-change: transform; }
+  .pf-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding-top: 9.7143em; } /* 136px */
+  .pf-copy { display: flex; flex-direction: column; align-items: center; gap: 1.7143em; text-align: center; } /* 24px */
+  .pf-title {
+    width: 10.0641em; /* 785px at 78px */
+    font-family: var(--_typography-role---family--display); font-weight: 400;
+    font-size: 5.5714em; line-height: 0.9; letter-spacing: -0.04em; color: var(--_colors---brand--ink);
+  }
+  .pf-eyebrow { font-family: var(--_typography-scale---family--base); font-size: 1em; line-height: 1.2; letter-spacing: 0.04em; color: var(--_colors---brand--accent); } /* 14px · Figma 63:9666 */
+  .pf-intro { width: 32em; font-size: 1em; line-height: 1.56; letter-spacing: -0.01em; } /* 448px · 14px */
+
+  /* Tab switch (Figma 65:11400) */
+  .pf-tabs {
+    display: flex; gap: 0.2857em; padding: 0.2857em; margin-top: 4em; /* 56px */
+    border-radius: 1em; border: 1px solid #ffffffb3; background-color: #ffffff40;
+    -webkit-backdrop-filter: blur(0.5em); backdrop-filter: blur(0.5em);
+  }
+  .pf-tab {
+    display: flex; align-items: center; gap: 0.6667em; padding: 0.8333em 1.5em 0.8333em 1.3333em; /* 10 / 18 / 10 / 16 at 12px */
+    border: 0; border-radius: 0.8333em; background: transparent; cursor: pointer;
+    font-family: inherit; font-size: 0.8571em; line-height: 1; letter-spacing: -0.02em; color: var(--_colors---brand--ink);
+    transition: background-color 0.3s, box-shadow 0.3s;
+  }
+  .pf-tab:hover { background-color: #ffffff59; }
+  .pf-tab.is-on { background-color: #fff; box-shadow: 0 0.3333em 1em #45272414; }
+  .pf-tab:focus-visible { outline: 2px solid var(--_colors---brand--accent); outline-offset: 2px; }
+  .pf-tab-icon { display: block; width: 1.3333em; height: 1.3333em; }
+  .pf-tab-icon :global(svg) { width: 100%; height: 100%; }
+  .pf-tab.is-on .pf-tab-icon { color: var(--_colors---status--risk-high); }
+
+  /* App window (Figma 65:11181): 994 × 737, clipped by the blush window at the bottom */
+  .pf-app {
+    --ink: #452724; --mid: #8e6e6e; --soft: #beb2b0; --cream: #eeded3; --panel: #fbf6f4; --line: #45272414;
+    --high: #b5574b; --med: #c9925e; --low: #7e8b5a;
+    position: relative; flex: none; display: flex; gap: 0.5714em; padding: 0.5714em; margin-top: 3.1429em; /* 44px */
+    width: 71em; height: 52.5714em;
+    border: 0.5em solid #ffffff4d; border-radius: 1.2857em;
+    background-color: #f5e6e1; box-shadow: 0 1.7143em 4.5714em #4527241f;
+    -webkit-backdrop-filter: blur(1.6em); backdrop-filter: blur(1.6em);
+    font-family: var(--_typography-scale---family--ui); color: var(--ink); letter-spacing: -0.01em;
+    font-size: 1em; line-height: 1.25; text-align: left;
+  }
+  .pf-app :global(button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; letter-spacing: inherit; }
+  .pf-app :global(svg) { display: block; }
+
+  .pf-side { width: 12.5714em; flex: none; display: flex; flex-direction: column; gap: 0.8571em; padding: 0.8571em 0.7143em; font-size: 0.7443em; } /* 10.4px text */
+  .pf-side > * { font-size: 1em; }
+  .pf-sb, .pf-app :global(.sb) { display: flex; align-items: center; justify-content: space-between; }
+  .pf-row, .pf-app :global(.row) { display: flex; align-items: center; gap: 0.7692em; }
+  .pf-row-s { gap: 0.6154em; }
+  .pf-side-logo { width: 1.8462em; height: auto; }
+  .pf-ico { display: block; width: 1.1538em; height: 1.1538em; flex: none; }
+  .pf-ico-s { width: 1em; height: 1em; }
+  .pf-ico :global(svg) { width: 100%; height: 100%; }
+  .pf-muted { color: var(--mid); }
+  .pf-medium { font-weight: 500; white-space: nowrap; }
+  .pf-ws { padding: 0.5385em 0.7692em 0.5385em 0.6154em; border-radius: 0.7692em; background-color: #ffffff99; }
+  .pf-av { width: 2em; height: 2em; border-radius: 0.6154em; object-fit: cover; }
+  .pf-search { padding: 0.6154em 0.7692em; }
+  .pf-search kbd { font: inherit; font-size: 0.8462em; padding: 0.0769em 0.4615em; border-radius: 0.3077em; background-color: #4527240f; }
+  .pf-nav { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.1538em; }
+  .pf-ni { display: flex; align-items: center; justify-content: space-between; padding: 0.6154em 0.7692em; border-radius: 0.6154em; color: var(--mid); transition: background-color 0.3s, color 0.3s; }
+  .pf-ni.is-on { background-color: #ffffffd9; color: var(--ink); font-weight: 500; }
+  .pf-count { font-size: 0.9231em; font-weight: 400; color: var(--mid); }
+  .pf-cap, .pf-app :global(.cap) { font-size: 0.8462em; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; color: var(--mid); margin: 0; }
+  .pf-app :global(.cap) { font-size: 0.6286em; }
+  .pf-wl { display: flex; align-items: center; justify-content: space-between; padding: 0.5385em 0.9231em 0.5385em 0.7692em; }
+  .pf-dot, .pf-app :global(.dot) { display: inline-block; flex: none; width: 0.5385em; height: 0.5385em; border-radius: 50%; }
+
+  .pf-list, .pf-detail { position: relative; overflow: hidden; border-radius: 0.8571em; }
+  .pf-list { width: 24em; flex: none; background-color: var(--panel); }
+  .pf-detail { flex: 1; background-color: #fff; }
+  .pf-pane { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+  .pf-pane.is-on { opacity: 1; pointer-events: auto; }
+  .pf-list .pf-pane { gap: 1.0286em; padding: 1.7143em 1.6em 1.3714em; } /* 24 / 22 / 19 */
+  .pf-detail .pf-pane { gap: 1.2571em; padding: 1.4857em 2.0571em 1.6em; }  /* 21 / 29 / 22 */
+
+  /* Pane content (rendered by hero-demo.ts) */
+  .pf-app :global(.pic) { display: block; width: 1.4857em; height: 1.4857em; color: var(--mid); }
+  .pf-app :global(.pic svg) { width: 100%; height: 100%; }
+  .pf-app :global(.ptitle) { font-size: 1.9468em; letter-spacing: -0.03em; line-height: 1; margin: 0; }
+  .pf-app :global(.chips) { display: flex; gap: 0.3436em; }
+  .pf-app :global(.chip) { font-size: 0.6871em; padding: 0.5em 1em; border-radius: 999em; border: 0.0833em solid #4527241f; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+  .pf-app :global(.chip.on) { background-color: var(--ink); border-color: var(--ink); color: var(--cream); }
+  .pf-app :global(.stack) { display: flex; flex-direction: column; gap: 0.4581em; }
+  .pf-app :global(.card) {
+    display: flex; flex-direction: column; gap: 0.6871em; padding: 0.8016em 0.9161em 0.8016em 0.8016em;
+    border-radius: 0.6871em; background-color: #ffffff99; border: 0.0573em solid transparent; text-align: left; width: 100%;
+    transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .pf-app :global(.card.sel) { background-color: #fff; border-color: #b5574b59; box-shadow: 0 0.3436em 0.9161em #4527240f; }
+  .pf-app :global(.av) { position: relative; flex: none; width: 1.7177em; height: 1.7177em; border-radius: 0.4581em; overflow: hidden; }
+  .pf-app :global(.av.xl) { width: 2.5194em; height: 2.5194em; }
+  .pf-app :global(.av img) { position: absolute; max-width: none; }
+  .pf-app :global(.t) { font-size: 0.8016em; font-weight: 500; letter-spacing: -0.01em; }
+  .pf-app :global(.s) { font-size: 0.6871em; color: var(--mid); margin-top: 0.1667em; }
+  .pf-app :global(.val) { font-size: 1.0306em; letter-spacing: -0.02em; }
+  .pf-app :global(.track) { height: 0.1718em; border-radius: 0.0859em; background-color: var(--line); overflow: hidden; }
+  .pf-app :global(.track.lg) { height: 0.229em; }
+  .pf-app :global(.track i) { display: block; height: 100%; border-radius: inherit; transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .pf-app :global(.meta) { font-size: 0.7443em; color: var(--mid); }
+  .pf-app :global(.pill) { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.3333em 0.75em; border-radius: 999em; font-size: 0.6871em; font-weight: 500; }
+  .pf-app :global(.pill .dot) { width: 0.5em; height: 0.5em; }
+  .pf-app :global(.icons) { display: flex; gap: 0.9161em; color: var(--mid); }
+  .pf-app :global(.icons svg) { width: 0.9161em; height: 0.9161em; }
+  .pf-app :global(.big) { font-size: 3.6645em; letter-spacing: -0.04em; line-height: 1; }
+  .pf-app :global(.hr) { height: 0.0573em; background-color: #45272412; flex: none; }
+  .pf-app :global(.h3) { font-size: 0.9734em; font-weight: 500; }
+  .pf-app :global(.fac) { display: flex; flex-direction: column; gap: 0.4581em; font-size: 0.8016em; }
+  .pf-app :global(.fac .meta) { font-size: 0.9286em; }
+  .pf-app :global(.btns) { display: flex; gap: 0.5714em; }
+  .pf-app :global(.btn) { font-size: 0.8016em; padding: 0.7143em 1.1429em; border-radius: 0.2857em; border: 1px solid #4527242e; transition: background-color 0.3s; }
+  .pf-app :global(.btn.dark) { background-color: var(--ink); border-color: var(--ink); color: var(--cream); }
+  .pf-app :global(.chartbox) { background-color: var(--panel); border-radius: 0.8571em; padding: 1em 1.1429em; }
+  .pf-app :global(.facts .r), .pf-app :global(.changes .r) { display: flex; justify-content: space-between; align-items: center; padding: 0.7143em 0; border-bottom: 1px solid var(--line); font-size: 0.8016em; }
+  .pf-app :global(.facts .r:last-child), .pf-app :global(.changes .r:last-child) { border: 0; }
+  .pf-app :global(.facts .r > span) { display: flex; align-items: center; gap: 0.5em; color: var(--mid); }
+  .pf-app :global(.facts svg) { width: 1em; height: 1em; }
+  .pf-app :global(.grp) { display: flex; flex-direction: column; gap: 0.4581em; }
+  .pf-app :global(.grph) { font-size: 0.7443em; font-weight: 500; margin-top: 0.3em; }
+  .pf-app :global(.grph em) { font-style: normal; font-weight: 400; color: var(--mid); margin-left: 0.5em; }
+  .pf-app :global(.new) { animation: pf-drop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  /* The app is clipped by the window bottom, so the ask bar follows the conversation instead of pinning to the pane bottom. */
+  .pf-app :global(.conv) { display: flex; flex-direction: column; gap: 1em; flex: none; }
+  .pf-app :global(.q) { align-self: flex-end; background-color: var(--ink); color: var(--cream); border-radius: 0.8571em 0.8571em 0.2857em 0.8571em; padding: 0.7143em 1em; font-size: 0.8016em; }
+  .pf-app :global(.ans) { font-size: 0.9161em; line-height: 1.5; }
+  .pf-app :global(.ans b) { color: var(--high); font-weight: 400; }
+  .pf-app :global(.changes) { background-color: var(--panel); border-radius: 0.8571em; padding: 0.1429em 1em; }
+  .pf-app :global(.sug) { display: flex; justify-content: space-between; align-items: center; padding: 0.8571em 1em; border-radius: 0.8571em; background-color: #7e8b5a1a; border: 1px solid #7e8b5a40; font-size: 0.8016em; }
+  .pf-app :global(.sug .btn) { font-size: 0.8571em; }
+  .pf-app :global(.fade) { opacity: 0; translate: 0 0.4em; transition: opacity 0.45s, translate 0.45s; }
+  .pf-app :global(.fade.in) { opacity: 1; translate: 0 0; }
+  .pf-app :global(.typing) { display: flex; gap: 0.2857em; }
+  .pf-app :global(.typing i) { width: 0.4286em; height: 0.4286em; border-radius: 50%; background-color: var(--soft); animation: pf-blink 1s infinite; }
+  .pf-app :global(.typing i:nth-child(2)) { animation-delay: 0.15s; }
+  .pf-app :global(.typing i:nth-child(3)) { animation-delay: 0.3s; }
+  .pf-app :global(.ask) { display: flex; align-items: center; justify-content: space-between; padding: 0.4286em 0.4286em 0.4286em 1.1429em; border-radius: 999em; border: 1px solid #4527241a; background-color: var(--panel); font-size: 0.8571em; transition: border-color 0.3s; }
+  .pf-app :global(.ask.focus) { border-color: #b5574b80; }
+  .pf-app :global(.ask .ph) { color: var(--soft); }
+  .pf-app :global(.ask .ph.typed) { color: var(--ink); }
+  .pf-app :global(.caret) { display: inline-block; width: 1px; height: 1em; margin-left: 1px; vertical-align: -0.15em; background-color: var(--ink); animation: pf-blink 0.9s infinite; }
+  .pf-app :global(.send) { display: grid; place-items: center; width: 2.2857em; height: 2.2857em; border-radius: 50%; background-color: var(--ink) !important; color: var(--cream) !important; }
+  .pf-app :global(.send svg) { width: 1em; height: 1em; }
+  .pf-app :global(.empty) { padding: 2.2857em 0; display: flex; flex-direction: column; align-items: center; gap: 0.7143em; text-align: center; color: var(--mid); font-size: 0.8571em; }
+  .pf-app :global(.empty svg) { width: 2em; height: 2em; color: var(--high); }
+  .pf-app :global(.spark-line), .pf-app :global(.gauge-arc), .pf-app :global(.alert-line) { transition: stroke-dashoffset 1.1s cubic-bezier(0.2, 0.8, 0.2, 1), stroke 0.4s; }
+
+  /* Cursor: white arrow with an ink outline (shared look with the agent cursors lower on the page) */
+  .pf-cursor {
+    position: absolute; left: 0; top: 0; z-index: 20; width: 1.5714em; height: 1.5714em; pointer-events: none; opacity: 0;
+    filter: drop-shadow(0 0.2143em 0.4286em #4527244d);
+    transition: transform 0.42s cubic-bezier(0.45, 0.05, 0.25, 1), opacity 0.3s;
+  }
+  .pf-cursor svg { width: 100%; height: 100%; transition: transform 0.12s; transform-origin: 20% 15%; }
+  .pf-cursor.is-down svg { transform: scale(0.82); }
+  .pf-app :global(.pf-ripple) {
+    position: absolute; z-index: 19; width: 2.4286em; height: 2.4286em; margin: -1.2143em 0 0 -1.2143em; border-radius: 50%;
+    border: 2px solid var(--high); pointer-events: none; animation: pf-ripple 0.55s ease-out forwards;
+  }
+  @keyframes pf-ripple { from { transform: scale(0.3); opacity: 0.9; } to { transform: scale(1.3); opacity: 0; } }
+  @keyframes pf-drop { from { opacity: 0; transform: translateY(-0.875em) scale(0.98); } to { opacity: 1; transform: none; } }
+  @keyframes pf-blink { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+  .pf-haze { position: absolute; left: -12.8%; right: -12.8%; bottom: -3.8em; height: 18em; z-index: 2; pointer-events: none; }
+  .pf-haze :global(.pf-haze-media) { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  .pf-pblur { position: absolute; inset: auto 0 0; height: 24%; z-index: 3; pointer-events: none; }
+  .pf-pblur i { position: absolute; inset: 0; }
+  .pf-pblur i:nth-child(1) { backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px); mask: linear-gradient(transparent 0%, #000 30%); -webkit-mask: linear-gradient(transparent 0%, #000 30%); }
+  .pf-pblur i:nth-child(2) { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask: linear-gradient(transparent 25%, #000 55%); -webkit-mask: linear-gradient(transparent 25%, #000 55%); }
+  .pf-pblur i:nth-child(3) { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); mask: linear-gradient(transparent 50%, #000 80%); -webkit-mask: linear-gradient(transparent 50%, #000 80%); }
+  .pf-pblur i:nth-child(4) { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); mask: linear-gradient(transparent 75%, #000 100%); -webkit-mask: linear-gradient(transparent 75%, #000 100%); }
+
+  /* Phones: scale the whole hero so the 71em app window fits with a 16px gutter (the artifact's stage scale). */
+  @media (max-width: 767px) {
+    .platform-hero[data-hero-pin] { height: auto; }
+    .platform-hero[data-hero-pin] .pf-window { position: relative; top: 0; }
+    .platform-hero { font-size: calc((100vw - 2rem) / 71); }
+    .pf-window { height: auto; padding-bottom: 0; }
+    .pf-inner { padding-top: 22em; }
+    .pf-title { font-size: 9em; width: 7.5em; }
+    .pf-intro { font-size: 2.6em; width: 24em; }
+    .pf-eyebrow { font-size: 2.6em; }
+    .pf-copy { gap: 3em; padding-inline: 2em; }
+    .pf-tabs { font-size: 2.2em; margin-top: 3.5em; }
+    .pf-app { margin-top: 4em; height: 46em; }
+    .pf-pblur { height: 10%; }
+    .pf-haze { height: 10em; bottom: -3em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pf-app :global(*), .pf-cursor, .pf-tab { transition: none !important; animation: none !important; }
+  }
+</style>

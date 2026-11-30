@@ -1,0 +1,27 @@
+---
+/** Contact / Book a demo — Figma 63:8520 (1440 × 900). No site nav or footer. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactForm from '@/components/contact/ContactForm.astro';
+import ContactAside from '@/components/contact/ContactAside.astro';
+import { site } from '@/data/site';
+---
+<BaseLayout title={`Book a demo — ${site.name}`} namespace="contact" nav={false} footer={false}>
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="contact-window">
+      <ContactForm />
+      <ContactAside />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Figma: 10px white frame, blush window r20 with 12px padding/gap; image panel 684px wide. */
+  .contact { min-height: 100vh; min-height: 100svh; padding: 0.7143em; display: flex; }
+  .contact-window {
+    flex: 1; display: grid; grid-template-columns: 1fr 48.8571em; gap: 0.8571em; padding: 0.8571em;
+    min-height: calc(100svh - 1.4286em); border-radius: 1.4286em;
+    background-color: var(--_colors---brand--blush-soft);
+  }
+  @media (max-width: 1199px) { .contact-window { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 899px) { .contact-window { grid-template-columns: 1fr; min-height: 0; } }
+</style>

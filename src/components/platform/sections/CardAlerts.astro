@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import CardHeader from './CardHeader.astro';
+import area from '@/assets/platform/vol-area.svg';
+import line from '@/assets/platform/vol-line.svg';
+import threshold from '@/assets/platform/vol-threshold.svg';
+import ring from '@/assets/platform/vol-marker-ring.svg';
+import marker from '@/assets/platform/vol-marker.svg';
+---
+<div class="pf-card">
+  <CardHeader />
+  <p class="pf-card-title">Alerts</p>
+  <div class="pf-alert" data-agent-target="alert">
+    <div class="pf-alert-top"><span class="pf-pill is-high"><span class="pf-dot is-high" />High risk</span><span class="pf-alert-time">now</span></div>
+    <p class="pf-alert-title">Tesla volatility above 30-day range</p>
+    <p class="pf-alert-body">The position is now 6.2% of your portfolio, close to your 7% limit.</p>
+  </div>
+  <div class="pf-chart">
+    <div class="pf-chart-top"><span class="pf-chart-name">Volatility · last 30 days</span><span class="pf-chart-note" data-agent-target="threshold-label">Alert threshold</span></div>
+    <div class="pf-chart-plot">
+      <Image src={area} alt="" class="pf-vol-area" />
+      <Image src={line} alt="" class="pf-vol-line" />
+      <Image src={threshold} alt="" class="pf-vol-threshold" />
+      <Image src={ring} alt="" class="pf-vol-ring" data-agent-target="crossing" />
+      <Image src={marker} alt="" class="pf-vol-marker" />
+    </div>
+  </div>
+  <div class="pf-watch" data-agent-target="watch-energy">
+    <div class="pf-watch-top"><span class="pf-watch-status"><span class="pf-dot is-medium" />Monitoring</span><span>1h</span></div>
+    <p>Oil supply shock exposure in Energy</p>
+  </div>
+  <div class="pf-watch" data-agent-target="watch-reits">
+    <div class="pf-watch-top"><span class="pf-watch-status"><span class="pf-dot is-medium" />Monitoring</span><span>3h</span></div>
+    <p>Rate sensitivity rising on REITs</p>
+  </div>
+</div>

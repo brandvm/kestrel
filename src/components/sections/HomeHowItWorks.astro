@@ -1,0 +1,172 @@
+---
+/** How it works — Figma 56:6032. Three steps (Connect · Watch · Act), each a photo card with a product UI card on it.
+ *  No 3D hover (requested). The cards appear one by one as a process, and each UI plays its interaction
+ *  (scripts/modules/how-it-works.ts). Figma px ÷ 14 = em (1440 frame). */
+import { Image } from 'astro:assets';
+import connect from '@/assets/how/connect.png';
+import watch from '@/assets/how/watch.png';
+import act from '@/assets/how/act.png';
+import haze from '@/assets/how/haze.png';
+import radarRaw from '@/assets/how/radar.svg?raw';
+
+const radar = radarRaw
+  .replace(/ width="200" height="200"/, ' width="100%" height="100%"')
+  .replace(/ style="display: block;"/, '')
+  .replace(/id="([^"]+)"/g, 'id="how-radar-$1"')
+  .replace(/url\(#([^)]+)\)/g, 'url(#how-radar-$1)');
+const check = '<svg viewBox="0 0 14 14" fill="none"><path d="M11.6667 3.5L5.25 9.91667L2.33333 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>';
+const accounts = [
+  { logo: 'IB', name: 'IBKR', holdings: '32 holdings' },
+  { logo: 'SC', name: 'Charles Schwab', holdings: '16 holdings' },
+];
+---
+<div class="how" id="how-it-works-steps" data-how>
+  <header class="how-head" data-reveal-group>
+    <p class="label-text text-accent" data-reveal>HOW IT WORKS</p>
+    <h2 class="how-title" data-reveal="lines">Set up in minutes. Protected from day one.</h2>
+  </header>
+
+  <ol class="how-steps">
+    <!-- 1 · Connect -->
+    <li class="how-step" data-how-step>
+      <div class="how-card">
+        <Image class="how-photo" src={connect} alt="" widths={[600, 900, 1200]} sizes="(min-width: 1000px) 27em, 90vw" quality={90} loading="lazy" data-how-photo />
+        <div class="how-ui is-connect" data-how-ui aria-hidden="true">
+          <div class="how-row"><span class="how-ui-title">Connect portfolio</span><span class="how-muted"><span data-how-count="48">0</span> holdings</span></div>
+          {accounts.map((a) => (
+            <div class="how-account" data-how-account>
+              <div class="how-who"><span class="how-logo">{a.logo}</span><span class="how-stack"><span class="how-name">{a.name}</span><span class="how-sub">{a.holdings}</span></span></div>
+              <span class="how-status">
+                <span class="how-spinner" data-how-spinner></span>
+                <span class="how-check" data-how-check set:html={check} />
+                <span class="how-status-text" data-how-status>Connecting</span>
+              </span>
+            </div>
+          ))}
+          <div class="how-upload" data-how-upload>
+            <svg class="how-upload-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M15.75 11.25V14.25C15.75 14.6478 15.592 15.0294 15.3107 15.3107C15.0294 15.592 14.6478 15.75 14.25 15.75H3.75C3.35218 15.75 2.97064 15.592 2.68934 15.3107C2.40804 15.0294 2.25 14.6478 2.25 14.25V11.25" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#8E6E6E"/>
+              <g data-how-arrow><path d="M12.75 6L9 2.25L5.25 6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#8E6E6E"/><path d="M9 2.25V11.25" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#8E6E6E"/></g>
+            </svg>
+            <span class="how-muted">Upload holdings (.csv)</span>
+          </div>
+        </div>
+        <div class="how-haze"><Image src={haze} alt="" class="how-haze-img" /></div>
+      </div>
+      <div class="how-text" data-how-text><h3 class="how-step-title">Connect.</h3><p class="body-s">Link your portfolio or upload holdings.</p></div>
+    </li>
+
+    <!-- 2 · Watch -->
+    <li class="how-step" data-how-step>
+      <div class="how-card">
+        <Image class="how-photo" src={watch} alt="" widths={[600, 900, 1200]} sizes="(min-width: 1000px) 27em, 90vw" quality={90} loading="lazy" data-how-photo />
+        <div class="how-haze"><Image src={haze} alt="" class="how-haze-img" /></div>
+        <div class="how-ui is-watch" data-how-ui aria-hidden="true">
+          <div class="how-row"><span class="how-ui-title">Live scan</span><span class="how-live"><i data-how-live></i><span class="how-muted">24/7</span></span></div>
+          <div class="how-radar" data-how-radar set:html={radar} />
+          <div class="how-pills">
+            <span class="how-pill is-green" data-how-pill><i></i>Prices</span>
+            <span class="how-pill is-amber" data-how-pill><i></i>News</span>
+            <span class="how-pill is-red" data-how-pill><i></i>Macro</span>
+          </div>
+        </div>
+      </div>
+      <div class="how-text" data-how-text><h3 class="how-step-title">Watch.</h3><p class="body-s">Kestrel monitors prices, news and macro data 24/7.</p></div>
+    </li>
+
+    <!-- 3 · Act -->
+    <li class="how-step" data-how-step>
+      <div class="how-card">
+        <Image class="how-photo" src={act} alt="" widths={[600, 900, 1200]} sizes="(min-width: 1000px) 27em, 90vw" quality={90} loading="lazy" data-how-photo />
+        <div class="how-photo-tint"></div>
+        <div class="how-haze is-top"><Image src={haze} alt="" class="how-haze-img" /></div>
+        <div class="how-ui is-act" data-how-ui aria-hidden="true">
+          <div class="how-row"><span class="how-pill is-red" data-how-risk><i></i>High risk</span><span class="how-muted">now</span></div>
+          <p class="how-alert">NVDA is <span data-how-count="14">0</span>% of your portfolio</p>
+          <div class="how-divider"></div>
+          <p class="how-eyebrow">SUGGESTED NEXT STEP</p>
+          <div class="how-suggest" data-how-suggest>
+            <span class="how-stack"><span class="how-name">Reduce NVDA to 10%</span><span class="how-green">Risk score <span data-how-from>72</span> → <span data-how-to>72</span></span></span>
+            <svg class="how-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33333 8H12.6667" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#8E6E6E"/><path d="M8 3.33333L12.6667 8L8 12.6667" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#8E6E6E"/></svg>
+          </div>
+          <div class="how-buttons">
+            <span class="how-btn is-primary" data-how-apply><span data-how-apply-label>Apply</span></span>
+            <span class="how-btn" data-how-dismiss>Dismiss</span>
+          </div>
+        </div>
+      </div>
+      <div class="how-text" data-how-text><h3 class="how-step-title">Act.</h3><p class="body-s">Get clear alerts and next steps before risk hits.</p></div>
+    </li>
+  </ol>
+</div>
+
+<style>
+  /* 1em = 14px on the 1440 frame, like the footer and demo. */
+  .how { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 4.857em; }
+  .how-head { display: flex; flex-direction: column; align-items: center; gap: 1.714em; text-align: center; }
+  .how-title { margin: 0; max-width: 11.5em; font-size: 2.857em; font-weight: 400; line-height: 1.2; letter-spacing: -0.04em; }
+  .how-steps { width: 100%; max-width: 85.43em; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.714em; margin: 0; padding: 0; list-style: none; }
+  .how-step { display: flex; flex-direction: column; gap: 1.714em; }
+
+  .how-card { position: relative; aspect-ratio: 384 / 471; border-radius: 1.714em; overflow: hidden; isolation: isolate; }
+  .how-card :global(.how-photo) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .how-photo-tint { position: absolute; inset: 0; background: linear-gradient(#f0dbd500, #f0dbd521 55%, #f0dbd56e); }
+  /* Figma's soft haze strip (2928 × 229, 754 px left of the card), blurred behind and feathered in. */
+  .how-haze { position: absolute; left: -196.4%; width: 762.5%; height: 48.6%; bottom: -18.9%;
+    -webkit-backdrop-filter: blur(0.5em); backdrop-filter: blur(0.5em);
+    -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+  .how-haze.is-top { top: -8%; bottom: auto; transform: scaleY(-1); }
+  .how-haze :global(.how-haze-img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* UI cards (Inter, like the product). */
+  .how-ui {
+    position: absolute; z-index: 2; width: 78.125%; display: flex; flex-direction: column; gap: 0.857em;
+    padding: 1.571em; border-radius: 1.143em; background-color: #fff; border: 1px solid #4527240f;
+    box-shadow: 0 1.143em 2.857em #45272414;
+    font-family: 'Inter Variable', system-ui, sans-serif; color: var(--_colors---brand--ink);
+  }
+  .how-ui.is-connect, .how-ui.is-act { left: 50%; top: 50%; translate: -50% -50%; }
+  .how-ui.is-watch { left: 10.9%; top: 16.7%; background-color: #f5f2ed; gap: 1em; }
+  .how-ui.is-act { gap: 1em; }
+  .how-row { display: flex; align-items: center; justify-content: space-between; }
+  .how-ui-title { font-size: 1em; font-weight: 500; letter-spacing: -0.01em; }
+  .how-muted { font-size: 0.857em; color: #8e6e6e; letter-spacing: -0.01em; }
+  .how-account { display: flex; align-items: center; justify-content: space-between; padding: 0.714em 0.857em 0.714em 0.714em; border: 1px solid #45272414; border-radius: 0.714em; }
+  .how-who { display: flex; align-items: center; gap: 0.714em; }
+  .how-logo { display: grid; place-items: center; width: 2em; height: 2em; border-radius: 0.571em; background-color: var(--_colors---brand--ink); color: #eeded3; font-size: 0.786em; font-weight: 500; }
+  .how-logo { width: 2.545em; height: 2.545em; border-radius: 0.727em; }
+  .how-stack { display: flex; flex-direction: column; gap: 1px; }
+  .how-name { font-size: 0.929em; font-weight: 500; letter-spacing: -0.01em; }
+  .how-sub { font-size: 0.786em; color: #8e6e6e; }
+  .how-status { position: relative; display: inline-flex; align-items: center; gap: 0.429em; color: #7e8b5a; font-size: 0.857em; font-weight: 500; }
+  .how-check { display: inline-grid; width: 1.167em; height: 1.167em; }
+  .how-check :global(svg) { width: 100%; height: 100%; }
+  .how-spinner { position: absolute; left: 0; width: 1.083em; height: 1.083em; border-radius: 50%; border: 1.5px solid #45272426; border-top-color: #8e6e6e; opacity: 0; }
+  .how-upload { display: flex; flex-direction: column; align-items: center; gap: 0.429em; padding-block: 1.286em; border: 1px dashed #45272440; border-radius: 0.714em; }
+  .how-upload-icon { width: 1.286em; height: 1.286em; overflow: visible; }
+
+  .how-live { display: inline-flex; align-items: center; gap: 0.429em; }
+  .how-live i { width: 0.5em; height: 0.5em; border-radius: 50%; background-color: #7e8b5a; }
+  .how-radar { align-self: center; width: 14.286em; height: 14.286em; }
+  .how-radar :global(svg) { display: block; width: 100%; height: 100%; overflow: visible; }
+  .how-pills { display: flex; justify-content: center; gap: 0.429em; }
+  .how-pill { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.333em 0.75em; border-radius: 999em; font-size: 0.857em; font-weight: 500; }
+  .how-pill i { width: 0.5em; height: 0.5em; border-radius: 50%; background-color: currentColor; }
+  .how-pill.is-green { color: #7e8b5a; background-color: #7e8b5a1f; }
+  .how-pill.is-amber { color: #c9925e; background-color: #c9925e1f; }
+  .how-pill.is-red { color: #b5574b; background-color: #b5574b1f; }
+
+  .how-alert { margin: 0; font-size: 1.071em; font-weight: 500; letter-spacing: -0.01em; }
+  .how-divider { height: 1px; background-color: #45272414; }
+  .how-eyebrow { margin: 0; font-size: 0.786em; font-weight: 500; letter-spacing: 0.06em; color: #8e6e6e; }
+  .how-suggest { display: flex; align-items: center; justify-content: space-between; padding: 0.857em; border-radius: 0.714em; background-color: #f0dbd573; }
+  .how-green { font-size: 0.857em; font-weight: 500; color: #7e8b5a; }
+  .how-arrow { width: 1.143em; height: 1.143em; }
+  .how-buttons { display: flex; gap: 0.571em; }
+  .how-btn { display: inline-flex; align-items: center; padding: 0.571em 1em; border-radius: 0.286em; border: 1px solid #4527242e; font-size: 0.857em; }
+  .how-btn.is-primary { background-color: var(--_colors---brand--ink); border-color: transparent; color: #eeded3; }
+
+  .how-text { display: flex; flex-direction: column; gap: 1.143em; max-width: 23.857em; }
+  .how-step-title { margin: 0; font-size: 2.357em; font-weight: 400; line-height: 1.1; letter-spacing: -0.04em; }
+  .how-text .body-s { color: var(--_colors-semantic---text--primary); }
+</style>

@@ -1,0 +1,53 @@
+---
+/**
+ * One Platform feature beat (Figma 80:4291, frames 1–6): blush panel, copy on one side,
+ * the app card centred, the three progress pills at the bottom.
+ * `agents` is the script for the AI agent cursors (src/scripts/platform/agent-cursors.ts):
+ * each agent visits [data-agent-target] elements inside this section.
+ */
+export interface AgentStep { target: string; label: string; action?: 'click' | 'hover' | 'select'; dwell?: number; fx?: number; fy?: number }
+export interface Agent { name: string; color: 'terracotta' | 'olive' | 'amber' | 'ink'; steps: AgentStep[] }
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  side: 'left' | 'right';
+  active: 0 | 1 | 2;
+  agents: Agent[];
+  /** Pinned mode: render as one beat layer of the pinned panel (PlatformSections), no own panel/pills/reveal. */
+  pinned?: boolean;
+}
+const { id, eyebrow, title, body, side, active, agents, pinned = false } = Astro.props;
+const pills = ['Risk score', 'Early alerts', 'AI insights'];
+---
+{pinned ? (
+  <div class={`pf-beat is-copy-${side}`} id={id} data-agent-stage data-agent-bounds data-pf-beat data-group={active} data-agent-active="false">
+    <div class="pf-copy" data-pf-copy>
+      <p class="pf-eyebrow">{eyebrow}</p>
+      <h2 class="pf-title">{title}</h2>
+      <p class="pf-body">{body}</p>
+    </div>
+    <div class="pf-card-slot" data-pf-card><slot /></div>
+    <div class="pf-agents" aria-hidden="true" data-agents={JSON.stringify(agents)}></div>
+  </div>
+) : (
+<section class="pf-section" id={id} data-agent-stage>
+  <div class={`pf-panel is-copy-${side}`} data-agent-bounds>
+    <div class="pf-copy" data-reveal-group>
+      <p class="pf-eyebrow" data-reveal>{eyebrow}</p>
+      <h2 class="pf-title" data-reveal="lines">{title}</h2>
+      <p class="pf-body" data-reveal>{body}</p>
+    </div>
+    <div class="pf-card-slot">
+      <slot />
+    </div>
+    <ul class="pf-progress" aria-label="Platform features">
+      {pills.map((p, i) => (
+        <li class:list={['pf-progress-pill', { 'is-active': i === active }]}><span class="pf-dot" />{p}</li>
+      ))}
+    </ul>
+    <div class="pf-agents" aria-hidden="true" data-agents={JSON.stringify(agents)}></div>
+  </div>
+</section>
+)}
