@@ -95,12 +95,15 @@ const clean = (svg: string) => svg.replace(/ id="[^"]*"/g, '');
 
   /* Mega menu — 1380 × 600 panel, 64px below the top (Figma px ÷ 16 at the site's 16px base here). */
   .mega {
-    position: absolute; left: 50%; top: calc(100% + 0.25em); translate: -50% 0;
+    /* Centred with auto margins, not translate: the production CSS minifier drops `translate` when the
+       same rule sets `transform`, which left the panel starting at the centre and sliding in sideways. */
+    position: absolute; left: 0; right: 0; margin-inline: auto; top: calc(100% + 0.25em);
     width: min(86.25em, calc(100vw - 2.5em)); height: min(37.5em, calc(100svh - 6em));
     display: flex; border-radius: 1em; overflow: clip; background-color: #fbf6f4;
     box-shadow: 0 1.5em 4em #4527241f, 0 0 0 1px #4527240f;
-    opacity: 0; transform: translateY(-0.5em);
-    transition: opacity var(--_motion---duration-fast) var(--_motion---ease-out), transform var(--_motion---duration-fast) var(--_motion---ease-out);
+    /* Open: drops 8px from under the nav while fading in (site motion tokens). */
+    opacity: 0; transform: translateY(calc(-1 * var(--_motion---shift))); transform-origin: 50% 0;
+    transition: opacity var(--_motion---duration-fast) var(--_motion---ease-out), transform var(--_motion---duration) var(--_motion---ease-out);
   }
   .mega[hidden] { display: flex; visibility: hidden; pointer-events: none; }
   .mega.is-open { opacity: 1; transform: none; }
