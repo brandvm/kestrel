@@ -3,7 +3,10 @@
  *  Below: How it works (HomeHowItWorks, Figma 56:6032). The hover module is perspective-hover.ts. */
 import StressTest from '@/components/tool/StressTest.astro';
 import HomeHowItWorks from '@/components/sections/HomeHowItWorks.astro';
+import Button from '@/components/ui/Button.astro';
 import { platform } from '@/data/sections';
+// BASE_URL has no trailing slash under a sub-path (GitHub Pages: /kestrel), so normalise before joining.
+const platformHref = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}platform`;
 ---
 <section class="section home-platform" id="platform" aria-labelledby="platform-title">
   <div class="s-wrapper home-platform-wrapper">
@@ -12,6 +15,7 @@ import { platform } from '@/data/sections';
         <p class="label-text text-accent" data-reveal>{platform.eyebrow}</p>
         <h2 class="d2 text-balance" id="platform-title" data-reveal="lines">{platform.title}</h2>
         <p class="body-s home-platform-body" data-reveal>{platform.body}</p>
+        <div class="home-platform-cta" data-reveal><Button href={platformHref}>Explore the platform</Button></div>
       </header>
 
       <!-- Compact 3D visual: image plate, the stress-test window and two cards on nearer planes. -->
@@ -40,6 +44,7 @@ import { platform } from '@/data/sections';
   .home-platform-top { align-self: stretch; display: grid; grid-template-columns: 1fr 34em; gap: 4em; align-items: center; }
   .home-platform-head { display: flex; flex-direction: column; gap: 1.5em; max-width: 32em; }
   .home-platform-body { max-width: 28em; }
+  .home-platform-cta { align-self: flex-start; margin-top: 0.5em; }
 
   /* 3D card: image plate with the app window floating on it. */
   .home-platform-stage { padding: 2em; }
