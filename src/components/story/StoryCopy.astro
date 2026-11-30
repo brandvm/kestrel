@@ -1,0 +1,18 @@
+---
+/** Story beat text: a D4 heading + Body S line. */
+interface Props { title?: string; body: string; align?: 'start' | 'center' }
+const { title, body, align = 'start' } = Astro.props;
+---
+<div class:list={['story-copy', { 'is-center': align === 'center' }]}>
+  <h2 class="d4 story-copy-title">{title ?? <slot />}</h2>
+  <p class="body-s story-copy-body">{body}</p>
+</div>
+
+<style>
+  .story-copy { display: flex; flex-direction: column; gap:1.5em; }
+  .story-copy.is-center { align-items: center; text-align: center; white-space: nowrap; }
+  .story-copy-title { max-width: 9.5152em; text-wrap: balance; }
+  .story-copy-body { max-width: 19.2143em; }
+  .story-copy.is-center .story-copy-title, .story-copy.is-center .story-copy-body { max-width: none; }
+  .story-copy :global(em) { font-style: normal; color: var(--_colors-semantic---text--accent); }
+</style>

@@ -1,0 +1,84 @@
+---
+/**
+ * Home window — the pinned block that holds ONLY the Home Hero and Home Intro sections.
+ * Everything inside is clipped by the window cutout (rounded card inset 8px from the viewport).
+ *
+ *   .home-pin                 tall scroll track (data-story)
+ *   └── .home-pin-sticky      pins to the viewport
+ *       └── .home-window      the cutout — clips everything, shrinks at the end (frame 13)
+ *           ├── .home-window-bg   back (landscape + ASCII clouds) · bird — decorative
+ *           ├── <slot />          section.home-hero (no stacking context, so its CTA can rise above the fg)
+ *           ├── .home-window-fg   front hills (bottom 25%) · then .home-window-haze — in front of the dashboard
+ *           └── <slot name="over"> section.home-intro, above everything
+ *
+ * Back layer fills the window; the front hills' main line sits 15% up from its bottom. Both: object-fit cover,
+ * anchored centre-bottom, with a little parallax. The front image's white sky was converted to alpha.
+ */
+import { Image } from 'astro:assets';
+import landscape from '@/assets/images/landscape.webp';
+import hillsFront from '@/assets/images/hills-front.png'; // transparent sky (alpha baked from the white original)
+import haze from '@/assets/images/haze.png';
+---
+<div class="home-pin" data-story>
+  <div class="home-pin-sticky">
+    <div class="home-window" data-track="card" data-story-stage>
+      <div class="home-window-bg" aria-hidden="true">
+        <div class="home-window-layer is-back" data-track="landscape">
+          <Image class="home-window-media" data-parallax="12" src={landscape} alt="" width={1672} height={941} loading="eager" quality={88} />
+          <canvas class="home-window-clouds" data-ascii-clouds data-parallax="12"></canvas>
+        </div>
+        <canvas class="home-window-bird" data-bird></canvas>
+      </div>
+      <slot />
+      <div class="home-window-fg" aria-hidden="true">
+        <div class="home-window-layer is-front">
+          <Image class="home-window-media" data-parallax="-50" data-parallax-end="0.26" src={hillsFront} alt="" width={1672} height={941} loading="eager" quality={88} />
+        </div>
+      </div>
+      <div class="home-window-haze" aria-hidden="true">
+        <div class="home-window-layer is-haze">
+          <Image class="home-window-media" data-parallax="-50" data-parallax-end="0.26" src={haze} alt="" width={1790} height={252} />
+        </div>
+      </div>
+      <slot name="over" />
+    </div>
+  </div>
+</div>
+
+<style>
+  .home-pin { position: relative; z-index: 1; height: 700vh; }
+  .home-pin-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; padding: var(--_layout---window--inset); }
+  .home-window {
+    position: relative; height: 100%; overflow: clip;
+    border-radius: var(--_radius---20);
+    background-color: var(--_colors-semantic---background--surface);
+  }
+
+  .home-window-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  /* Layers fill the window; scale happens around the centre-bottom (frames 11–12 zoom in). */
+  .home-window-layer { position: absolute; inset: 0; transform-origin: 50% 100%; will-change: transform, opacity; }
+  /* Media is 4em taller than the window and bottom-anchored, so the parallax never shows an edge. */
+  .home-window-layer :global(.home-window-media) {
+    position: absolute; left: 0; right: 0; bottom: -4em;
+    width: 100%; height: calc(100% + 4em); max-width: none;
+    object-fit: cover; object-position: 50% 100%;
+    will-change: transform; /* parallax: scripts/modules/parallax.ts (data-parallax = em travelled: + up, − down) */
+  }
+  /* Front hills: shown uncropped (transparent sky) at full window width. The image's main hill line
+     (64% down the image, which is 1672 × 941) sits at 85% of the window height, so the grass band covers
+     the bottom 15%; taller peaks rise above it naturally instead of being cut flat. */
+  /* The background travels 12em up over the pin, so it extends 12em below the window. */
+  .home-window-layer.is-back :global(.home-window-media) { bottom: -12em; height: calc(100% + 12em); }
+  .home-window-layer.is-front { container-type: size; }
+  .home-window-layer.is-front :global(.home-window-media) {
+    top: calc(85cqh - 0.64 * 100cqw * 941 / 1672); bottom: auto;
+    width: 100cqw; height: auto; object-fit: fill;
+  }
+  .home-window-layer.is-haze { top: auto; height: 16em; }
+  .home-window-fg { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+  .home-window-haze { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+  /* ASCII clouds sit on the sky and move with it (zoom + parallax). scripts/modules/ascii-clouds.ts */
+  .home-window-clouds { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+  .home-window-bird { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+</style>

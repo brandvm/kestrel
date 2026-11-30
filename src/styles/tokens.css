@@ -1,0 +1,124 @@
+/* Kestrel tokens — names and structure follow brandvm/wf-template (conventions.md §4:
+   Colors → Colors Semantic → Typography Scale → Typography Role → Layout → Spacing → Radius).
+   Values come from the Figma concept. Sizes are em (1em = 16px at the 1440 design frame). */
+:root {
+  /* Colors */
+  --_colors---brand--ink: #452724;
+  --_colors---brand--paper: #ffffff;
+  --_colors---brand--accent: #aa3b24;
+  --_colors---brand--blush: #f0dbd5;
+  --_colors---brand--blush-soft: #fbf6f4;
+  --_colors---brand--cream: #eeded3;
+  --_colors---brand--ink-hover: #5a3531;
+  --_colors---ink-tint--ink-muted: #8e6e6e;
+  --_colors---ink-tint--ink-8: #45272414;
+  --_colors---ink-tint--ink-14: #45272424;
+  --_colors---status--risk-high: #b5574b;
+  --_colors---status--risk-medium: #c9925e;
+  --_colors---status--risk-low: #7e8b5a;
+
+  /* Colors Semantic */
+  --_colors-semantic---background--page: var(--_colors---brand--paper);
+  --_colors-semantic---background--surface: var(--_colors---brand--blush);
+  --_colors-semantic---background--surface-soft: var(--_colors---brand--blush-soft);
+  --_colors-semantic---text--primary: var(--_colors---brand--ink);
+  --_colors-semantic---text--secondary: var(--_colors---ink-tint--ink-muted);
+  --_colors-semantic---text--accent: var(--_colors---brand--accent);
+  --_colors-semantic---text--on-ink: var(--_colors---brand--cream);
+  --_colors-semantic---border--subtle: var(--_colors---ink-tint--ink-8);
+  --_colors-semantic---button--background: var(--_colors---brand--ink);
+  --_colors-semantic---button--text: var(--_colors---brand--cream);
+  --_colors-semantic---button--background-hover: var(--_colors---brand--ink-hover);
+  --_colors-semantic---form--focus: var(--_colors---brand--accent);
+
+  /* Typography Scale */
+  --_typography-scale---family--base: 'BDO Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --_typography-scale---family--ui: 'Inter Variable', Inter, system-ui, sans-serif;
+  --_typography-scale---weight--regular: 400;
+  --_typography-scale---weight--medium: 500;
+  /* Line height and tracking are tuned for the browser, not copied from Figma:
+     big display type gets tighter leading and tracking, small text gets air. */
+  --_typography-scale---line-height--display: 1;      /* one-line wordmark: no extra box */
+  --_typography-scale---line-height--headline: 0.94;  /* 2-line closing statement; Figma's 0.8 clips descenders */
+  --_typography-scale---line-height--tight: 1.12;     /* 33px beat headings */
+  --_typography-scale---line-height--normal: 1.5;     /* 14px body */
+  --_typography-scale---letter-spacing--display: -0.045em;
+  --_typography-scale---letter-spacing--headline: -0.04em;
+  --_typography-scale---letter-spacing--heading: -0.025em;
+  --_typography-scale---letter-spacing--body: 0em;    /* small text reads better untightened */
+  --_typography-scale---letter-spacing--button: 0.005em;
+  --_typography-scale---letter-spacing--wide: 0.08em; /* uppercase eyebrow */
+
+  /* Typography Role (Figma px ÷ 16) */
+  --_typography-role---family--display: var(--_typography-scale---family--base);
+  --_typography-role---size--display: 12.5em;         /* 200px wordmark */
+  --_typography-role---weight--display: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--display: var(--_typography-scale---line-height--display);
+  --_typography-role---letter-spacing--display: var(--_typography-scale---letter-spacing--display);
+
+  --_typography-role---family--h1: var(--_typography-scale---family--base);
+  --_typography-role---size--h1: 8.1073em;            /* 129.717px closing statement */
+  --_typography-role---weight--h1: var(--_typography-scale---weight--medium);
+  --_typography-role---line-height--h1: var(--_typography-scale---line-height--headline);
+  --_typography-role---letter-spacing--h1: var(--_typography-scale---letter-spacing--headline);
+
+  --_typography-role---family--h2: var(--_typography-scale---family--base);
+  --_typography-role---size--h2: 3em;                 /* 48px section titles */
+  --_typography-role---weight--h2: var(--_typography-scale---weight--medium);
+  --_typography-role---line-height--h2: 1.04;
+  --_typography-role---letter-spacing--h2: -0.035em;
+
+  --_typography-role---family--h4: var(--_typography-scale---family--base);
+  --_typography-role---size--h4: 2.0625em;            /* 33px story beats */
+  --_typography-role---weight--h4: var(--_typography-scale---weight--medium);
+  --_typography-role---line-height--h4: var(--_typography-scale---line-height--tight);
+  --_typography-role---letter-spacing--h4: var(--_typography-scale---letter-spacing--heading);
+
+  --_typography-role---family--body: var(--_typography-scale---family--base);
+  --_typography-role---size--body: 0.875em;           /* 14px */
+  --_typography-role---weight--body: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--body: var(--_typography-scale---line-height--normal);
+  --_typography-role---letter-spacing--body: var(--_typography-scale---letter-spacing--body);
+
+  --_typography-role---family--label: var(--_typography-scale---family--base);
+  --_typography-role---size--label: 0.875em;          /* 14px eyebrow */
+  --_typography-role---weight--label: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--label: 1.2;
+  --_typography-role---letter-spacing--label: var(--_typography-scale---letter-spacing--wide);
+
+  --_typography-role---family--button: var(--_typography-scale---family--base);
+  --_typography-role---size--button: 0.75em;          /* 12px */
+  --_typography-role---weight--button: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--button: 1;
+  --_typography-role---letter-spacing--button: var(--_typography-scale---letter-spacing--button);
+
+  /* Layout */
+  --_layout---section--padding-v: 6em;
+  --_layout---section--padding-h: 1.25em;
+  --_layout---container--max-width: 86.25em; /* 1380px content row in the 1673 frame */
+  --_layout---content--gap: 1.5em;
+  --_layout---nav--height: 5.9375em;        /* 28px + 39px logo row + 28px */
+  --_layout---nav--padding-h: 1.75em;       /* window inset 8px + 20px */
+  --_layout---button--height: 3.0833em;     /* 37px at the 12px button size */
+  --_layout---window--inset: 0.5em;         /* 8px white frame around the home window */
+
+  /* Spacing */
+  --_spacing---none: 0em;
+  --_spacing---4: 0.25em;
+  --_spacing---8: 0.5em;
+  --_spacing---12: 0.75em;
+  --_spacing---16: 1em;
+  --_spacing---24: 1.5em;
+  --_spacing---32: 2em;
+
+  /* Radius */
+  /* Motion — one vocabulary for every transition and reveal (mirrored in scripts/modules/motion.ts). */
+  --_motion---ease-out: cubic-bezier(0.22, 1, 0.36, 1);      /* GSAP power3.out — reveals, hovers */
+  --_motion---ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);   /* GSAP power3.inOut — state changes */
+  --_motion---duration-fast: 0.25s;                          /* hovers */
+  --_motion---duration: 0.5s;                                /* state changes */
+  --_motion---shift: 0.5em;                                  /* 8px: the most anything travels */
+  --_radius---none: 0em;
+  --_radius---20: 1.25em;
+  --_radius---pill: 999em;
+}

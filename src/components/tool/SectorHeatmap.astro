@@ -1,0 +1,41 @@
+---
+/** Concept: sector roll-up — a heatmap where tile size is exposure and colour is risk. */
+import ToolWindow from './ToolWindow.astro';
+const tiles = [
+  { name: 'Technology', exp: '24%', s: 72, area: 'a' },
+  { name: 'Energy', exp: '12%', s: 54, area: 'b' },
+  { name: 'Financials', exp: '16%', s: 38, area: 'c' },
+  { name: 'Health', exp: '9%', s: 22, area: 'd' },
+  { name: 'Real estate', exp: '7%', s: 61, area: 'e' },
+];
+const tone = (s: number) => (s >= 60 ? 'high' : s >= 40 ? 'medium' : 'low');
+---
+<ToolWindow title="Sectors" meta="By exposure">
+  <div class="hm">
+    {tiles.map((t) => (
+      <div class:list={['hm-tile', `is-${tone(t.s)}`]} style={`grid-area:${t.area}`}>
+        <span class="hm-name">{t.name}</span>
+        <span class="hm-row"><span class="hm-s">{t.s}</span><span class="hm-exp">{t.exp}</span></span>
+      </div>
+    ))}
+  </div>
+</ToolWindow>
+
+<style>
+  .hm {
+    display: grid; gap: 0.375em; height: 15em;
+    grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: 1fr 1fr;
+    grid-template-areas: 'a b c' 'a d e';
+  }
+  .hm-tile { display: flex; flex-direction: column; justify-content: space-between; padding: 0.75em; border-radius: 0.75em; }
+  .hm-tile.is-high { background-color: #b5574b2e; }
+  .hm-tile.is-medium { background-color: #c9925e2e; }
+  .hm-tile.is-low { background-color: #7e8b5a26; }
+  .hm-name { font-weight: 500; font-size: 0.9286em; }
+  .hm-row { display: flex; align-items: baseline; justify-content: space-between; }
+  .hm-s { font-size: 1.7143em; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .hm-tile.is-high .hm-s { color: var(--_colors---status--risk-high); }
+  .hm-tile.is-medium .hm-s { color: var(--_colors---status--risk-medium); }
+  .hm-tile.is-low .hm-s { color: var(--_colors---status--risk-low); }
+  .hm-exp { color: var(--_colors---ink-tint--ink-muted); font-size: 0.8571em; }
+</style>

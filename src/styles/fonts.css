@@ -1,0 +1,9 @@
+/* BDO Grotesk (Lokalcontainer, free/open licence) — variable font, self-hosted.
+   Source: https://lokalcontainer.com/BDO-Grotesk */
+@font-face {
+  font-family: 'BDO Grotesk';
+  src: url('/fonts/BDOGrotesk-VF.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,147 @@
+---
+/** #solutions — who Kestrel is for, as Osmo "Expanding Feature Pills" (module: feature-pills.ts).
+ *  Blush band; arcs in from the features section above (cover) and lifts off into company below (reveal). */
+import { Image } from 'astro:assets';
+import landscape from '@/assets/images/landscape.webp';
+import { solutions } from '@/data/sections';
+---
+<section class="section home-solutions" id="solutions" aria-labelledby="solutions-title">
+  <div class="s-wrapper home-solutions-wrapper">
+    <header class="home-solutions-head" data-reveal-group>
+      <p class="label-text text-accent" data-reveal>{solutions.eyebrow}</p>
+      <h2 class="d2 text-balance" id="solutions-title" data-reveal="lines">{solutions.title}</h2>
+      <p class="body-s text-secondary home-solutions-body" data-reveal>{solutions.body}</p>
+    </header>
+
+    <div class="feature-pills__wrap" data-reveal data-feature-pills-init data-feature-pills-autoopen data-feature-pills-active="false" data-edit-mode="false" aria-label="Kestrel by team">
+      <div class="feature-pills__layout">
+        <div class="feature-pills__col">
+          <div class="feature-pills__info-collection" data-feature-pills-collection>
+            <ul class="feature-pills__info-list" role="list" data-feature-pills-list>
+              {solutions.items.map((s) => (
+                <li class="feature-pills__info-item" data-feature-pills-item data-active="false">
+                  <div class="feature-pills__item-bg"></div>
+                  <button class="feature-pills__item-button" data-feature-pills-button aria-expanded="false">
+                    <span class="feature-pills__item-label">{s.label}</span>
+                    <span class="feature-pills__item-icon"><span class="feature-pills__item-icon-bar"></span><span class="feature-pills__item-icon-bar is--horizontal"></span></span>
+                  </button>
+                  <div class="feature-pills__item-content" data-feature-pills-content aria-hidden="true">
+                    <div class="feature-pills__item-mask">
+                      <div class="feature-pills__item-inner" data-feature-pills-inner>
+                        <p class="feature-pills__item-body">{s.label}. {s.body}<br /><br /><span class="feature-pills__item-body-span">{s.detail}</span></p>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div class="feature-pills__col is--visual">
+          <div class="feature-pills__visual-collection">
+            <div class="feature-pills__visual-list">
+              {solutions.items.map((s) => (
+                <div class="feature-pills__visual-item" data-feature-pills-visual aria-hidden="true">
+                  {s.image === 'landscape'
+                    ? <Image src={landscape} alt="" class="feature-pills__visual-img" widths={[800, 1400]} sizes="40em" />
+                    : <img src={s.image} alt="" class="feature-pills__visual-img" loading="lazy" />}
+                  <span class="feature-pills__chip">{s.chip}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="feature-pills__visual-cover" data-feature-pills-cover>
+            <Image src={landscape} alt="" class="feature-pills__visual-cover-img" widths={[800, 1400]} sizes="40em" />
+            <div class="feature-pills__cover-card">
+              <span class="label-text text-secondary">{solutions.cover.label}</span>
+              <span class="feature-pills__cover-stat">{solutions.cover.stat}</span>
+              <span class="body-s text-secondary">{solutions.cover.note}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-pills__close">
+        <button class="feature-pills__close-button" data-feature-pills-close aria-hidden="true" aria-label="Close">
+          <span class="feature-pills__item-icon-bar"></span><span class="feature-pills__item-icon-bar is--horizontal"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Arc: blush band lifts away into the white company section. -->
+  <div class="arc-scroll-transition home-solutions-arc" data-arc-scroll-transition data-mode="cover" data-curve="10"></div>
+</section>
+
+<style>
+  .section.home-solutions { background-color: var(--_colors-semantic---background--surface); padding-block: 8em 10em; }
+  .home-solutions-wrapper { gap: 3em; }
+  .home-solutions-head { display: flex; flex-direction: column; gap: 1em; max-width: 40em; }
+  .home-solutions-body { max-width: 30em; }
+  .home-solutions-arc { color: var(--_colors-semantic---background--page); }
+
+  /* Osmo Expanding Feature Pills — restyled to the Kestrel palette (blush-soft card, ink pills). */
+  .feature-pills__wrap {
+    --content-item-expanded: 25em;
+    color: var(--_colors---brand--ink); background-color: var(--_colors---brand--blush-soft);
+    border: 1px solid #ffffffb3; border-radius: 2.25em; box-shadow: 0 1.5em 4em #4527240f;
+    width: 100%; height: 42em; position: relative; overflow: clip;
+  }
+  .feature-pills__layout { display: flex; align-items: stretch; width: 100%; height: 100%; position: relative; }
+  .feature-pills__col { width: 50%; position: relative; }
+  .feature-pills__col.is--visual { padding: 0.75em; }
+  .feature-pills__visual-collection { position: relative; z-index: 0; width: 100%; height: 100%; border-radius: 1.75em; overflow: hidden; }
+  .feature-pills__visual-list { position: relative; width: 100%; height: 100%; overflow: hidden; }
+  .feature-pills__visual-item { position: absolute; inset: 0; opacity: 0; }
+  .feature-pills__visual-img, .feature-pills__visual-cover-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .feature-pills__chip {
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    padding: 0.75em 1.25em; border-radius: 999em; background-color: #ffffffe6;
+    -webkit-backdrop-filter: blur(0.75em); backdrop-filter: blur(0.75em); box-shadow: 0 1.25em 3em #4527241f;
+    font-family: 'Inter Variable', system-ui, sans-serif; font-size: 0.9375em; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .feature-pills__visual-cover { position: absolute; inset: 0.75em; z-index: 1; border-radius: 1.75em; overflow: hidden; }
+  .feature-pills__cover-card {
+    position: absolute; left: 1.5em; bottom: 1.5em; display: flex; flex-direction: column; gap: 0.5em; max-width: 18em;
+    padding: 1.25em 1.5em; border-radius: 1.25em; background-color: #ffffffd9;
+    -webkit-backdrop-filter: blur(0.75em); backdrop-filter: blur(0.75em); box-shadow: 0 1.25em 3em #4527241f;
+  }
+  .feature-pills__cover-stat { font-size: 3em; line-height: 1; letter-spacing: -0.04em; }
+
+  .feature-pills__info-collection { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: 100%; height: 100%; padding-inline: 2.5em; }
+  .feature-pills__info-list { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75em; width: 100%; max-width: var(--content-item-expanded); margin: 0 auto; }
+  .feature-pills__info-item { position: relative; }
+  .feature-pills__item-bg { position: absolute; inset: 0; z-index: 0; border-radius: 1.75em; background-color: #45272412; }
+  .feature-pills__info-item[data-active="true"] .feature-pills__item-bg { background-color: #ffffff; box-shadow: 0 1em 2.5em #4527241a; }
+  .feature-pills__item-button { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.75em; padding: 0.75em 1.25em; color: inherit; }
+  .feature-pills__item-label { flex: none; white-space: nowrap; font-size: 1.25em; letter-spacing: -0.015em; }
+  .feature-pills__item-icon {
+    position: relative; flex: none; display: flex; justify-content: center; align-items: center;
+    width: 1.25em; aspect-ratio: 1; border-radius: 100em; background-color: var(--_colors---brand--ink);
+  }
+  .feature-pills__item-icon-bar { position: absolute; width: 1px; height: 50%; background-color: var(--_colors---brand--cream); }
+  .feature-pills__item-icon-bar.is--horizontal { width: 50%; height: 1px; }
+  .feature-pills__item-content { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .feature-pills__item-mask { width: 100%; height: 100%; overflow: hidden; }
+  .feature-pills__item-inner { display: flex; flex-direction: column; width: max-content; max-width: var(--content-item-expanded); padding: 1.5em 1.5em 2em; }
+  .feature-pills__item-body { margin: 0; font-size: 1.25em; line-height: 1.3; letter-spacing: -0.015em; }
+  .feature-pills__item-body-span { color: var(--_colors---ink-tint--ink-muted); }
+
+  .feature-pills__close { position: absolute; top: 1.75em; right: 1.75em; z-index: 2; }
+  .feature-pills__close-button {
+    display: flex; justify-content: center; align-items: center; position: relative;
+    width: 2.5em; aspect-ratio: 1; border-radius: 10em; background-color: #ffffffcc;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 0.5em 1.5em #4527241a;
+  }
+  .feature-pills__close-button .feature-pills__item-icon-bar { background-color: var(--_colors---brand--ink); }
+
+  /* State + transitions (Osmo) */
+  [data-feature-pills-button] { opacity: 1; transition: opacity 400ms var(--_motion---ease-in-out) 300ms; }
+  [data-feature-pills-inner] { opacity: 0; transition: opacity 300ms var(--_motion---ease-in-out) 0ms; }
+  [data-feature-pills-visual] { opacity: 0; transition: opacity 350ms var(--_motion---ease-in-out); }
+  [data-feature-pills-cover] { opacity: 1; transition: opacity 350ms var(--_motion---ease-in-out); }
+  [data-feature-pills-item][data-active="true"] [data-feature-pills-button] { opacity: 0; transition: opacity 50ms var(--_motion---ease-in-out) 0ms; }
+  [data-feature-pills-item][data-active="true"] [data-feature-pills-inner] { opacity: 1; }
+  [data-feature-pills-visual][data-active="true"] { opacity: 1; }
+  [data-feature-pills-cover][data-active="false"] { opacity: 0; }
+  [data-feature-pills-close] { transform: scale(0) rotate(135deg); opacity: 0; pointer-events: none; transition: all 500ms var(--_motion---ease-in-out); }
+  [data-feature-pills-active="true"] [data-feature-pills-close] { transform: scale(1) rotate(45deg); opacity: 1; pointer-events: auto; }
+</style>

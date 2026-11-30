@@ -1,0 +1,313 @@
+/* ============================================================
+   Kestrel global stylesheet — mirrors brandvm/wf-template:
+   src/styles.css (repo CSS) + the starter site's base classes
+   (webflow.css: shell, section structure, type, button, utilities).
+
+   01. TOKENS & SCALING   02. BASE   03. SHELL   04. SECTION STRUCTURE
+   05. TYPOGRAPHY         06. COMPONENTS   07. UTILITIES
+   08. DOCUMENT STATE     09. ACCESSIBILITY
+   ============================================================ */
+@import './tokens.css';
+@import './fonts.css';
+
+/* ============================================================
+   01. TOKENS & SCALING — Osmo Scaling System (wf-template §01)
+   Every size is in em, so the BODY font-size scales the whole design with
+   the viewport: 1em = --size-unit px at the design frame. The root stays at
+   16px, so rem keeps its meaning.
+   Kestrel deviation: below the 1024px minimum the template switches to a
+   fixed 1rem (at 991px); Kestrel keeps scaling until it has a phone layout.
+   ============================================================ */
+:root {
+  --size-unit: 16;
+  --size-container-ideal: 1673;  /* Figma "Designing Frame Size" */
+  --size-container-min: 1024px;
+  --size-container-max: 1920px;
+  --size-container: clamp(var(--size-container-min), 100vw, var(--size-container-max));
+  --size-font: calc(var(--size-container) / (var(--size-container-ideal) / var(--size-unit)));
+}
+@media screen and (max-width: 1023px) {
+  :root { --size-container: 100vw; }
+}
+
+/* ============================================================
+   02. BASE — element resets below class specificity, so classes always win
+   ============================================================ */
+:where(*, *::before, *::after) { box-sizing: border-box; }
+:where(html) { -webkit-text-size-adjust: 100%; }
+:where(body) {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--_typography-role---family--body);
+  color: var(--_colors-semantic---text--primary);
+  background-color: var(--_colors-semantic---background--page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Typography: the fonts' own kerning and ligatures, optical sizing where the font has it. */
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+:where(p) { text-wrap: pretty; }
+:where(h1, h2, h3, h4) { text-wrap: balance; }
+body { font-size: var(--size-font); }
+:where(h1, h2, h3, h4, h5, h6, p, figure, dl, dd) { margin: 0; }
+:where(h1, h2, h3, h4, h5, h6) { font-weight: inherit; font-size: inherit; }
+:where(ul, ol) { margin: 0; padding: 0; list-style: none; }
+:where(img, video, svg, canvas) { display: block; max-width: 100%; }
+:where(a) { color: inherit; text-decoration: none; }
+:where(button) { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+
+/* ============================================================
+   03. SHELL — conventions.md §1 (G | Page W › Nav W + Main W › main + Footer W)
+   ============================================================ */
+.g-components { position: fixed; width: 0; height: 0; overflow: hidden; visibility: hidden; }
+.g-page-w { position: relative; width: 100%; overflow: clip; }
+.g-main-w { position: relative; display: flex; flex-direction: column; width: 100%; min-height: 100dvh; flex: 1 1 0%; }
+.g-main { width: 100%; flex: 1 1 0%; }
+/* Kestrel: the nav stays over the scroll story, so G | Nav W is fixed (template: absolute). */
+.g-nav-w {
+  position: fixed; inset: 0 0 auto; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; height: var(--_layout---nav--height);
+  padding-inline: var(--_layout---nav--padding-h);
+}
+.g-nav-w { transition: translate 0.5s cubic-bezier(0.65, 0, 0.35, 1); }
+.g-nav-w.is-hidden { translate: 0 -110%; }               /* set by scripts/modules/nav-state.ts: scrolling down */
+.g-nav {
+  width: 100%; max-width: var(--_layout---container--max-width); margin-inline: auto;
+  border-radius: 999em; border: 1px solid transparent;
+  transition: max-width 0.5s cubic-bezier(0.65, 0, 0.35, 1), padding 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+              background-color 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+/* Is Pill — past the top of the page: a frosted capsule, narrower than the container. */
+.g-nav-w.is-pill .g-nav {
+  max-width: 60em; padding: 0.5em 0.5em 0.5em 1.25em;
+  background-color: #fbf6f4eb; border-color: #4527240f;
+  -webkit-backdrop-filter: blur(1em) saturate(1.2); backdrop-filter: blur(1em) saturate(1.2);
+  box-shadow: 0 0.125em 0.25em #45272408, 0 0.75em 2.5em #45272414;
+}
+@media (prefers-reduced-motion: reduce) { .g-nav-w, .g-nav { transition: none; } }
+.g-footer-w {
+  position: relative; width: 100%;
+  padding: var(--_spacing---32) var(--_layout---section--padding-h);
+  background-color: var(--_colors-semantic---background--page);
+  color: var(--_colors-semantic---text--secondary);
+}
+.g-footer { width: 100%; }
+.skip-link {
+  position: absolute; left: var(--_spacing---16); top: -100%; z-index: 200;
+  padding: var(--_spacing---8) var(--_spacing---16);
+  background-color: var(--_colors-semantic---button--background);
+  color: var(--_colors-semantic---button--text);
+}
+.skip-link:focus { top: var(--_spacing---16); }
+/* Anchor targets clear the fixed nav (wf-template styles.css §06). */
+:where([id]) { scroll-margin-top: var(--_layout---nav--height); }
+
+/* ============================================================
+   04. SECTION STRUCTURE — conventions.md §2
+   Section › S Bg (decorative, full bleed) + S Wrapper (content, max width)
+   ============================================================ */
+.section {
+  position: relative; display: flex; flex-direction: column;
+  padding: var(--_layout---section--padding-v) var(--_layout---section--padding-h);
+  background-color: var(--_colors-semantic---background--page);
+  color: var(--_colors-semantic---text--primary);
+  overflow: clip;
+}
+.section.is-hero { min-height: 100svh; justify-content: flex-end; padding-top: calc(var(--_layout---nav--height) + var(--_layout---section--padding-v)); }
+.section.is-top { padding-top: calc(var(--_layout---nav--height) + var(--_layout---section--padding-v)); }
+.s-bg { position: absolute; inset: 0; z-index: 0; padding: 0; pointer-events: none; overflow: hidden; font-size: inherit; }
+.s-bg-media { display: block; width: 100%; height: 100%; object-fit: cover; }
+.s-bg-overlay { position: absolute; inset: 0; padding: 0; font-size: inherit; }
+.s-wrapper {
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start;
+  gap: var(--_layout---content--gap);
+  width: 100%; max-width: var(--_layout---container--max-width); margin-inline: auto;
+}
+.s-wrapper.is-wide { max-width: none; }
+
+/* ============================================================
+   05. TYPOGRAPHY — role classes bind the five Typography Styles properties
+   ============================================================ */
+.d0, .d1, .d2, .d4, .body-s, .label-text {
+  font-family: var(--_typography-styles---family);
+  font-size: var(--_typography-styles---size);
+  font-weight: var(--_typography-styles---weight);
+  line-height: var(--_typography-styles---line-height);
+  letter-spacing: var(--_typography-styles---letter-spacing);
+}
+.d0 {
+  --_typography-styles---family: var(--_typography-role---family--display);
+  --_typography-styles---size: var(--_typography-role---size--display);
+  --_typography-styles---weight: var(--_typography-role---weight--display);
+  --_typography-styles---line-height: var(--_typography-role---line-height--display);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--display);
+}
+.d1 {
+  --_typography-styles---family: var(--_typography-role---family--h1);
+  --_typography-styles---size: var(--_typography-role---size--h1);
+  --_typography-styles---weight: var(--_typography-role---weight--h1);
+  --_typography-styles---line-height: var(--_typography-role---line-height--h1);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--h1);
+}
+.d2 {
+  --_typography-styles---family: var(--_typography-role---family--h2);
+  --_typography-styles---size: var(--_typography-role---size--h2);
+  --_typography-styles---weight: var(--_typography-role---weight--h2);
+  --_typography-styles---line-height: var(--_typography-role---line-height--h2);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--h2);
+}
+.d4 {
+  --_typography-styles---family: var(--_typography-role---family--h4);
+  --_typography-styles---size: var(--_typography-role---size--h4);
+  --_typography-styles---weight: var(--_typography-role---weight--h4);
+  --_typography-styles---line-height: var(--_typography-role---line-height--h4);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--h4);
+}
+.body-s {
+  --_typography-styles---family: var(--_typography-role---family--body);
+  --_typography-styles---size: var(--_typography-role---size--body);
+  --_typography-styles---weight: var(--_typography-role---weight--body);
+  --_typography-styles---line-height: var(--_typography-role---line-height--body);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--body);
+}
+.label-text {
+  --_typography-styles---family: var(--_typography-role---family--label);
+  --_typography-styles---size: var(--_typography-role---size--label);
+  --_typography-styles---weight: var(--_typography-role---weight--label);
+  --_typography-styles---line-height: var(--_typography-role---line-height--label);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--label);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   06. COMPONENTS — C | Button: Button › Button Color › Button Size › Button Content
+   ============================================================ */
+.button {
+  display: inline-flex; border: 0; background-color: transparent; color: inherit;
+  font-family: inherit; font-size: inherit; text-decoration: none; cursor: pointer;
+  border-radius: var(--_radius---pill);
+}
+.button-color {
+  background-color: var(--_colors-semantic---button--background);
+  color: var(--_colors-semantic---button--text);
+  border-radius: var(--_radius---pill);
+}
+.button:hover .button-color { background-color: var(--_colors-semantic---button--background-hover); }
+/* Is Glass — frosted pill: warm translucent fill + blur, the glass edge built from layered shadows. */
+.button-color.is-glass {
+  color: var(--_colors-semantic---text--primary);
+  background-color: transparent;
+  background-image: linear-gradient(100deg, #dcc4ad8c 0%, #ecd6c8a6 45%, #f8ebe1c7 100%);
+  backdrop-filter: blur(1.25em) saturate(1.15);
+  -webkit-backdrop-filter: blur(1.25em) saturate(1.15);
+  box-shadow:
+    inset 0 0 0 0.0625em #ffffff8c,          /* hairline rim all round */
+    inset 0 0.0625em 0.0625em #ffffffb3,     /* bright top edge */
+    inset -0.25em -0.25em 0.5em #fff6efb3,   /* light gathering at the right and bottom */
+    inset 0.25em 0.25em 0.75em #5a3a2414,    /* faint warm depth top-left */
+    0 0.125em 0.25em #45272408,              /* contact */
+    0 0.5em 1.5em #4527240f;                 /* soft lift */
+}
+.button:hover .button-color.is-glass { background-image: linear-gradient(100deg, #e2cbb5a6 0%, #f0dccfbf 45%, #faeee5d9 100%); }
+.button-color.is-outline {
+  background-color: transparent; color: var(--_colors-semantic---text--primary);
+  box-shadow: inset 0 0 0 1px var(--_colors---brand--cream);
+}
+.button:hover .button-color.is-outline { background-color: var(--_colors---brand--blush-soft); }
+.button-size {
+  --_typography-styles---family: var(--_typography-role---family--button);
+  --_typography-styles---size: var(--_typography-role---size--button);
+  --_typography-styles---weight: var(--_typography-role---weight--button);
+  --_typography-styles---line-height: var(--_typography-role---line-height--button);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--button);
+  display: flex; justify-content: center; align-items: center;
+  height: var(--_layout---button--height); padding-inline: 1.3333em;
+  font-family: var(--_typography-styles---family);
+  font-size: var(--_typography-styles---size);
+  line-height: var(--_typography-styles---line-height);
+  font-weight: var(--_typography-styles---weight);
+  letter-spacing: var(--_typography-styles---letter-spacing);
+  white-space: nowrap;
+}
+.button-size.is-large { height: 3.5em; padding-inline: 1.6667em; }
+.button-content { display: flex; align-items: center; gap: 0.6667em; } /* 8px at 12px */
+.button-icon { width: 1.3333em; height: 1.3333em; flex: none; }
+
+/* ============================================================
+   07. UTILITIES — one property each, named after the variable
+   ============================================================ */
+.text-secondary { color: var(--_colors-semantic---text--secondary); }
+.text-accent { color: var(--_colors-semantic---text--accent); }
+.text-center { text-align: center; }
+.text-balance { text-wrap: balance; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ============================================================
+   08. DOCUMENT STATE — classes the boot script and Lenis toggle on <html>
+   ============================================================ */
+html.is-loading { overflow: hidden; }
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* ============================================================
+   09. ACCESSIBILITY
+   ============================================================ */
+:focus-visible { outline: 2px solid var(--_colors-semantic---form--focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ============================================================
+   10. RESOURCES — Osmo Supply (grain, arc transition, 3D hover)
+   ============================================================ */
+/* Film grain — SVG noise, tuned down for the light, warm palette. */
+.grain { pointer-events: none; z-index: 9999; position: relative; }
+.grain__svg { position: fixed; width: 0; height: 0; overflow: hidden; }
+.grain__layer-dark, .grain__layer-light { position: fixed; inset: -10%; filter: url("#grain-filter"); pointer-events: none; }
+.grain__layer-dark { opacity: 0.14; mix-blend-mode: multiply; }
+.grain__layer-light { opacity: 0.1; mix-blend-mode: screen; }
+[data-grain-animate="true"] :is(.grain__layer-dark, .grain__layer-light) { animation: grain 1s steps(5) infinite; }
+@keyframes grain {
+  0%   { transform: translate(0%, 0%); }
+  20%  { transform: translate(-3%, 2%); }
+  40%  { transform: translate(2%, -3%); }
+  60%  { transform: translate(-2%, -1%); }
+  80%  { transform: translate(3%, 2%); }
+}
+@media (prefers-reduced-motion: reduce) { [data-grain-animate="true"] :is(.grain__layer-dark, .grain__layer-light) { animation: none; } }
+
+/* Arc scroll transition — the shape is filled with currentColor (set color to the next section's bg). */
+.arc-scroll-transition { z-index: 10; pointer-events: none; position: absolute; inset: auto 0 0 0; height: 100%; }
+.arc-scroll-transition[data-mode="reveal"] { inset: 0 0 auto 0; }
+[data-arc-scroll-transition] svg { display: block; width: 100%; height: 100%; }
+[data-arc-scroll-transition] path { fill: currentColor; }
+
+/* 3D perspective hover */
+[data-3d-hover-target] { transform: perspective(50vw); transform-style: preserve-3d; will-change: transform; }
+[data-3d-hover-inner="layer-1"] { transform: translateZ(3vw); }
+[data-3d-hover-inner="layer-2"] { transform: translateZ(5vw); }
+[data-3d-hover-inner="layer-3"] { transform: translateZ(6vw); }
+[data-3d-hover-inner="layer-4"] { transform: translateZ(8vw); }
+
+/* ============================================================
+   11. MOTION — reveals and hovers share the --_motion--- tokens
+   ============================================================ */
+/* Reveal targets start hidden only once JS is running (BaseLayout adds .has-js), so no-JS still shows everything. */
+.has-js [data-reveal] { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .has-js [data-reveal] { visibility: visible; } }
+.text-line-mask { padding-bottom: 0.12em; margin-bottom: -0.12em; }
+
+/* Hovers: colour/opacity only, never movement. */
+.button-color, .nav-link, .g-footer a, .feature-pills__item-bg, .feature-pills__close-button {
+  transition-property: background-color, background-image, color, opacity, box-shadow;
+  transition-duration: var(--_motion---duration-fast);
+  transition-timing-function: var(--_motion---ease-out);
+}
+.nav-link:hover { opacity: 0.6; }
+.feature-pills__info-item[data-active="false"]:hover .feature-pills__item-bg { background-color: #4527241f; }
+@media (prefers-reduced-motion: reduce) { .button-color, .nav-link, .g-footer a { transition: none; } }

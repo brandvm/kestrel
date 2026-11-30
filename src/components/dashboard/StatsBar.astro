@@ -1,0 +1,26 @@
+---
+interface Props { stats: { label: string; value: string; note: string }[] }
+const { stats } = Astro.props;
+---
+<dl class="c-stats-bar">
+  {stats.map((s) => (
+    <div class="stats-bar-item">
+      <dt>{s.label}</dt>
+      <dd class="stats-bar-value">{s.value}</dd>
+      <dd class="stats-bar-note">{s.note}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .c-stats-bar {
+    margin:0; display: flex; align-items: center; padding:1.25em 0;
+    background: rgba(255, 255, 255, 0.7); border: 0.0437em solid var(--_colors-semantic---border--subtle); border-radius: 0.7em;
+  }
+  .stats-bar-item { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap:0.25em; white-space: nowrap; }
+  .stats-bar-item + .stats-bar-item { border-left:0.0437em solid var(--_colors-semantic---border--subtle); }
+  dt { font-weight: 500; font-size: 0.4813em; letter-spacing: 0.06em; color: var(--_colors-semantic---text--secondary); }
+  dd { margin:0; }
+  .stats-bar-value { font-size: 1.4875em; letter-spacing: -0.0194em; color: var(--_colors-semantic---text--primary); font-variant-numeric: tabular-nums; }
+  .stats-bar-note { font-size: 0.5687em; letter-spacing: 0.0155em; color: var(--_colors-semantic---text--secondary); }
+</style>

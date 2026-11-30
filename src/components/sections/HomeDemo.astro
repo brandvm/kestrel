@@ -1,0 +1,84 @@
+---
+/** #demo — request a demo. Concept form: it validates and confirms on the page, nothing is sent. */
+import Button from '@/components/ui/Button.astro';
+import { demo } from '@/data/sections';
+---
+<section class="section home-demo" id="demo" aria-labelledby="demo-title">
+  <div class="s-wrapper home-demo-wrapper">
+    <div class="home-demo-card">
+      <img class="home-demo-plate" src="images/features/insights.jpg" alt="" loading="lazy" />
+      <div class="home-demo-text" data-reveal-group>
+        <p class="label-text text-accent" data-reveal>{demo.eyebrow}</p>
+        <h2 class="d2 text-balance" id="demo-title" data-reveal="lines">{demo.title}</h2>
+        <p class="body-s home-demo-body" data-reveal>{demo.body}</p>
+        <ul class="home-demo-proof" data-reveal>
+          <li><i></i>30-minute walkthrough</li>
+          <li><i></i>Your own holdings, scored live</li>
+          <li><i></i>No commitment</li>
+        </ul>
+      </div>
+      <form class="home-demo-form" data-demo-form novalidate data-reveal>
+        <p class="home-demo-form-title">Request a demo</p>
+        {demo.fields.map((f) => (
+          <label class="home-demo-field" for={f.id}>
+            <span class="home-demo-label">{f.label}</span>
+            <input class="home-demo-input" id={f.id} name={f.id} type={f.type} autocomplete={f.autocomplete} required />
+          </label>
+        ))}
+        <Button type="submit" size="large" class="home-demo-submit">{demo.submit}</Button>
+        <p class="home-demo-status" role="status" data-demo-status></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { demo } from '@/data/sections';
+  const form = document.querySelector<HTMLFormElement>('[data-demo-form]');
+  const status = document.querySelector<HTMLElement>('[data-demo-status]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    if (status) status.textContent = demo.sent;
+    form.reset();
+  });
+</script>
+
+<style>
+  .section.home-demo { padding-top: 0; }
+  .home-demo-card {
+    position: relative; isolation: isolate; align-self: stretch; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 30em; gap: 4em; align-items: center;
+    padding: 5em; border-radius: 2.25em;
+  }
+  .home-demo-plate { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+  .home-demo-card::before {          /* soften the image under the copy */
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, #fbf6f4e6 0%, #fbf6f499 45%, #fbf6f400 75%);
+  }
+  .home-demo-text { display: flex; flex-direction: column; gap: 1.5em; max-width: 32em; }
+  .home-demo-body { max-width: 26em; }
+  .home-demo-proof { display: flex; flex-direction: column; gap: 0.75em; margin-top: 0.5em; font-size: 0.875em; }
+  .home-demo-proof li { display: flex; align-items: center; gap: 0.75em; }
+  .home-demo-proof i { width: 0.5em; height: 0.5em; border-radius: 50%; background-color: var(--_colors---status--risk-low); }
+
+  /* Form: the frosted white card used across the site. */
+  .home-demo-form {
+    display: flex; flex-direction: column; gap: 1em; padding: 2em;
+    border-radius: 1.5em; background-color: #ffffffe6; border: 1px solid #ffffffb3;
+    -webkit-backdrop-filter: blur(1em); backdrop-filter: blur(1em);
+    box-shadow: 0 0.125em 0.25em #45272408, 0 1.5em 4em #4527241f;
+  }
+  .home-demo-form-title { margin: 0 0 0.5em; font-size: 1.5em; line-height: 1.12; letter-spacing: -0.025em; }
+  .home-demo-field { display: flex; flex-direction: column; gap: 0.5em; }
+  .home-demo-label { font-size: 0.75em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--_colors---ink-tint--ink-muted); }
+  .home-demo-input {
+    height: 3em; padding-inline: 1.25em; border: 1px solid #4527241f; border-radius: 999em;
+    background-color: var(--_colors---brand--blush-soft);
+    font: inherit; font-size: 0.875em; color: var(--_colors-semantic---text--primary);
+  }
+  .home-demo-input:focus-visible { outline: none; border-color: var(--_colors---brand--ink); background-color: #fff; }
+  .home-demo-form :global(.home-demo-submit) { margin-top: 0.5em; align-self: stretch; }
+  .home-demo-form :global(.home-demo-submit .button-color) { width: 100%; }
+  .home-demo-status { margin: 0; min-height: 1.5em; font-size: 0.875em; color: var(--_colors-semantic---text--accent); }
+</style>

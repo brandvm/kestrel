@@ -1,0 +1,28 @@
+---
+/** G | Nav W › nav G | Nav (wf-template conventions.md §1). */
+import { site } from '@/data/site';
+import Button from '@/components/ui/Button.astro';
+import LogoMark from '@/assets/icons/logo-mark.svg';
+import Plus from '@/assets/icons/plus.svg';
+---
+<div class="g-nav-w" data-component="G | Nav W" data-nav>
+  <nav class="g-nav nav" aria-label="Main">
+    <a href={import.meta.env.BASE_URL} class="nav-logo" aria-label={`${site.name} home`}><LogoMark /></a>
+    <div class="nav-menu" id="nav-menu">
+      {site.nav.map((item) => (
+        <a href={item.href} class="nav-link">{item.label}{item.expandable && <Plus class="nav-link-icon" aria-hidden="true" />}</a>
+      ))}
+    </div>
+    <Button href={site.cta.href}>{site.cta.label}</Button>
+  </nav>
+</div>
+
+<style>
+  .nav { position: relative; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo :global(svg) { width: 2.125em; height: 2.0625em; }
+  .nav-menu { position: absolute; left:50%; transform: translateX(-50%); display: flex; gap:3em; }
+  .nav-link { display: flex; align-items: center; gap:0.5714em; font-size: 0.875em; line-height: 1; letter-spacing: 0.005em; }
+  .nav-link-icon { width: 1em; height: 1em; }
+  /* Nav CTA label at 14px (site buttons are 12px); height kept at 40px. */
+  .nav :global(.button-size) { --_typography-styles---size: 0.875em; height: 2.8571em; padding-inline: 1.1429em; }
+</style>

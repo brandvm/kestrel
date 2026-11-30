@@ -1,0 +1,92 @@
+---
+/** #platform — compact 3D hero visual (Osmo 3D Perspective Hover) plus three UI concepts of the tool.
+ *  The concepts live in src/components/tool/; the hover module is perspective-hover.ts. */
+import StressTest from '@/components/tool/StressTest.astro';
+import ScoreRing from '@/components/tool/ScoreRing.astro';
+import AlertTimeline from '@/components/tool/AlertTimeline.astro';
+import SectorHeatmap from '@/components/tool/SectorHeatmap.astro';
+import { platform } from '@/data/sections';
+const concepts = [ScoreRing, AlertTimeline, SectorHeatmap];
+const backdrops = ['images/features/risk.jpg', 'images/features/alerts.jpg', 'images/features/insights.jpg'];
+---
+<section class="section home-platform" id="platform" aria-labelledby="platform-title">
+  <div class="s-wrapper home-platform-wrapper">
+    <div class="home-platform-top">
+      <header class="home-platform-head" data-reveal-group>
+        <p class="label-text text-accent" data-reveal>{platform.eyebrow}</p>
+        <h2 class="d2 text-balance" id="platform-title" data-reveal="lines">{platform.title}</h2>
+        <p class="body-s text-secondary home-platform-body" data-reveal>{platform.body}</p>
+      </header>
+
+      <!-- Compact 3D visual: image plate, the stress-test window and two cards on nearer planes. -->
+      <div class="home-platform-stage" aria-hidden="true" data-reveal>
+        <div class="home-platform-card" data-3d-hover-target data-max-rotate="12">
+          <img class="home-platform-plate" src="images/features/alerts.jpg" alt="" loading="lazy" />
+          <div class="home-platform-window" data-3d-hover-inner="layer-1"><StressTest /></div>
+          <div class="home-platform-float is-score" data-3d-hover-inner="layer-3">
+            <span class="home-platform-float-label">RISK SCORE</span>
+            <span class="home-platform-float-num">72<span>/ 100</span></span>
+            <span class="home-platform-float-pill"><i></i>High</span>
+          </div>
+          <div class="home-platform-float is-alert" data-3d-hover-inner="layer-4">
+            <img src="images/features/bell.svg" alt="" width="15.9375" height="15.9375" />7 active alerts
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="home-platform-concepts" data-reveal-group>
+      {platform.points.map((p, i) => {
+        const Concept = concepts[i];
+        return (
+          <li class="home-platform-concept" data-reveal>
+            <div class="home-platform-concept-visual" data-3d-hover-target data-max-rotate="8">
+              <img class="home-platform-concept-plate" src={backdrops[i]} alt="" loading="lazy" />
+              <div class="home-platform-concept-ui" data-3d-hover-inner="layer-1" aria-hidden="true"><Concept /></div>
+            </div>
+            <div class="home-platform-concept-text">
+              <h3 class="home-platform-concept-title">{p.title}</h3>
+              <p class="body-s text-secondary">{p.body}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .home-platform-wrapper { gap: 6em; }
+  .home-platform-top { align-self: stretch; display: grid; grid-template-columns: 1fr 34em; gap: 4em; align-items: center; }
+  .home-platform-head { display: flex; flex-direction: column; gap: 1.5em; max-width: 32em; }
+  .home-platform-body { max-width: 28em; }
+
+  /* 3D card: image plate with the app window floating on it. */
+  .home-platform-stage { padding: 2em; }
+  .home-platform-card { position: relative; display: grid; place-items: center; aspect-ratio: 30 / 36; border-radius: 2.25em; }
+  .home-platform-plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  .home-platform-window { position: relative; width: 22em; }   /* centred by the grid; transform stays free for translateZ */
+  .home-platform-float {
+    position: absolute; display: flex; align-items: center; gap: 0.5em;
+    padding: 0.75em 1.125em; border-radius: 1.125em; background-color: #ffffffe6; border: 1px solid #ffffffb3;
+    -webkit-backdrop-filter: blur(0.75em); backdrop-filter: blur(0.75em); box-shadow: 0 1.5em 3.5em #45272426;
+    font-family: 'Inter Variable', system-ui, sans-serif; font-size: 0.875em; font-weight: 500; letter-spacing: -0.01em;
+    color: var(--_colors---brand--ink); white-space: nowrap;
+  }
+  .home-platform-float.is-score { flex-direction: column; align-items: flex-start; padding: 1em 1.25em; left: -2.5em; bottom: 10%; }
+  .home-platform-float.is-alert { right: -2em; top: 8%; border-radius: 999em; }
+  .home-platform-float-label { font-size: 0.8em; letter-spacing: 0.06em; color: var(--_colors---ink-tint--ink-muted); }
+  .home-platform-float-num { font-size: 2.5em; font-weight: 400; line-height: 0.9; letter-spacing: -0.04em; }
+  .home-platform-float-num span { font-size: 0.4em; letter-spacing: 0; margin-left: 0.25em; color: var(--_colors---ink-tint--ink-muted); }
+  .home-platform-float-pill { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.25em 0.625em; border-radius: 999em; background-color: #b5574b1f; color: var(--_colors---status--risk-high); font-size: 0.85em; }
+  .home-platform-float-pill i { width: 0.45em; height: 0.45em; border-radius: 50%; background-color: currentColor; }
+
+  /* Three concepts of the tool, each on its own image plate. */
+  .home-platform-concepts { align-self: stretch; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2em; }
+  .home-platform-concept { display: flex; flex-direction: column; gap: 1.5em; }
+  .home-platform-concept-visual { position: relative; aspect-ratio: 1 / 1.05; border-radius: 1.75em; display: grid; place-items: center; }
+  .home-platform-concept-plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  .home-platform-concept-ui { position: relative; width: 78%; }
+  .home-platform-concept-text { display: flex; flex-direction: column; gap: 0.5em; padding-top: 1.5em; border-top: 1px solid var(--_colors-semantic---border--subtle); }
+  .home-platform-concept-title { margin: 0; font-size: 1.5em; font-weight: 400; line-height: 1.12; letter-spacing: -0.025em; }
+</style>

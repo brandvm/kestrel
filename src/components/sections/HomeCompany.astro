@@ -1,0 +1,31 @@
+---
+/** #company — what Kestrel is and why the name. */
+import { company } from '@/data/sections';
+---
+<section class="section home-company" id="company" aria-labelledby="company-title">
+  <div class="s-wrapper home-company-wrapper">
+    <div class="home-company-text" data-reveal-group>
+      <h2 class="label-text text-accent" data-reveal>{company.eyebrow}</h2>
+      <p class="d2 text-balance" id="company-title" data-reveal="lines">{company.title}</p>
+      <p class="body-s text-secondary home-company-body" data-reveal>{company.body}</p>
+    </div>
+    <dl class="home-company-facts" data-reveal-group>
+      {company.facts.map((f) => (
+        <div class="home-company-fact" data-reveal>
+          <dt class="body-s text-secondary">{f.label}</dt>
+          <dd class="d2 home-company-value">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .section.home-company { padding-top: 0; }
+  .home-company-wrapper { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 4em; }
+  .home-company-text { display: flex; flex-direction: column; gap: 1em; max-width: 36em; }
+  .home-company-body { max-width: 32em; }
+  .home-company-facts { margin: 0; display: flex; flex-direction: column; min-width: 24em; }
+  .home-company-fact { display: flex; flex-direction: column-reverse; gap: 0.25em; padding-block: 1.5em; border-top: 1px solid var(--_colors-semantic---border--subtle); }
+  .home-company-value { font-variant-numeric: tabular-nums; }
+</style>

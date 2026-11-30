@@ -1,0 +1,19 @@
+---
+/** C | Button (wf-template starter): Button › Button Color › Button Size › Button Content. */
+interface Props {
+  href?: string;
+  variant?: 'solid' | 'glass' | 'outline';
+  size?: 'default' | 'large';
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = 'solid', size = 'default', class: cls, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag href={href} class:list={['button', cls]} data-component="C | Button" {...rest}>
+  <span class:list={['button-color', { 'is-glass': variant === 'glass', 'is-outline': variant === 'outline' }]}>
+    <span class:list={['button-size', { 'is-large': size === 'large' }]}>
+      <span class="button-content"><slot /><slot name="icon" /></span>
+    </span>
+  </span>
+</Tag>

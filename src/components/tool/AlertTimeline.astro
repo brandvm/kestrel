@@ -1,0 +1,37 @@
+---
+/** Concept: alerts with reasons — a vertical timeline, newest first. */
+import ToolWindow from './ToolWindow.astro';
+const alerts = [
+  { lvl: 'high', t: 'now', title: 'NVDA volatility above 30-day range', why: '+18% vs normal · 14% of portfolio' },
+  { lvl: 'medium', t: '4m', title: 'EU high-yield spreads widening', why: '+32 bps in 2 days · 3 funds' },
+  { lvl: 'low', t: '1h', title: 'Energy sleeve back inside limits', why: 'Exposure 11.8% → 9.6%' },
+];
+---
+<ToolWindow title="Alerts" meta="7 active">
+  <ol class="at">
+    {alerts.map((a) => (
+      <li class="at-item">
+        <i class:list={['at-dot', `is-${a.lvl}`]}></i>
+        <div class="at-body">
+          <div class="at-row"><span class="at-title">{a.title}</span><span class="at-t">{a.t}</span></div>
+          <span class="at-why">{a.why}</span>
+        </div>
+      </li>
+    ))}
+  </ol>
+</ToolWindow>
+
+<style>
+  .at { position: relative; display: flex; flex-direction: column; gap: 1.25em; }
+  .at::before { content: ''; position: absolute; left: 0.25em; top: 0.5em; bottom: 0.5em; width: 1px; background-color: #4527241f; }
+  .at-item { position: relative; display: grid; grid-template-columns: 0.5em 1fr; gap: 1em; }
+  .at-dot { width: 0.5em; height: 0.5em; margin-top: 0.3em; border-radius: 50%; box-shadow: 0 0 0 0.25em #fff; }
+  .at-dot.is-high { background-color: var(--_colors---status--risk-high); }
+  .at-dot.is-medium { background-color: var(--_colors---status--risk-medium); }
+  .at-dot.is-low { background-color: var(--_colors---status--risk-low); }
+  .at-body { display: flex; flex-direction: column; gap: 0.25em; }
+  .at-row { display: flex; justify-content: space-between; gap: 1em; }
+  .at-title { font-weight: 500; }
+  .at-t, .at-why { color: var(--_colors---ink-tint--ink-muted); }
+  .at-t { flex: none; }
+</style>

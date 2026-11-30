@@ -1,0 +1,35 @@
+---
+/** Concept: live risk score — a ring gauge with a 7-day sparkline. */
+import ToolWindow from './ToolWindow.astro';
+const v = 72, r = 42, c = 2 * Math.PI * r;
+const spark = [58, 57, 60, 61, 64, 69, 72];
+const pts = spark.map((s, i) => `${(i / (spark.length - 1)) * 100},${40 - ((s - 54) / 20) * 36}`).join(' ');
+---
+<ToolWindow title="Risk score" meta="Live">
+  <div class="sr">
+    <svg class="sr-ring" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r={r} class="sr-track" />
+      <circle cx="50" cy="50" r={r} class="sr-fill" stroke-dasharray={`${(v / 100) * c} ${c}`} />
+    </svg>
+    <div class="sr-center"><span class="sr-num">{v}</span><span class="sr-of">/ 100</span></div>
+  </div>
+  <div class="sr-foot">
+    <svg class="sr-spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points={pts} /></svg>
+    <span class="sr-delta">+14 this week</span>
+  </div>
+</ToolWindow>
+
+<style>
+  .sr { position: relative; width: 11em; aspect-ratio: 1; margin-inline: auto; }
+  .sr-ring { width: 100%; height: 100%; rotate: -90deg; }
+  .sr-track, .sr-fill { fill: none; stroke-width: 7; }
+  .sr-track { stroke: #45272412; }
+  .sr-fill { stroke: var(--_colors---status--risk-high); stroke-linecap: round; }
+  .sr-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .sr-num { font-size: 3.4286em; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .sr-of { color: var(--_colors---ink-tint--ink-muted); }
+  .sr-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1em; }
+  .sr-spark { width: 8em; height: 2.5em; }
+  .sr-spark polyline { fill: none; stroke: var(--_colors---status--risk-high); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .sr-delta { font-weight: 500; color: var(--_colors---status--risk-high); }
+</style>

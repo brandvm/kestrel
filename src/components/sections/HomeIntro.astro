@@ -1,0 +1,26 @@
+---
+/**
+ * Home Intro (frames 9 · 11 · 12) — section › s-wrapper, inside the home window.
+ * Three beats share the window; the scroll timeline shows one at a time.
+ */
+import StoryCopy from '@/components/story/StoryCopy.astro';
+import { story } from '@/data/story';
+---
+<section class="section home-intro" id="how-it-works" aria-label="How Kestrel works">
+  <div class="s-wrapper home-intro-wrapper">
+    <div class="home-intro-beat is-left" data-track="copyLeft"><StoryCopy {...story.dashboard} /></div>
+    <div class="home-intro-beat is-right" data-track="copyRight"><StoryCopy {...story.watch} /></div>
+    <div class="home-intro-beat is-center" data-track="copyCenter">
+      <StoryCopy body={story.scan.body} align="center">{story.scan.before}<em>{story.scan.highlight}</em>{story.scan.after}</StoryCopy>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section.home-intro { position: absolute; inset: 0; z-index: 4; padding: 0; background-color: transparent; overflow: visible; pointer-events: none; }
+  .home-intro-wrapper { position: relative; height: 100%; }
+  .home-intro-beat { position: absolute; inset: 0; display: flex; align-items: center; will-change: transform, opacity; }
+  .home-intro-beat.is-left { padding-left: 11.5em; }   /* 184px from the 1380 row = Figma 206 in the 1440 frames */
+  .home-intro-beat.is-right { padding-left: 55em; }    /* 880px */
+  .home-intro-beat.is-center { justify-content: center; }
+</style>

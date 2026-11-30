@@ -1,0 +1,47 @@
+---
+import type { RiskLevel } from '@/data/dashboard';
+import LevelIcon from '@/assets/icons/meta-level.svg';
+import ExposureIcon from '@/assets/icons/meta-exposure.svg';
+import SignalsIcon from '@/assets/icons/meta-signals.svg';
+
+interface Props { name: string; level: RiskLevel; exposure: string; signals: number; note: string; score: number }
+const { name, level, exposure, signals, note, score } = Astro.props;
+const levelLabel = { high: 'High', medium: 'Medium', low: 'Low' }[level];
+---
+<article class:list={['c-sector-card', `is-${level}`]} data-component="C | Sector Card" style={`--score:${score}%`}>
+  <div class="sector-card-top">
+    <h3 class="sector-card-name">{name}</h3>
+    <div class="sector-card-meta">
+      <span><LevelIcon aria-hidden="true" />{levelLabel}</span>
+      <span><ExposureIcon aria-hidden="true" />{exposure}</span>
+      <span><SignalsIcon aria-hidden="true" />{signals} signals</span>
+    </div>
+    <p class="sector-card-note">{note}</p>
+  </div>
+  <div class="sector-card-score">
+    <div class="sector-card-score-row"><span>Risk score</span><span>{score} / 100</span></div>
+    <div class="sector-card-track" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow={score} aria-label={`${name} risk score`}></div>
+  </div>
+</article>
+
+<style>
+  .c-sector-card {
+    --risk: var(--_colors---status--risk-low);
+    background: #fff; border: 0.0437em solid rgba(69, 39, 36, 0.07); border-radius: 0.6125em;
+    height: 13.0375em; padding:1em; display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
+  }
+  .c-sector-card.is-high { --risk: var(--_colors---status--risk-high); }
+  .c-sector-card.is-medium { --risk: var(--_colors---status--risk-medium); }
+  .sector-card-top { display: flex; flex-direction: column; gap:0.5em; }
+  .sector-card-name { margin:0; font-weight: 400; font-size: 0.9625em; letter-spacing: -0.0097em; color: var(--_colors-semantic---text--primary); }
+  .sector-card-meta { display: flex; gap:1.2245em; padding-bottom:0.4082em; font-size: 0.6125em; letter-spacing: 0.0112em; color: var(--_colors-semantic---text--secondary); white-space: nowrap; }
+  .sector-card-meta span { display: flex; align-items: center; gap:0.4082em; }
+  .sector-card-meta svg { width: 1.0713em; height: 1.0713em; }
+  .sector-card-note { font-size: 0.6562em; line-height: 1.4; letter-spacing: 0.0073em; color: rgba(69, 39, 36, 0.85); }
+  .sector-card-score { display: flex; flex-direction: column; gap:0.5em; }
+  .sector-card-score-row { display: flex; justify-content: space-between; font-size: 0.5687em; letter-spacing: 0.0155em; color: var(--_colors-semantic---text--secondary); }
+  .sector-card-track {
+    height: 0.175em; border-radius: 0.0875em;
+    background: linear-gradient(90deg, var(--risk) var(--score), rgba(69, 39, 36, 0.07) var(--score));
+  }
+</style>

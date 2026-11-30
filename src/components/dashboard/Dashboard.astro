@@ -1,0 +1,100 @@
+---
+/** Product dashboard mock (Figma "Dashboard — Overview"), built as real markup. */
+import { workspace, navItems, alerts, portfolio, stats, sectors } from '@/data/dashboard';
+import AlertItem from './AlertItem.astro';
+import SectorCard from './SectorCard.astro';
+import StatsBar from './StatsBar.astro';
+import LogoMark from '@/assets/icons/logo-mark-small.svg';
+import SidebarIcon from '@/assets/icons/sidebar.svg';
+import Chevrons from '@/assets/icons/chevrons.svg';
+import Info from '@/assets/icons/info.svg';
+import Overview from '@/assets/icons/nav-overview.svg';
+import Signals from '@/assets/icons/nav-signals.svg';
+import Watchlist from '@/assets/icons/nav-watchlist.svg';
+import Reports from '@/assets/icons/nav-reports.svg';
+import landscape from '@/assets/images/landscape.webp';
+
+const navIcons = { overview: Overview, signals: Signals, watchlist: Watchlist, reports: Reports };
+---
+<div class="c-dashboard" data-component="C | Dashboard" aria-label="Kestrel dashboard preview (sample data)" role="img">
+  <div class="dashboard-inner">
+    <aside class="dashboard-side">
+      <div class="dashboard-side-logo"><LogoMark class="dashboard-side-mark" /><SidebarIcon class="dashboard-side-icon" /></div>
+      <hr class="dashboard-side-divider" />
+      <div class="dashboard-side-workspace">
+        <span class="dashboard-avatar">{workspace.initials}</span>
+        <span class="dashboard-side-ws-name">{workspace.name}</span>
+        <Chevrons class="dashboard-side-chev" />
+      </div>
+      <ul class="dashboard-side-nav">
+        {navItems.map((item) => {
+          const Icon = navIcons[item.icon];
+          return <li class:list={['dashboard-side-nav-item', { 'is-active': 'active' in item && item.active }]}>{item.label}<Icon /></li>;
+        })}
+      </ul>
+      <div class="dashboard-side-alerts">
+        <p class="dashboard-side-label">RECENT ALERTS</p>
+        <ul>{alerts.map((a) => <AlertItem {...a} />)}</ul>
+        <span class="dashboard-side-more">Show more</span>
+      </div>
+      <div class="dashboard-side-spacer"></div>
+      <div class="dashboard-side-promo" style={`background-image:url(${landscape.src})`}>
+        <p class="dashboard-side-promo-title">See further</p>
+        <p class="dashboard-side-promo-note">Upgrade to Kestrel Pro</p>
+      </div>
+    </aside>
+
+    <section class="dashboard-main">
+      <header class="dashboard-main-head">
+        <span class="dashboard-main-mark">{workspace.initials}</span>
+        <div class="dashboard-main-title"><p class="dashboard-main-name">{portfolio.name}</p><p class="dashboard-main-meta">{portfolio.meta}</p></div>
+        <span class="dashboard-main-btn">Run scan</span>
+      </header>
+      <StatsBar stats={stats} />
+      <p class="dashboard-main-section">Risk by sector <Info /></p>
+      <div class="dashboard-main-grid">{sectors.map((s) => <SectorCard {...s} />)}</div>
+    </section>
+  </div>
+</div>
+
+<style>
+  .c-dashboard {
+    width: 63em; height: 47.25em; padding:0.5em; border-radius: 0.9625em; overflow: hidden;
+    background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(1.4em);
+    font-family: var(--_typography-scale---family--ui); color: var(--_colors-semantic---text--primary);
+  }
+  .dashboard-inner { display: flex; gap:0.5em; height: 46.375em; padding:0.5em; border-radius: 0.875em; background: var(--_colors-semantic---background--surface); overflow: hidden; }
+
+  .dashboard-side { width: 10.9375em; flex: none; display: flex; flex-direction: column; gap:0.75em; padding:0.75em 0.5em 0.25em; }
+  .dashboard-side-logo { display: flex; justify-content: space-between; align-items: center; }
+  .dashboard-side-mark { width: 1.2em; height: 1.15em; }
+  .dashboard-side-icon { width: 0.7em; height: 0.7em; }
+  .dashboard-side-divider { margin:0; border: 0; height: 0.0437em; background: rgba(69, 39, 36, 0.1); }
+  .dashboard-side-workspace { display: flex; align-items: center; gap:0.5em; padding:0.25em 0.5em 0.25em 0.25em; border-radius: 0.4375em; background: rgba(255, 255, 255, 0.45); }
+  .dashboard-avatar { display: grid; place-items: center; width: 2.5451em; height: 2.5451em; border-radius: 0.5454em; background: var(--_colors-semantic---text--primary); color: var(--_colors-semantic---text--on-ink); font-weight: 500; font-size: 0.4813em; letter-spacing: 0.026em; }
+  .dashboard-side-ws-name { flex: 1; font-weight: 500; font-size: 0.6125em; letter-spacing: 0.0112em; }
+  .dashboard-side-chev { width: 0.6125em; height: 0.6125em; }
+  .dashboard-side-nav { margin:0; padding:0; list-style: none; display: flex; flex-direction: column; gap:0.25em; }
+  .dashboard-side-nav-item { display: flex; justify-content: space-between; align-items: center; padding:0.8163em 0.8163em; border-radius: 0.5714em; font-size: 0.6125em; letter-spacing: 0.0112em; color: var(--_colors-semantic---text--secondary); }
+  .dashboard-side-nav-item.is-active { background: var(--_colors-semantic---background--surface-soft); color: var(--_colors-semantic---text--primary); font-weight: 500; }
+  .dashboard-side-nav-item svg { width: 1.1429em; height: 1.1429em; }
+  .dashboard-side-alerts { display: flex; flex-direction: column; gap:0.5em; }
+  .dashboard-side-alerts ul { margin:0; padding:0; display: flex; flex-direction: column; gap:0.5em; }
+  .dashboard-side-label { font-weight: 500; font-size: 0.4813em; letter-spacing: 0.0399em; color: var(--_colors-semantic---text--secondary); }
+  .dashboard-side-more { display: block; text-align: center; padding:0.8792em 0; border: 0.0768em solid rgba(69, 39, 36, 0.14); border-radius: 109.792em; font-size: 0.5687em; letter-spacing: 0.0155em; }
+  .dashboard-side-spacer { flex: 1; }
+  .dashboard-side-promo { height: 5.25em; padding:0.75em 0.75em 0; border-radius: 0.525em; background-size: cover; background-position: center; display: flex; flex-direction: column; gap:0.25em; }
+  .dashboard-side-promo-title { font-size: 0.9625em; letter-spacing: -0.0097em; }
+  .dashboard-side-promo-note { font-size: 0.525em; }
+
+  .dashboard-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap:1.5em; padding:2em 2.5em; border-radius: 0.7em; background: var(--_colors-semantic---background--surface-soft); overflow: hidden; }
+  .dashboard-main-head { display: flex; align-items: center; gap:0.75em; }
+  .dashboard-main-mark { display: grid; place-items: center; width: 3.1111em; height: 3.1111em; border-radius: 0.6667em; background: var(--_colors-semantic---text--primary); color: var(--_colors-semantic---text--on-ink); font-weight: 500; font-size: 0.7875em; }
+  .dashboard-main-title { flex: 1; display: flex; flex-direction: column; gap:0.25em; }
+  .dashboard-main-name { font-size: 1.05em; letter-spacing: -0.0124em; }
+  .dashboard-main-meta { font-size: 0.6562em; letter-spacing: 0.0073em; color: var(--_colors-semantic---text--secondary); }
+  .dashboard-main-btn { padding:0.8792em 1.3188em 0.8792em 1.7584em; border-radius: 0.3077em; background: var(--_colors-semantic---text--primary); color: var(--_colors-semantic---text--on-ink); font-size: 0.5687em; letter-spacing: 0.0155em; }
+  .dashboard-main-section { display: flex; align-items: center; gap:0.2857em; font-size: 0.875em; letter-spacing: -0.0062em; }
+  .dashboard-main-section svg { width: 0.8em; height: 0.8em; }
+  .dashboard-main-grid { display: grid; grid-template-columns: repeat(3, 14.525em); gap:0.75em; }
+</style>

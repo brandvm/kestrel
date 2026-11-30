@@ -1,0 +1,256 @@
+---
+/** #features — "What you get" (Figma 31:2463).
+ *  One pinned visual on the left: its background changes per item (crossfade + subtle zoom-out on scroll)
+ *  and the UI cards inside it fade in and out. The copy on the right changes with it.
+ *  Motion: src/scripts/modules/features-story.ts (scroll-scrubbed, requested by the user). */
+import Button from '@/components/ui/Button.astro';
+import { features } from '@/data/sections';
+const n = features.items.length;
+---
+<section class="section home-features" id="features" aria-labelledby="features-title" style={`--features-count:${n}`}>
+  <div class="s-wrapper home-features-wrapper">
+    <header class="home-features-head" data-reveal-group>
+      <p class="label-text text-accent" data-reveal>{features.eyebrow}</p>
+      <h2 class="d2 text-balance" id="features-title" data-reveal="lines">{features.title}</h2>
+    </header>
+
+    <div class="home-features-pin" data-features>
+      <div class="home-features-sticky">
+        <!-- Visual -->
+        <div class="home-features-visual" aria-hidden="true">
+          {features.items.map((it, i) => (
+            <img class="home-features-bg" src={it.image} alt="" loading={i ? 'lazy' : 'eager'} data-features-bg />
+          ))}
+          <div class="home-features-haze"></div>
+
+          <!-- 1 · Risk score -->
+          <div class="home-features-ui is-risk" data-features-ui>
+            <div class="fc fc-score">
+              <div class="fc-row">
+                <div class="fc-who">
+                  <span class="fc-ticker is-logo"><img src="images/features/nvidia.png" alt="" /></span>
+                  <span class="fc-stack"><span class="fc-name">NVIDIA</span><span class="fc-meta">NVDA · Technology</span></span>
+                </div>
+                <span class="fc-live"><i class="fc-dot is-low"></i><span class="fc-meta">Live</span></span>
+              </div>
+              <span class="fc-label">RISK SCORE</span>
+              <div class="fc-row is-end">
+                <span class="fc-score-num"><span class="fc-big">72</span><span class="fc-of">/ 100</span></span>
+                <span class="fc-pill is-high"><i class="fc-dot is-high"></i>High</span>
+              </div>
+              <div class="fc-track is-high" style="--v:72%"></div>
+              <div class="fc-row"><span class="fc-meta">Updated 12 sec ago</span><span class="fc-delta is-high">+14 this week</span></div>
+            </div>
+            <div class="fc fc-holdings">
+              {[['AP','Apple','AAPL',24,'low'],['XO','Exxon Mobil','XOM',54,'medium'],['JP','JPMorgan','JPM',28,'low']].map(([t,name,sym,v,lvl]) => (
+                <div class="fc-holding">
+                  <div class="fc-who"><span class="fc-ticker is-sm">{t}</span><span class="fc-stack"><span class="fc-name is-sm">{name}</span><span class="fc-meta is-sm">{sym}</span></span></div>
+                  <span class="fc-live"><i class:list={['fc-dot', `is-${lvl}`]}></i><span class="fc-value">{v}</span></span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- 2 · Early alerts -->
+          <div class="home-features-ui is-alerts" data-features-ui>
+            <span class="fc-chip"><img src="images/features/bell.svg" alt="" width="15.9375" height="15.9375" />7 active alerts</span>
+            <div class="fc-stackset">
+              <div class="fc fc-alert is-back-2"></div>
+              <div class="fc fc-alert is-back-1"></div>
+              <div class="fc fc-alert">
+                <div class="fc-row"><span class="fc-status is-high"><i class="fc-dot is-high"></i>High risk</span><span class="fc-meta">now</span></div>
+                <p class="fc-text">NVDA volatility spike above 30-day range</p>
+                <p class="fc-meta">Technology now makes up 14% of your portfolio.</p>
+              </div>
+            </div>
+            <div class="fc fc-building">
+              <div class="fc-row"><span class="fc-name is-lg">Energy</span><span class="fc-pill is-medium"><i class="fc-dot is-medium"></i>Risk is building</span></div>
+              <div class="fc-move">
+                <span class="fc-mid is-from">41</span>
+                <img src="images/features/arrow.svg" alt="" width="19.3333" height="19.3333" />
+                <span class="fc-mid">54</span>
+                <span class="fc-delta is-medium">+13 in 48 hours</span>
+              </div>
+              <div class="fc-track is-medium" style="--v:54%"></div>
+            </div>
+          </div>
+
+          <!-- 3 · Insights -->
+          <div class="home-features-ui is-insights" data-features-ui>
+            <span class="fc-bubble">Why did my risk score go up?</span>
+            <div class="fc fc-answer">
+              <div class="fc-row">
+                <span class="fc-who is-tight"><img src="images/features/kestrel-ai.svg" alt="" width="20.8539" height="20" /><span class="fc-name is-xs">Kestrel AI</span></span>
+                <span class="fc-meta is-xs">just now</span>
+              </div>
+              <p class="fc-text is-body">Your score rose from 58 to 72 this week. Most of it comes from NVDA: its volatility is 18% above normal, and it now makes up 14% of your portfolio.</p>
+              <hr class="fc-rule" />
+              <p class="fc-meta is-body">A 10% drop in NVDA would cut your portfolio value by about 1.4%.</p>
+              <div class="fc-chips"><span class="fc-action is-solid">Rebalance tech</span><span class="fc-action">Set alert</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy -->
+        <div class="home-features-copy">
+          <ol class="home-features-index" aria-hidden="true">
+            {features.items.map((_, i) => <li class="home-features-tick" data-features-tick>{String(i + 1).padStart(2, '0')}</li>)}
+          </ol>
+          <div class="home-features-texts">
+            {features.items.map((it) => (
+              <article class="home-features-text" data-features-text>
+                <h3 class="home-features-title" data-features-split>{it.title}</h3>
+                <p class="body-s home-features-body" data-features-split>{it.body}</p>
+                <div class="home-features-ctas" data-features-ctas>
+                  <Button href={features.primary.href}>{features.primary.label}</Button>
+                  <Button href={features.secondary.href} variant="outline">{features.secondary.label}</Button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Arc: the blush solutions band rises over the end of the pin. -->
+  <div class="arc-scroll-transition home-features-arc" data-arc-scroll-transition data-mode="cover" data-curve="24"></div>
+</section>
+
+<style>
+  /* Tucks under the hero card as it shrinks at the end of the story (window bottom ≈ 29em from the top). */
+  .section.home-features { z-index: 0; margin-top: calc(29em - 100svh); padding-top: 4.75em; }
+  .home-features-wrapper { gap: 4em; }
+  /* Only the last screen: the arc rises over the final item as the pin releases. Taller section → higher curve value. */
+  .home-features-arc { color: var(--_colors-semantic---background--surface); height: 100svh; }
+  .home-features-head { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 1.5em; text-align: center; }
+
+  /* Pin: one screen per item; the sticky stage holds still while the timeline scrubs. */
+  .home-features-pin { align-self: stretch; height: calc(var(--features-count) * 100svh); }
+  .home-features-sticky {
+    position: sticky; top: 0; height: 100svh;
+    display: grid; grid-template-columns: 35.5em 1fr; gap: 7em; align-items: center;
+    padding-left: 0.5em;
+  }
+
+  /* Visual (Figma 570 × 699, radius 36) */
+  .home-features-visual {
+    position: relative; width: 35.5em; height: min(43.75em, calc(100svh - 8em));
+    border-radius: 2.25em; overflow: hidden; isolation: isolate;
+    background-color: var(--_colors---brand--blush);
+    font-family: 'Inter Variable', system-ui, sans-serif;
+  }
+  .home-features-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transform-origin: 50% 60%; will-change: transform, opacity;
+  }
+  .home-features-bg:not(:first-child) { opacity: 0; }
+  .home-features-haze {
+    position: absolute; inset: auto 0 0 0; height: 30%; pointer-events: none;
+    background: linear-gradient(to bottom, #fbf6f400, #fbf6f4cc 70%, #fbf6f4);
+  }
+  .home-features-ui { position: absolute; inset: 0; }
+  .home-features-ui:not(.is-risk) { opacity: 0; visibility: hidden; }
+
+  /* Cards — frosted white, from the Figma Feature UI frames (rounded to the 4px grid) */
+  .fc {
+    position: absolute; display: flex; flex-direction: column; color: var(--_colors---brand--ink);
+    background-color: #ffffffe6; border: 1px solid #ffffffb3; border-radius: 1.125em;
+    -webkit-backdrop-filter: blur(0.75em); backdrop-filter: blur(0.75em);
+    box-shadow: 0 1.25em 3em #4527241f;
+    letter-spacing: -0.01em; line-height: 1.2;
+  }
+  .fc-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75em; }
+  .fc-row.is-end { align-items: flex-end; }
+  .fc-who { display: flex; align-items: center; gap: 0.75em; }
+  .fc-who.is-tight { gap: 0.5em; }
+  .fc-stack { display: flex; flex-direction: column; gap: 0.125em; }
+  .fc-ticker {
+    display: grid; place-items: center; width: 2.25em; height: 2.25em; border-radius: 0.5em;
+    background-color: var(--_colors---brand--ink); color: var(--_colors---brand--cream);
+    font-size: 1em; overflow: hidden;
+  }
+  .fc-ticker.is-sm { width: 2em; height: 2em; font-size: 0.75em; font-weight: 500; width: 2.5em; height: 2.5em; }
+  .fc-ticker.is-logo img { width: 100%; height: auto; }
+  .fc-name { font-size: 1em; font-weight: 500; }
+  .fc-name.is-sm { font-size: 0.875em; }
+  .fc-name.is-xs { font-size: 0.8125em; }
+  .fc-name.is-lg { font-size: 1.125em; }
+  .fc-meta { font-size: 0.8125em; color: var(--_colors---ink-tint--ink-muted); }
+  .fc-meta.is-sm, .fc-meta.is-xs { font-size: 0.75em; }
+  .fc-meta.is-body { line-height: 1.5; }
+  .fc-live { display: flex; align-items: center; gap: 0.5em; }
+  .fc-value { font-size: 1em; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .fc-label { font-size: 0.75em; font-weight: 500; letter-spacing: 0.06em; color: var(--_colors---ink-tint--ink-muted); }
+  .fc-dot { display: block; width: 0.4375em; height: 0.4375em; border-radius: 50%; flex: none; }
+  .fc-dot.is-high { background-color: var(--_colors---status--risk-high); }
+  .fc-dot.is-medium { background-color: var(--_colors---status--risk-medium); }
+  .fc-dot.is-low { background-color: var(--_colors---status--risk-low); }
+  .fc-pill { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.25em 0.625em; border-radius: 999em; font-size: 0.8125em; font-weight: 500; }
+  .fc-pill.is-high { background-color: #b5574b1f; color: var(--_colors---status--risk-high); }
+  .fc-pill.is-medium { background-color: #c9925e1f; color: var(--_colors---status--risk-medium); }
+  .fc-delta { font-size: 0.8125em; font-weight: 500; }
+  .fc-delta.is-high, .fc-status.is-high { color: var(--_colors---status--risk-high); }
+  .fc-delta.is-medium { color: var(--_colors---status--risk-medium); }
+  .fc-status { display: inline-flex; align-items: center; gap: 0.375em; font-size: 0.8125em; font-weight: 500; }
+  .fc-track { height: 0.25em; border-radius: 0.125em; background: linear-gradient(90deg, var(--c) 0 var(--v), #45272414 var(--v)); }
+  .fc-track.is-high { --c: var(--_colors---status--risk-high); }
+  .fc-track.is-medium { --c: var(--_colors---status--risk-medium); }
+  .fc-text { margin: 0; font-size: 0.9375em; line-height: 1.4; }
+  .fc-text.is-body { font-size: 0.875em; line-height: 1.5; }
+
+  /* 1 · Risk score */
+  .fc-score { left: 50%; top: 50%; translate: -50% -50%; width: 22.5em; padding: 1.5em; gap: 1em; }
+  .fc-score-num { display: flex; align-items: baseline; gap: 0.25em; font-variant-numeric: tabular-nums; }
+  .fc-big { font-size: 4em; line-height: 0.9; letter-spacing: -0.04em; }
+  .fc-of { font-size: 1.125em; color: var(--_colors---ink-tint--ink-muted); }
+  .fc-holdings { left: 50%; translate: -50% 0; bottom: -5em; width: 21em; padding: 0.5em 1.125em; }
+  .fc-holding { display: flex; align-items: center; justify-content: space-between; padding-block: 0.75em; }
+  .fc-holding + .fc-holding { border-top: 1px solid #45272412; }
+
+  /* 2 · Early alerts — a stack of three, the top one readable */
+  .fc-chip {
+    position: absolute; left: 4.75em; top: 22%; display: inline-flex; align-items: center; gap: 0.5em;
+    padding: 0.5em 1em 0.5em 0.75em; border-radius: 999em; background-color: #ffffffe6;
+    -webkit-backdrop-filter: blur(0.75em); backdrop-filter: blur(0.75em);
+    box-shadow: 0 1.25em 3em #4527241f; font-size: 0.875em; font-weight: 500; color: var(--_colors---brand--ink);
+  }
+  .fc-stackset { position: absolute; left: 50%; top: 30%; translate: -50% 0; width: 21.25em; }
+  .fc-alert { position: relative; width: 100%; padding: 1em; gap: 0.5em; }
+  .fc-alert.is-back-1, .fc-alert.is-back-2 { position: absolute; inset: 0; height: auto; }
+  .fc-alert.is-back-1 { scale: 0.925; translate: 0 1em; background-color: #ffffff99; border-color: #ffffff4d; }
+  .fc-alert.is-back-2 { scale: 0.85; translate: 0 2em; background-color: #ffffff80; border-color: #ffffff33; }
+  .fc-building { left: 50%; translate: -50% 0; bottom: 4em; width: 24em; padding: 1.25em 1.375em; gap: 0.75em; }
+  .fc-move { display: flex; align-items: baseline; gap: 0.625em; }
+  .fc-move img { align-self: center; }
+  .fc-mid { font-size: 2.125em; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .fc-mid.is-from { color: #beb2b0; }
+
+  /* 3 · Insights — a question and Kestrel AI's answer */
+  .fc-bubble {
+    position: absolute; right: 4.5em; top: 18%; padding: 0.625em 0.875em;
+    border-radius: 1em 1em 0.25em 1em; background-color: #f4f1ec; color: var(--_colors---brand--ink);
+    box-shadow: 0 1.125em 2.75em #4527241f; font-size: 0.8125em; letter-spacing: -0.01em;
+  }
+  .fc-answer { left: 50%; translate: -50% 0; top: 26%; width: 20em; padding: 1.125em; gap: 0.75em; }
+  .fc-rule { margin: 0; border: 0; height: 1px; background-color: #45272414; }
+  .fc-chips { display: flex; gap: 0.5em; }
+  .fc-action { padding: 0.4375em 0.75em; border-radius: 999em; font-size: 0.75em; box-shadow: inset 0 0 0 1px #4527242e; }
+  .fc-action.is-solid { background-color: var(--_colors---brand--ink); color: var(--_colors---brand--cream); box-shadow: none; }
+
+  /* Copy (Figma: title 48 / body 14, column at x 833) */
+  .home-features-copy { display: flex; flex-direction: column; gap: 2.5em; max-width: 26em; }
+  .home-features-index { display: flex; gap: 1.5em; margin: 0; padding: 0; list-style: none; }
+  .home-features-tick {
+    font-size: 0.75em; letter-spacing: 0.08em; font-variant-numeric: tabular-nums;
+    color: var(--_colors---ink-tint--ink-muted); opacity: 0.45;
+    padding-top: 0.75em; border-top: 1px solid currentColor; min-width: 4em;
+  }
+  .home-features-tick.is-active { color: var(--_colors---brand--ink); opacity: 1; }
+  .home-features-texts { display: grid; }
+  .home-features-text { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 1em; }
+  .home-features-text:not(:first-child) { opacity: 0; visibility: hidden; }
+  .home-features-title { margin: 0; font-size: 3em; font-weight: 400; line-height: 1.04; letter-spacing: -0.035em; }
+  .home-features-body { max-width: 25.5em; color: var(--_colors-semantic---text--primary); }
+  .home-features-text :global(.text-line-mask) { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+  .home-features-ctas { display: flex; gap: 1em; margin-top: 1em; }
+</style>

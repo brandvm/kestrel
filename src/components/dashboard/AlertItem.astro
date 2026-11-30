@@ -1,0 +1,21 @@
+---
+import { alertStatusLabel, type AlertStatus } from '@/data/dashboard';
+import DotHigh from '@/assets/icons/dot-high.svg';
+import DotMonitoring from '@/assets/icons/dot-monitoring.svg';
+import DotResolved from '@/assets/icons/dot-resolved.svg';
+
+interface Props { text: string; status: AlertStatus }
+const { text, status } = Astro.props;
+const Dot = { high: DotHigh, monitoring: DotMonitoring, resolved: DotResolved }[status];
+---
+<li class="c-alert-item">
+  <p class="alert-item-text">{text}</p>
+  <p class="alert-item-status"><Dot class="alert-item-dot" aria-hidden="true" />{alertStatusLabel[status]}</p>
+</li>
+
+<style>
+  .c-alert-item { display: flex; flex-direction: column; gap:0.25em; padding-left:0; list-style: none; min-width: 0; }
+  .alert-item-text { font-size: 0.6125em; letter-spacing: 0.0112em; color: var(--_colors-semantic---text--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .alert-item-status { display: flex; align-items: center; gap:0.4762em; font-size: 0.525em; letter-spacing: 0.0204em; color: var(--_colors-semantic---text--secondary); }
+  .alert-item-dot { width: 0.5em; height: 0.5em; }
+</style>

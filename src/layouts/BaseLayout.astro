@@ -1,0 +1,47 @@
+---
+/**
+ * Page shell — brandvm/wf-template conventions.md §1:
+ * body › G | Components (code only) + G | Page W › Skip link · G | Nav W · G | Main W › main#main + G | Footer W
+ * Pages fill only the slot (main#main) with Sections.
+ */
+import '@fontsource-variable/inter';
+import '@/styles/global.css';
+import { site } from '@/data/site';
+import GNav from '@/components/global/GNav.astro';
+import GFooter from '@/components/global/GFooter.astro';
+
+interface Props { title?: string; description?: string; namespace?: string }
+const { title = site.title, description = site.description, namespace = 'home' } = Astro.props;
+---
+<!doctype html>
+<html lang="en" class="is-loading">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preload" href="fonts/BDOGrotesk-VF.ttf" as="font" type="font/ttf" crossorigin />
+    <!-- Fallback: never keep the page locked if the bundle fails to boot. -->
+    <script is:inline>document.documentElement.classList.add('has-js'); setTimeout(() => document.documentElement.classList.remove('is-loading'), 3000);</script>
+  </head>
+  <body>
+    <div class="g-components" aria-hidden="true" data-component="G | Components"></div>
+    <div class="g-page-w" data-component="G | Page W" data-barba="wrapper">
+      <a class="skip-link" href="#main">Skip to content</a>
+      <GNav />
+      <div class="g-main-w" data-barba="container" data-barba-namespace={namespace}>
+        <main class="g-main" id="main">
+          <slot />
+        </main>
+        <GFooter />
+      </div>
+    </div>
+    <!-- Film grain (Osmo "Film Grain Effect", SVG variant): fixed texture over the whole page. -->
+    <div class="grain" data-grain-animate="true" aria-hidden="true">
+      <svg class="grain__svg"><filter id="grain-filter"><feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="3" seed="2" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter></svg>
+      <div class="grain__layer-dark"></div>
+      <div class="grain__layer-light"></div>
+    </div>
+    <script>import '@/scripts/main';</script>
+  </body>
+</html>
