@@ -18,7 +18,8 @@ import briefcase from '@/assets/menu/icon-briefcase.svg?raw';
 import signal from '@/assets/menu/icon-signal.svg?raw';
 import arrow from '@/assets/menu/icon-arrow.svg?raw';
 
-const BASE = import.meta.env.BASE_URL;
+// BASE_URL has no trailing slash under a sub-path (e.g. /kestrel), so normalise before joining.
+const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const url = (href: string) => `${BASE}${href}`;
 const icons: Record<string, string> = { gauge, bell, check, users, briefcase, signal };
 const images = { platform: platformImg, solutions: solutionsImg };
