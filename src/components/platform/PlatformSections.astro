@@ -373,6 +373,13 @@ const a = {
     background: var(--agent); color: #fff; box-shadow: 0 0.4286em 1.1429em #4527242e;
     font-family: var(--_typography-scale---family--ui); font-size: 0.8571em; line-height: 1.3; white-space: nowrap;
   }
+  /* Overlap dodge (agent-cursors.ts): a label that would cover another agent's label swings to the left of
+     its arrow, or drops below it if that still collides. Eased, so it never jumps. */
+  .pf-agent-label { transition: translate 0.35s var(--_motion---ease-out), border-radius 0.35s var(--_motion---ease-out); }
+  .pf-agent.is-flip .pf-agent-label { translate: calc(-100% - 1.6em) 0; border-radius: 0.8571em 0.2857em 0.8571em 0.8571em; }
+  .pf-agent.is-drop .pf-agent-label { translate: 0 2.4em; }
+  .pf-agent.is-flip.is-drop .pf-agent-label { translate: calc(-100% - 1.6em) 2.4em; }
+  @media (prefers-reduced-motion: reduce) { .pf-agent-label { transition: none; } }
   .pf-agent-name { font-weight: 600; display: flex; align-items: center; gap: 0.3333em; }
   .pf-agent-name::before { content: ''; width: 0.4167em; height: 0.4167em; border-radius: 50%; background: currentColor; opacity: 0.85; }
   .pf-agent-sep { opacity: 0.55; }

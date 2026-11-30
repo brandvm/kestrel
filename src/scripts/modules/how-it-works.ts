@@ -1,5 +1,6 @@
-// How it works (Figma 56:6032) — a process, played once when the section comes into view (requested:
-// animate only the cards appearing on their backgrounds and the UI inside them; no 3D; cards one by one).
+// How it works (Figma 56:6032) — played once when the section comes into view (requested: animate only the
+// cards appearing on their backgrounds and the UI inside them; no 3D). The three cards come in as one staggered
+// intro (STAGGER apart) and each card's UI plays at the same time — nothing waits for the previous card.
 //   1 Connect  photo + card appear · each account spins, then ticks to "Connected" · holdings count up ·
 //              the upload arrow nudges.
 //   2 Watch    photo + card appear · the radar sweep starts turning, signals light up as it passes ·
@@ -59,6 +60,7 @@ export function initHowItWorks() {
     .to(q('[data-how-ui]', s), { autoAlpha: 1, y: 0, filter: 'blur(0em)', duration: 0.8, ease: EASE_OUT }, '<0.35')
     .to(q('[data-how-text]', s), { autoAlpha: 1, y: 0, duration: 0.7, ease: EASE_OUT }, '<0.15');
 
+  const STAGGER_CARD = 0.18;   // seconds between the three cards' entrances
   const tl = gsap.timeline({ paused: true });
 
   // 1 · Connect
@@ -76,22 +78,24 @@ export function initHowItWorks() {
   tl.to({ v: 0 }, { v: 48, duration: 1.4, ease: 'power2.out', onUpdate() { setCount(holdings, this.targets()[0].v); } }, 1.0)
     .to(q('[data-how-upload]', s1), { autoAlpha: 1, duration: 0.5 }, 2.4);
 
-  // 2 · Watch
-  appear(tl, s2, 2.2);
-  tl.to(sweep, { opacity: 1, duration: 0.4 }, 3.0)
-    .to(q('[data-how-pill]', s2), { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'back.out(2)', stagger: 0.12 }, 3.2);
+  // 2 · Watch (starts one stagger after Connect)
+  const W = STAGGER_CARD;
+  appear(tl, s2, W);
+  tl.to(sweep, { opacity: 1, duration: 0.4 }, W + 0.8)
+    .to(q('[data-how-pill]', s2), { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'back.out(2)', stagger: 0.12 }, W + 1.0);
 
-  // 3 · Act
-  appear(tl, s3, 4.0);
+  // 3 · Act (one more stagger)
+  const A = STAGGER_CARD * 2;
+  appear(tl, s3, A);
   const share = counts.find((c) => c.dataset.howCount === '14')!;
-  tl.to(s3.querySelector('[data-how-risk]'), { autoAlpha: 1, y: 0, duration: 0.4, ease: 'back.out(2)' }, 4.8)
-    .to({ v: 0 }, { v: 14, duration: 0.9, ease: 'power2.out', onUpdate() { setCount(share, this.targets()[0].v); } }, 4.9)
-    .to(s3.querySelector('[data-how-suggest]'), { autoAlpha: 1, y: 0, duration: 0.5, ease: EASE_OUT }, 5.3)
-    .to({ v: 72 }, { v: 49, duration: 1.0, ease: 'power2.out', onUpdate() { to.textContent = String(Math.round(this.targets()[0].v)); } }, 5.6)
-    .to(q('.how-buttons', s3), { autoAlpha: 1, y: 0, duration: 0.4, ease: EASE_OUT }, 5.6)
-    .to(s3.querySelector('[data-how-apply]'), { scale: 0.94, duration: 0.12, ease: 'power2.in' }, 6.8)
-    .to(s3.querySelector('[data-how-apply]'), { scale: 1, duration: 0.3, ease: 'back.out(3)' }, 6.92)
-    .set(applyLabel, { textContent: 'Applied ✓' }, 6.92);
+  tl.to(s3.querySelector('[data-how-risk]'), { autoAlpha: 1, y: 0, duration: 0.4, ease: 'back.out(2)' }, A + 0.8)
+    .to({ v: 0 }, { v: 14, duration: 0.9, ease: 'power2.out', onUpdate() { setCount(share, this.targets()[0].v); } }, A + 0.9)
+    .to(s3.querySelector('[data-how-suggest]'), { autoAlpha: 1, y: 0, duration: 0.5, ease: EASE_OUT }, A + 1.2)
+    .to({ v: 72 }, { v: 49, duration: 1.0, ease: 'power2.out', onUpdate() { to.textContent = String(Math.round(this.targets()[0].v)); } }, A + 1.4)
+    .to(q('.how-buttons', s3), { autoAlpha: 1, y: 0, duration: 0.4, ease: EASE_OUT }, A + 1.4)
+    .to(s3.querySelector('[data-how-apply]'), { scale: 0.94, duration: 0.12, ease: 'power2.in' }, A + 2.5)
+    .to(s3.querySelector('[data-how-apply]'), { scale: 1, duration: 0.3, ease: 'back.out(3)' }, A + 2.62)
+    .set(applyLabel, { textContent: 'Applied ✓' }, A + 2.62);
   void from;
 
   // Loops: the radar sweep (with blips lighting as it passes), the live dot, the upload arrow.
@@ -112,7 +116,7 @@ export function initHowItWorks() {
     loops.push(gsap.to(s2.querySelector('[data-how-live]'), { scale: 1.6, opacity: 0.4, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
     loops.push(gsap.to(s1.querySelector('[data-how-arrow]'), { y: -1.5, duration: 0.8, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
   };
-  tl.call(startLoops, [], 3.0);
+  tl.call(startLoops, [], W + 0.8);
 
   ScrollTrigger.create({ trigger: root.querySelector('.how-steps'), start: 'top 75%', once: true, onEnter: () => tl.play() });
   // Pause the loops while the section is off screen.

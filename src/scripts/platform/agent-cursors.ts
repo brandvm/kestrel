@@ -51,7 +51,9 @@ class AgentCursor {
   place(i: number) {
     const step = this.def.steps[i];
     const p = this.point(step);
+    this.avoid(p);
     this.pos.x = p.x; this.pos.y = p.y;
+    this.dest = { x: p.x, y: p.y };
     this.text.textContent = step.label;
     gsap.set(this.el, { x: p.x, y: p.y, autoAlpha: 1 });
   }
@@ -76,10 +78,28 @@ class AgentCursor {
     this.focused = null;
   }
 
+  /** Where this agent is heading (or sits); siblings use it to keep apart. */
+  dest = { x: 0, y: 0 };
+  siblings: AgentCursor[] = [];
+
+  /** Nudge a destination off any spot another agent occupies or is heading to. */
+  avoid(p: { x: number; y: number }) {
+    const MIN = 56;                                     // px between arrow tips
+    for (let tries = 0; tries < 4; tries++) {
+      const hit = this.siblings.find((o) => Math.hypot(o.dest.x - p.x, o.dest.y - p.y) < MIN || Math.hypot(o.pos.x - p.x, o.pos.y - p.y) < MIN);
+      if (!hit) break;
+      p.y += p.y >= hit.dest.y ? MIN * 0.6 : -MIN * 0.6;
+      p.x += p.x >= hit.dest.x ? MIN * 0.5 : -MIN * 0.5;
+    }
+    return p;
+  }
+
   next() {
     this.i = (this.i + 1) % this.def.steps.length;
     const step = this.def.steps[this.i];
     const p = this.point(step);
+    this.avoid(p);
+    this.dest = { x: p.x, y: p.y };
     const from = { ...this.pos };
     const dx = p.x - from.x, dy = p.y - from.y;
     const dist = Math.hypot(dx, dy);
@@ -142,7 +162,11 @@ export function initAgentCursors() {
     let defs: AgentDef[] = [];
     try { defs = JSON.parse(layer.dataset.agents || '[]'); } catch { return; }
     const root = (layer.closest('[data-agent-stage]') as HTMLElement) ?? layer.parentElement!;
-    groups.push({ root, agents: defs.map((d, i) => new AgentCursor(d, layer, root, i)), visible: false });
+    const agents: AgentCursor[] = [];
+    defs.forEach((d, i) => { const a = new AgentCursor(d, layer, root, i); a.siblings = agents.slice(); agents.forEach((o) => o.siblings.push(a)); agents.push(a); });
+    // Re-place now that every agent knows its siblings, so first positions don't overlap either.
+    agents.forEach((a) => a.place(a.i));
+    groups.push({ root, agents, visible: false });
   });
 
   const reduce = reducedMotion();
@@ -167,6 +191,35 @@ export function initAgentCursors() {
     groups.forEach((g) => mo.observe(g.root, { attributes: true, attributeFilter: ['data-agent-active'] }));
     document.addEventListener('visibilitychange', () => groups.forEach(sync));
   }
+
+  // Label dodge: each frame, compare the labels of running agents in the same stage using their un-dodged
+  // boxes (arrow position + label offset), and swing/drop the later agent's label while they would overlap.
+  const box = (a: AgentCursor) => {
+    const l = a.el.querySelector<HTMLElement>('.pf-agent-label')!;
+    return { x: a.pos.x + l.offsetLeft, y: a.pos.y + l.offsetTop, w: l.offsetWidth, h: l.offsetHeight };
+  };
+  const hit = (r: { x: number; y: number; w: number; h: number }, o: typeof r, pad = 6) =>
+    r.x < o.x + o.w + pad && o.x < r.x + r.w + pad && r.y < o.y + o.h + pad && o.y < r.y + r.h + pad;
+  gsap.ticker.add(() => groups.forEach((g) => {
+    if (!g.visible) return;
+    const em = parseFloat(getComputedStyle(g.agents[0].el.querySelector('.pf-agent-label')!).fontSize) || 12;   // the label's own em, as in the CSS translate
+    const placed: ReturnType<typeof box>[] = [];
+    g.agents.forEach((a) => {
+      const base = box(a);
+      // Try: normal → flipped left → dropped below → both; keep the first that is clear of earlier labels.
+      const options: [boolean, boolean][] = [[false, false], [true, false], [false, true], [true, true]];
+      let chosen = options[0], rect = base;
+      for (const [f, d] of options) {
+        const r = { ...base, x: f ? base.x - base.w - 1.6 * em : base.x   /* matches the CSS translate on .is-flip */, y: d ? base.y + 2.4 * em : base.y };
+        // Clear of earlier labels and inside the panel (a label near the right edge swings left).
+        const inside = r.x >= 0 && r.x + r.w <= a.layer.clientWidth;
+        if (inside && !placed.some((o) => hit(r, o))) { chosen = [f, d]; rect = r; break; }
+      }
+      a.el.classList.toggle('is-flip', chosen[0]);
+      a.el.classList.toggle('is-drop', chosen[1]);
+      placed.push(rect);
+    });
+  }));
 
   // Layout changes (fonts, resize): re-seat idle cursors on their current target.
   let raf = 0;
