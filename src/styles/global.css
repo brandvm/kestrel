@@ -313,11 +313,11 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) { .button-color, .nav-link, .g-footer a { transition: none; } }
 
 /* ============================================================
-   12. PHONE BASE — Home and Platform pages
+   12. PHONE BASE — Home, Platform and Contact pages
    The fluid scale (01) keeps shrinking below 1024px, which leaves ~3.6px text on a phone.
    Pages with a phone layout opt out of it under 900px and use a fixed 14px base
    (Figma px ÷ 14 = em, so the 1440-frame proportions hold).
    ============================================================ */
 @media (max-width: 899px) {
-  body:has(.g-main-w:is([data-barba-namespace="platform"], [data-barba-namespace="home"])) { font-size: 14px; }   /* up to 899px, where the Platform sections stack */
+  body:has(.g-main-w:is([data-barba-namespace="platform"], [data-barba-namespace="home"], [data-barba-namespace="contact"])) { font-size: 14px; }   /* up to 899px, where the Platform sections stack */
 }

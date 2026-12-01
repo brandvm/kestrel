@@ -145,6 +145,10 @@ const notes = ['20-minute call', 'No setup needed', 'Your data stays private'];
   @media (max-width: 479px) {
     .contact-row { grid-template-columns: 1fr; }
   }
+  /* Phones: 16px field text, or iOS Safari zooms the page when a field is tapped. Height kept at 46px. */
+  @media (max-width: 899px) {
+    .contact-field input, .contact-field select { font-size: 16px; height: 46px; }
+  }
 </style>
 
 <script>
