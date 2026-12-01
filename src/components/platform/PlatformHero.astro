@@ -306,6 +306,18 @@ const watch = [['Core equities', C.low], ['Credit book', C.med], ['Growth tech',
     .pf-haze { height: 10em; bottom: -3em; }
   }
 
+  /* Portrait tablets (600–899px): the phone sizes above, stretched to tablet width, made a ~93px title that
+     pushed the app below the first screen. Calmer copy sizes and tighter spacing bring the app up into view. */
+  @media (min-width: 600px) and (max-width: 899px) {
+    .pf-inner { padding-top: 15em; }
+    .pf-eyebrow { font-size: 1.7em; }
+    .pf-title { font-size: 6.4em; width: 9em; }
+    .pf-intro { font-size: 1.9em; width: 26em; }
+    .pf-copy { gap: 2.2em; }
+    .pf-tabs { font-size: 1.75em; margin-top: 2.4em; }
+    .pf-app { margin-top: 3.2em; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .pf-app :global(*), .pf-cursor, .pf-tab { transition: none !important; animation: none !important; }
   }
