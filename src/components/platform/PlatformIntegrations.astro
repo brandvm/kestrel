@@ -72,6 +72,10 @@ import IntegrationTiles from './sections2/IntegrationTiles.astro';
     .pf-int-copy { margin-top: 0; width: 100%; }
     .pf-int-title { width: auto; max-width: 10.1026em; font-size: 3em; }
     .pf-int-body { width: auto; max-width: 32em; }
-    .pf-int-wall { position: relative; left: auto; top: auto; translate: none; margin-top: 3em; font-size: 0.7em; height: 24em; }
+    /* Centre the 105em-wide wall on the screen (its own em), so the middle columns with most logos show. */
+    /* The wall is much shorter here: keep only a soft blur at the very bottom so the logos stay readable. */
+    .pf-int-haze.is-mid { display: none; }
+    .pf-int-haze.is-bottom { height: 6em; }
+    .pf-int-wall { position: relative; left: 50%; top: auto; translate: none; margin-left: -52.5052em; margin-top: 3em; font-size: 0.7em; height: 24em; }
   }
 </style>

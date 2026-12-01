@@ -38,8 +38,18 @@ const clean = (svg: string) => svg.replace(/ id="[^"]*"/g, '');
         <a href={url(item.href)} class="nav-link">{item.label}</a>
       ))}
     </div>
-    <Button href={url(site.cta.href)}>{site.cta.label}</Button>
+    <Button href={url(site.cta.href)} class="nav-cta">{site.cta.label}</Button>
+    <!-- Phones: the centre links and mega menus don't fit, so a Menu button opens a simple panel instead. -->
+    <button type="button" class="nav-burger" aria-expanded="false" aria-controls="nav-sheet" data-nav-burger>
+      <span class="nav-burger-label">Menu</span><span class="nav-burger-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
   </nav>
+  <div class="nav-sheet" id="nav-sheet" hidden data-nav-sheet>
+    {site.nav.map((item) => (
+      <a href={url(item.href)} class="nav-sheet-link">{item.label}</a>
+    ))}
+    <Button href={url(site.cta.href)} size="large">{site.cta.label}</Button>
+  </div>
 
   {Object.entries(menus).map(([key, m]) => (
     <div class="mega" id={`menu-${key}`} data-menu={key} hidden>
@@ -79,6 +89,16 @@ const clean = (svg: string) => svg.replace(/ id="[^"]*"/g, '');
 <script>
   import { initNavMenus } from '@/scripts/modules/nav-menus';
   initNavMenus();
+  // Phone menu: toggles the sheet; a link tap, Escape or scrolling closes it.
+  const burger = document.querySelector<HTMLButtonElement>('[data-nav-burger]');
+  const sheet = document.querySelector<HTMLElement>('[data-nav-sheet]');
+  if (burger && sheet) {
+    const set = (on: boolean) => { burger.setAttribute('aria-expanded', String(on)); sheet.hidden = !on; burger.closest('[data-nav]')?.classList.toggle('is-sheet-open', on); };
+    burger.addEventListener('click', () => set(sheet.hidden));
+    sheet.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) { set(false); burger.focus(); } });
+    addEventListener('resize', () => { if (innerWidth >= 900) set(false); });
+  }
 </script>
 
 <style>
@@ -143,4 +163,25 @@ const clean = (svg: string) => svg.replace(/ id="[^"]*"/g, '');
   .mega-visual:hover .mega-arrow { scale: 1.06; }
   .mega-visual:hover .mega-link-title { opacity: 0.6; }
   @media (prefers-reduced-motion: reduce) { .mega { transition: none; transform: none; } }
+
+  /* Phone menu (hidden on larger screens). */
+  .nav-burger { display: none; align-items: center; gap: 0.5em; height: 2.5em; padding: 0 0.875em 0 1em; border-radius: 999em;
+    background-color: var(--_colors---brand--ink); color: var(--_colors---brand--cream); font-size: 0.875em; }
+  .nav-burger-icon { position: relative; width: 0.875em; height: 0.5em; }
+  .nav-burger-icon i { position: absolute; left: 0; right: 0; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform var(--_motion---duration-fast) var(--_motion---ease-out), top var(--_motion---duration-fast) var(--_motion---ease-out); }
+  .nav-burger-icon i:first-child { top: 0; } .nav-burger-icon i:last-child { top: calc(100% - 1.5px); }
+  .nav-burger[aria-expanded="true"] .nav-burger-icon i:first-child { top: calc(50% - 0.75px); transform: rotate(45deg); }
+  .nav-burger[aria-expanded="true"] .nav-burger-icon i:last-child { top: calc(50% - 0.75px); transform: rotate(-45deg); }
+  .nav-sheet {
+    position: absolute; left: 0; right: 0; margin-inline: auto; top: calc(100% + 0.5em); width: calc(100vw - 1.5em);
+    display: flex; flex-direction: column; gap: 0.25em; padding: 1em; border-radius: 1.25em;
+    background-color: #fbf6f4; box-shadow: 0 1.5em 4em #4527241f, 0 0 0 1px #4527240f;
+  }
+  .nav-sheet[hidden] { display: none; }
+  .nav-sheet-link { padding: 0.875em 0.5em; font-size: 1.25em; letter-spacing: -0.02em; border-bottom: 1px solid #45272412; }
+  .nav-sheet :global(.button) { margin-top: 0.75em; }
+  @media (max-width: 899px) {
+    .nav-menu, .mega, .nav :global(.nav-cta) { display: none; }
+    .nav-burger { display: inline-flex; }
+  }
 </style>

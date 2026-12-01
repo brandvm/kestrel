@@ -87,6 +87,18 @@ const R = embedded ? {} : { 'data-reveal': '' };
   .g-footer-legal p { margin: 0; }
   .g-footer-social { display: flex; gap: 2em; }
   .g-footer-social img { display: block; width: 1.5em; height: 1.5em; }
+  /* Phones: wordmark sized to the screen, tagline above a two-column link grid, legal row stacked. */
+  @media (max-width: 899px) {
+    .g-footer { min-height: 0; }
+    .g-footer-wordmark { position: relative; right: auto; top: auto; padding: 1.5rem 1.25rem 0; font-size: 1em; }
+    .g-footer-wordmark-svg { width: 100%; height: auto; margin: 0; }
+    .g-footer-inner { gap: 2.5em; padding: 1.5em 1.25em 14em; }
+    .g-footer-headline { font-size: 2em; }
+    .g-footer-links { flex-direction: column; gap: 2em; }
+    .g-footer-cols { width: 100%; grid-template-columns: repeat(2, 1fr); row-gap: 2em; }
+    .g-footer-legal { flex-direction: column; align-items: flex-start; gap: 1em; }
+  }
+
   /* Embedded in the #demo window: no frame or card of its own, fills the window. */
   .g-footer-w.is-embedded { position: absolute; inset: 0; padding: 0; background: none; }
   .g-footer-w.is-embedded .g-footer { height: 100%; min-height: 0; border-radius: 0; background: none; overflow: visible; }

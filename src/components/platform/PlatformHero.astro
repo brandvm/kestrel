@@ -289,8 +289,8 @@ const watch = [['Core equities', C.low], ['Credit book', C.med], ['Growth tech',
   .pf-pblur i:nth-child(3) { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); mask: linear-gradient(transparent 50%, #000 80%); -webkit-mask: linear-gradient(transparent 50%, #000 80%); }
   .pf-pblur i:nth-child(4) { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); mask: linear-gradient(transparent 75%, #000 100%); -webkit-mask: linear-gradient(transparent 75%, #000 100%); }
 
-  /* Phones: scale the whole hero so the 71em app window fits with a 16px gutter (the artifact's stage scale). */
-  @media (max-width: 767px) {
+  /* Phones and portrait tablets: scale the whole hero so the 71em app window fits with a 16px gutter (the artifact's stage scale). */
+  @media (max-width: 899px) {
     .platform-hero[data-hero-pin] { height: auto; }
     .platform-hero[data-hero-pin] .pf-window { position: relative; top: 0; }
     .platform-hero { font-size: calc((100vw - 2rem) / 71); }

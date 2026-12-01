@@ -13,7 +13,7 @@ export function initHeroPin() {
   let travel = 0;
   const measure = () => {
     gsap.set(inner, { y: 0 });
-    if (innerWidth < 768) { travel = 0; root.style.setProperty('--pin-travel', '0px'); return; }
+    if (innerWidth < 900) { travel = 0; root.style.setProperty('--pin-travel', '0px'); return; }
     const air = parseFloat(getComputedStyle(root).fontSize) * 2.5;     // ~40px under the app
     const w = win.getBoundingClientRect(), a = app.getBoundingClientRect();
     travel = Math.max(0, Math.ceil(a.bottom - w.bottom + air));
