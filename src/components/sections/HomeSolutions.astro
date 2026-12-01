@@ -142,4 +142,23 @@ import { solutions } from '@/data/sections';
   [data-feature-pills-cover][data-active="false"] { opacity: 0; }
   [data-feature-pills-close] { transform: scale(0) rotate(135deg); opacity: 0; pointer-events: none; transition: all 500ms var(--_motion---ease-in-out); }
   [data-feature-pills-active="true"] [data-feature-pills-close] { transform: scale(1) rotate(45deg); opacity: 1; pointer-events: auto; }
+
+  /* Phone + portrait tablet: visual on top, pills below; the box fits the viewport and still pins in the middle. */
+  @media (max-width: 899px) {
+    .home-solutions-track { height: calc(100svh - 10em + 3 * 50vh); }
+    .home-solutions-track .feature-pills__wrap { top: 5em; }
+    .feature-pills__wrap { --content-item-expanded: calc(100vw - 6em); height: calc(100svh - 10em); border-radius: 1.75em; }
+    .feature-pills__layout { flex-direction: column-reverse; }
+    .feature-pills__col { width: 100%; }
+    .feature-pills__col.is--visual { flex: none; height: 42%; padding: 0.5em; }
+    .feature-pills__col:not(.is--visual) { flex: 1; min-height: 0; }
+    .feature-pills__visual-collection, .feature-pills__visual-cover { border-radius: 1.375em; }
+    .feature-pills__visual-cover { inset: 0.5em; }
+    .feature-pills__cover-card { left: 1em; bottom: 1em; padding: 1em 1.25em; }
+    .feature-pills__cover-stat { font-size: 2.25em; }
+    .feature-pills__info-collection { justify-content: flex-start; padding: 1.25em 1em; }
+    .feature-pills__info-list { gap: 0.5em; }
+    .feature-pills__item-label { font-size: 1.125em; }
+    .feature-pills__item-inner { padding: 1.25em 1.25em 1.5em; }
+  }
 </style>

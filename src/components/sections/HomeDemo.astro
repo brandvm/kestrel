@@ -46,4 +46,13 @@ import { demo } from '@/data/sections';
   /* Smaller than the Figma 752px (requested): ~34em, still centred 15px right of the middle. */
   .home-demo-bird { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
   .home-demo-window :global(.g-footer-w.is-embedded) { z-index: 4; }
+
+  /* Phone + portrait tablet: the copy fits the window width; the title scales down. */
+  @media (max-width: 899px) {
+    .home-demo-copy { top: 18%; width: calc(100% - 3em); gap: 1.25em; }
+    .home-demo-title { font-size: 3em; }
+    /* Embedded footer: no tall landscape gap at the bottom, so the stacked columns fit the window. */
+    .home-demo-window :global(.g-footer-w.is-embedded .g-footer) { display: flex; flex-direction: column; }
+    .home-demo-window :global(.g-footer-w.is-embedded .g-footer-inner) { flex: 1 1 auto; height: auto; min-height: 0; padding-bottom: 2em; }
+  }
 </style>

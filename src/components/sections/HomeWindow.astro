@@ -127,4 +127,9 @@ const markers = [
   .home-window-pblur i:nth-child(4) { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); mask: linear-gradient(transparent 75%, #000 100%); -webkit-mask: linear-gradient(transparent 75%, #000 100%); }
   .home-window-bird { position: absolute; inset: 0; width: 100%; height: 100%; }
 
+
+  /* Phone + portrait tablet: markers pulled toward the centre so the 1.4× zoom keeps them inside the window. */
+  @media (max-width: 899px) {
+    .scan-marker { left: calc(50% + (var(--x) - 50%) * 0.6); }
+  }
 </style>

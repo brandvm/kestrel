@@ -66,4 +66,14 @@ const platformHref = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}platform`;
   .home-platform-float-pill { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.25em 0.625em; border-radius: 999em; background-color: #b5574b1f; color: var(--_colors---status--risk-high); font-size: 0.85em; }
   .home-platform-float-pill i { width: 0.45em; height: 0.45em; border-radius: 50%; background-color: currentColor; }
 
+
+  /* Phone + portrait tablet: copy above the stress-test card. */
+  @media (max-width: 899px) {
+    .home-platform-wrapper { gap: 4em; }
+    .home-platform-top { grid-template-columns: minmax(0, 1fr); gap: 1.5em; }
+    .home-platform-stage { padding: 1.5em 1.5em 2em; width: 100%; max-width: 34em; justify-self: center; }
+    .home-platform-window { width: min(22em, 78%); }
+    .home-platform-float.is-score { left: -1em; }
+    .home-platform-float.is-alert { right: -1em; }
+  }
 </style>

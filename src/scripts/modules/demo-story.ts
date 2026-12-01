@@ -40,7 +40,9 @@ export function initDemoStory() {
     const lifted = 129 * (16 / 14) * (1 - smooth(clamp(p / 0.4)));          // lift still to come, in design px
     const copyBottom = (cr.bottom - wr.top) / unit - lifted;
     const room = hD - 32 - (copyBottom + 48);                               // space between copy and window bottom
-    const size = Math.max(240, Math.min(520, room));
+    // Phones + portrait tablets: a smaller floor, so the bird always fits between the copy and the window bottom.
+    const phone = innerWidth < 900;
+    const size = Math.max(phone ? 120 : 240, Math.min(phone ? 420 : 520, room));
     const rest = copyBottom + 48 + size / 2;
     const below = hD + size, above = -size;
     const rise = smooth(clamp(p / 0.4)), leave = smooth(clamp((p - 0.5) / 0.3));
@@ -49,7 +51,7 @@ export function initDemoStory() {
     const wD = win.clientWidth / unit;
     const go = leave * leave;
     const come = 1 - rise;
-    const x = 24 + (wD / 2 + size) * come + (-(wD / 2) - size - 24) * go;
+    const x = (phone ? 0 : 24) + (wD / 2 + size) * come + (-(wD / 2) - size - 24) * go;
     const y = rest + (below - rest) * come + (above - rest) * go;
     return { x, y, size: size * (1 - 0.25 * go), r: 0, b: 8 * go };
   };

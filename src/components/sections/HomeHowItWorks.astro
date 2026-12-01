@@ -169,4 +169,12 @@ const accounts = [
   .how-text { display: flex; flex-direction: column; gap: 1.143em; max-width: 23.857em; }
   .how-step-title { margin: 0; font-size: 2.357em; font-weight: 400; line-height: 1.1; letter-spacing: -0.04em; }
   .how-text .body-s { color: var(--_colors-semantic---text--primary); }
+
+  /* Phone + portrait tablet: one column of cards. */
+  @media (max-width: 899px) {
+    .how { gap: 3em; }
+    .how-title { font-size: 2.143em; }
+    .how-steps { grid-template-columns: minmax(0, 1fr); gap: 3em; max-width: 30em; }
+    .how-step-title { font-size: 1.857em; }
+  }
 </style>

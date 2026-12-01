@@ -41,4 +41,12 @@ import ArrowDown from '@/assets/icons/arrow-down-double.svg';
   .home-hero-dashboard { position: absolute; left: 50%; top: 29.25em; translate: -50% 0; transform-origin: 50% 0; will-change: transform, opacity; z-index: 3; } /* 468px · above the front hills so it stays visible */
   .home-hero-cta { position: absolute; left: 50%; bottom: 1em; translate: -50% 0; z-index: 10; will-change: transform, opacity; }                    /* 16px */
 
+
+  /* Phone + portrait tablet: the 72em dashboard scales so its 1.15× zoom still fits the width (2rem gutters). */
+  @media (max-width: 899px) {
+    .home-hero-eyebrow { top: 6.5em; }
+    .home-hero-wordmark { font-size: 5em; top: 1.5em; }
+    .home-hero-intro { top: 14em; width: min(24.5714em, calc(100vw - 3rem)); }
+    .home-hero-dashboard { font-size: calc((100vw - 2rem) / 83); top: 250px; }
+  }
 </style>

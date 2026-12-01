@@ -28,4 +28,10 @@ import { company } from '@/data/sections';
   .home-company-facts { margin: 0; display: flex; flex-direction: column; min-width: 24em; }
   .home-company-fact { display: flex; flex-direction: column-reverse; gap: 0.25em; padding-block: 1.5em; border-top: 1px solid var(--_colors-semantic---border--subtle); }
   .home-company-value { font-variant-numeric: tabular-nums; }
+
+  /* Phone + portrait tablet: copy above the stats. */
+  @media (max-width: 899px) {
+    .home-company-wrapper { flex-direction: column; align-items: stretch; gap: 2.5em; }
+    .home-company-facts { min-width: 0; }
+  }
 </style>
