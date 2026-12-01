@@ -249,6 +249,15 @@ function init(root: HTMLElement) {
     else if (t.hasAttribute('data-send') && !$('#pf-D-ai [data-qq]')) { const tok = ++run; aiAnswer(tok).catch(() => {}); }
   });
 
+  // ---------- story hand-off (scripts/platform/story.ts) ----------
+  // While the scroll story runs, the demo stops and the app rests on Risk scores (the list the story
+  // flies out); scrolling back to the hero restarts it.
+  root.addEventListener('pf:story-start', () => {
+    run++; cur.style.opacity = '0';
+    hSel = 0; hFilter = 'All'; setTab('risk'); renderRiskList();
+  });
+  root.addEventListener('pf:story-end', () => start('risk'));
+
   // ---------- boot ----------
   renderRiskList(); renderAlertList(); renderAI(); setTab('risk');
   place(app.clientWidth * 0.73, app.clientHeight * 0.85);

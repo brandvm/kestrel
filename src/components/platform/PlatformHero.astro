@@ -16,6 +16,7 @@ import microsoft from './assets/logo-microsoft.png';
 import jpmorgan from './assets/logo-jpmorgan.png';
 import apple from './assets/logo-apple.png';
 import { ic, C } from '@/scripts/platform/hero-data';
+import PlatformStory from './PlatformStory.astro';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const northwind = `${base}images/northwind-logo.png`;
@@ -84,13 +85,20 @@ const watch = [['Core equities', C.low], ['Credit book', C.med], ['Growth tech',
     <!-- Haze and progressive blur fade the app window into the field (Figma 63:9335). -->
     <div class="pf-haze" aria-hidden="true"><Image class="pf-haze-media" src={haze} alt="" width={1790} height={252} /></div>
     <div class="pf-pblur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <!-- The story plays inside this window after the app is fully in view (900px and up). -->
+    <PlatformStory />
   </div>
 </section>
+<!-- Below 900px the story's steps are stacked simply, no pin. -->
+<PlatformStory variant="stack" />
 
 <script>
   import '@/scripts/platform/hero-demo';
   import { initHeroPin } from '@/scripts/platform/hero-pin';
+  import { initStory } from '@/scripts/platform/story';
   initHeroPin();
+  initStory();
 </script>
 
 <style>
@@ -107,7 +115,7 @@ const watch = [['Core equities', C.low], ['Credit book', C.med], ['Growth tech',
 
   /* Pinned (requested): the window sticks while the copy + app slide up until the whole app is in view.
      The track's extra height (--pin-travel) is measured by scripts/platform/hero-pin.ts. */
-  .platform-hero[data-hero-pin] { height: calc(100svh + var(--pin-travel, 0px)); }
+  .platform-hero[data-hero-pin] { height: calc(100svh + var(--pin-travel, 0px) + var(--story-len, 0px)); } /* --story-len: scripts/platform/story.ts */
   .platform-hero[data-hero-pin] .pf-window { position: sticky; top: var(--_layout---window--inset); }
   .pf-inner { will-change: transform; }
   .pf-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding-top: 9.7143em; } /* 136px */

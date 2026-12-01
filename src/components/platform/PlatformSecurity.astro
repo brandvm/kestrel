@@ -1,0 +1,89 @@
+---
+/** Platform · Security — Figma 101:4444 – 101:4479 (1440 frame). Copy left; pink sky card right with the crystal
+ *  shield breaking out of its bottom edge, and a checklist card. Figma px ÷ 14 = em. Static apart from the copy reveal. */
+import { Image } from 'astro:assets';
+import sky from '@/assets/platform-integrations/security-sky.png';
+import shield from '@/assets/platform-integrations/security-shield.png';
+import lock from '@/assets/platform-integrations/icon-lock.svg';
+import file from '@/assets/platform-integrations/icon-file.svg';
+import eye from '@/assets/platform-integrations/icon-eye.svg';
+
+const items = [
+  { icon: lock, title: 'Encrypted', sub: 'In transit and at rest' },
+  { icon: file, title: 'Logged', sub: 'Every signal, score and alert' },
+  { icon: eye, title: 'Private', sub: 'Never used to train models' },
+];
+---
+<section class="section pf-sec" aria-labelledby="pf-sec-title">
+  <div class="pf-sec-inner">
+    <div class="pf-sec-copy" data-reveal-group>
+      <p class="label-text pf-sec-eyebrow" data-reveal>Security</p>
+      <h2 class="pf-sec-title" id="pf-sec-title" data-reveal="lines">Built for regulated teams.</h2>
+      <p class="body-s pf-sec-body" data-reveal>Data encrypted in transit and at rest, every signal and action logged for audit, and your holdings never shared or used to train models.</p>
+    </div>
+
+    <div class="pf-sec-visual">
+      <div class="pf-sec-card">
+        <Image class="pf-sec-sky" src={sky} alt="" widths={[600, 1140, 1600]} sizes="(min-width: 900px) 41em, 92vw" quality={88} loading="lazy" />
+      </div>
+      <Image class="pf-sec-shield" src={shield} alt="Crystal shield with a check mark, wrapped in small flowers" widths={[700, 1000, 1254]} sizes="(min-width: 900px) 49em, 110vw" quality={90} loading="lazy" />
+      <ul class="pf-sec-list">
+        {items.map((it) => (
+          <li class="pf-sec-item">
+            <span class="pf-sec-icon"><Image src={it.icon} alt="" /></span>
+            <span class="pf-sec-text"><span class="pf-sec-name">{it.title}</span><span class="pf-sec-sub">{it.sub}</span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Card at y 1021 (100px below the 921 window end); frame ends 101px below the card. */
+  .pf-sec { position: relative; padding: 7.1429em 1.1429em 7.2143em; background-color: #fff; color: var(--_colors---brand--ink); }
+  .pf-sec-inner {
+    width: 100%; max-width: 80em; margin-inline: max(0px, calc(50% - 37.1429em)) auto; /* 200 → 1320px: 40px right of centre */
+    display: flex; align-items: center; justify-content: space-between; gap: 2.8571em;
+  }
+  .pf-sec-copy { width: 26.0714em; display: flex; flex-direction: column; gap: 1.7143em; } /* 365px · 24px */
+  .pf-sec-eyebrow {
+    font-family: var(--_typography-scale---family--ui); font-weight: 500;
+    font-size: 0.8571em; letter-spacing: 0.06em; color: #b5574b; /* 12px */
+  }
+  .pf-sec-title { margin: 0; font-size: 2.3571em; font-weight: 400; line-height: 1.1; letter-spacing: -0.04em; } /* 33px */
+  .pf-sec-body { font-size: 1em; line-height: 1.56; letter-spacing: -0.01em; color: var(--_colors---brand--ink); }
+
+  /* 570 × 600 card; shield 689px square at (−90, +5) — it overhangs the card's bottom by 94px. */
+  .pf-sec-visual { position: relative; width: 40.7143em; flex: none; aspect-ratio: 570 / 600; }
+  .pf-sec-card { position: absolute; inset: 0; overflow: hidden; border-radius: 2.5446em; } /* 35.625px */
+  .pf-sec-card :global(.pf-sec-sky) {
+    position: absolute; max-width: none; left: -83.02%; top: -0.87%; width: 193.3%; height: 101.75%; /* Figma crop */
+  }
+  .pf-sec-visual :global(.pf-sec-shield) {
+    position: absolute; left: -15.789%; top: 0.833%; width: 120.877%; height: auto; max-width: none; pointer-events: none;
+  }
+  .pf-sec-list {
+    position: absolute; left: 50.526%; top: 64.333%; width: 17.8571em; /* 288, 386 · 250px */
+    margin: 0; padding: 0.4286em 1.2857em; list-style: none;
+    background-color: #fff; border-radius: 1.1429em; box-shadow: 0 0.7143em 1.7143em #45272414;
+    font-family: var(--_typography-scale---family--ui);
+  }
+  .pf-sec-item { display: flex; align-items: center; gap: 0.8571em; padding-block: 0.8571em; }
+  .pf-sec-item + .pf-sec-item { border-top: 1px solid #45272412; }
+  .pf-sec-icon { display: grid; place-items: center; flex: none; width: 2.2857em; height: 2.2857em; border-radius: 0.5714em; background-color: #f0dbd599; }
+  .pf-sec-icon :global(img) { width: 1.1429em; height: 1.1429em; }
+  .pf-sec-text { display: flex; flex-direction: column; gap: 1px; white-space: nowrap; }
+  .pf-sec-name { font-size: 0.9286em; font-weight: 500; letter-spacing: -0.01em; }
+  .pf-sec-sub { font-size: 0.8571em; color: #8e6e6e; letter-spacing: -0.01em; }
+
+  @media (max-width: 899px) {
+    .pf-sec { padding-block: 5em 7em; }
+    .pf-sec-inner { flex-direction: column; align-items: stretch; gap: 3em; }
+    .pf-sec-inner { margin-inline: auto; }
+    .pf-sec-copy { width: auto; max-width: 26.0714em; }
+    .pf-sec-visual { width: 100%; max-width: 40.7143em; margin-inline: auto; overflow: visible; }
+    .pf-sec-visual :global(.pf-sec-shield) { left: 0; width: 100%; } /* keep inside the viewport */
+    .pf-sec-list { left: auto; right: 4%; top: auto; bottom: 6%; font-size: 0.9em; }
+  }
+</style>

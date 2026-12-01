@@ -1,0 +1,77 @@
+---
+/** Platform · Integrations — Figma 82:15998 (window 1420 × 905 on the 1440 frame).
+ *  Blush window with the soft sky + ASCII clouds, centred copy, and the frosted tile wall whose lower rows sit
+ *  under a haze + blur. Figma px ÷ 14 = em. Only motion: copy reveal + the tiles' one-off staggered intro. */
+import { Image } from 'astro:assets';
+import sky from '@/assets/platform-integrations/integrations-sky.png';
+import haze from '@/assets/images/haze.png';
+import hazeBottom from '@/assets/platform-integrations/haze-bottom.png';
+import IntegrationTiles from './sections2/IntegrationTiles.astro';
+---
+<section class="section pf-int" aria-labelledby="pf-int-title">
+  <div class="pf-int-window">
+    <div class="pf-int-bg" aria-hidden="true">
+      <Image class="pf-int-sky" src={sky} alt="" widths={[960, 1440, 1672]} sizes="100vw" quality={90} loading="lazy" />
+      <canvas class="pf-int-clouds" data-ascii-clouds></canvas>
+    </div>
+
+    <header class="pf-int-copy" data-reveal-group>
+      <p class="label-text text-accent pf-int-eyebrow" data-reveal>Integrations</p>
+      <h2 class="pf-int-title" id="pf-int-title" data-reveal="lines">Works with the tools you already use.</h2>
+      <p class="body-s pf-int-body" data-reveal>Connect brokers and custodians in minutes, or upload holdings as a CSV. Send alerts where your team already works.</p>
+    </header>
+
+    <div class="pf-int-wall"><IntegrationTiles /></div>
+
+    <!-- Figma 82:16000 and 101:3094: haze strips with a 7px backdrop blur — the lower tiles fall out of focus. -->
+    <div class="pf-int-haze is-mid" aria-hidden="true"><Image src={haze} alt="" class="pf-int-haze-img" /></div>
+    <div class="pf-int-haze is-bottom" aria-hidden="true"><Image src={hazeBottom} alt="" class="pf-int-haze-img" /></div>
+  </div>
+</section>
+
+<style>
+  .pf-int { position: relative; padding: var(--_layout---window--inset); background-color: var(--_colors-semantic---background--page); }
+  .pf-int-window {
+    position: relative; overflow: clip; isolation: isolate;
+    display: flex; flex-direction: column; align-items: center;
+    height: 64.6429em; /* 905px */
+    border-radius: var(--_radius---20);
+    background-color: #f1dbd5;
+  }
+  .pf-int-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .pf-int-bg :global(.pf-int-sky) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  .pf-int-clouds { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .pf-int-copy {
+    position: relative; z-index: 1; margin-top: 9.7143em; /* 136px below the window top (153 − 16 inset) */
+    display: flex; flex-direction: column; align-items: center; gap: 1.7143em; text-align: center;
+  }
+  .pf-int-eyebrow { font-size: 1em; letter-spacing: 0.04em; }
+  .pf-int-title {
+    width: 10.1026em; margin: 0; /* 788px at 78px */
+    font-family: var(--_typography-role---family--display); font-weight: 400;
+    font-size: 5.5714em; line-height: 0.9; letter-spacing: -0.04em; color: var(--_colors---brand--ink);
+  }
+  .pf-int-body { width: 32em; font-size: 1em; line-height: 1.56; letter-spacing: -0.01em; color: var(--_colors---brand--ink); }
+
+  /* Wall top at 495 − 16 = 479px; centred and cropped by the window. */
+  .pf-int-wall { position: absolute; z-index: 1; left: 50%; top: 34.2143em; translate: -50% 0; }
+
+  .pf-int-haze {
+    position: absolute; z-index: 2; left: -13.2143em; right: -13.2143em; pointer-events: none; /* 1790 wide, 185 past each side */
+    -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+    /* feather the blur's top edge so it reads as depth of field, not a cut line */
+    -webkit-mask-image: linear-gradient(transparent, #000 35%); mask-image: linear-gradient(transparent, #000 35%);
+  }
+  .pf-int-haze.is-mid { top: 61.5714em; height: 18em; }   /* top 862 − 16 · 252px */
+  .pf-int-haze.is-bottom { bottom: 0; height: 15.2857em; } /* 214px */
+  .pf-int-haze :global(.pf-int-haze-img) { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+  @media (max-width: 899px) {
+    .pf-int-window { height: auto; padding: 7em 1.1429em 0; }
+    .pf-int-copy { margin-top: 0; width: 100%; }
+    .pf-int-title { width: auto; max-width: 10.1026em; font-size: 3em; }
+    .pf-int-body { width: auto; max-width: 32em; }
+    .pf-int-wall { position: relative; left: auto; top: auto; translate: none; margin-top: 3em; font-size: 0.7em; height: 24em; }
+  }
+</style>

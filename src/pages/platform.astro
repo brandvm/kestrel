@@ -1,9 +1,13 @@
 ---
+/** Platform page: pinned hero + scroll story (six feature steps, from the user's artifact),
+ *  then Integrations and Security (Figma 82:15997). */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PlatformHero from '@/components/platform/PlatformHero.astro';
-import PlatformSections from '@/components/platform/PlatformSections.astro';
+import PlatformIntegrations from '@/components/platform/PlatformIntegrations.astro';
+import PlatformSecurity from '@/components/platform/PlatformSecurity.astro';
 ---
 <BaseLayout title="Platform · Kestrel" namespace="platform">
   <PlatformHero />
-  <PlatformSections />
+  <PlatformIntegrations />
+  <PlatformSecurity />
 </BaseLayout>

@@ -1,0 +1,99 @@
+---
+/** Integrations tile wall — Figma 98:2203 (1470 × 398 on the 1440 frame). Tiles keep the Figma positions
+ *  (px ÷ 14 = em); the wall is wider than the window and centred, so its edges are cropped like the design.
+ *  The lower tiles go out of focus under the section's bottom blur (PlatformIntegrations). */
+import { Image } from 'astro:assets';
+import glow from '@/assets/platform-integrations/glow.svg';
+import google from '@/assets/platform-integrations/logo-google.svg';
+import blurLeft from '@/assets/platform-integrations/logo-blur-left.svg';
+import asterisk from '@/assets/platform-integrations/logo-asterisk.svg';
+import notion from '@/assets/platform-integrations/logo-notion.svg';
+import bMark from '@/assets/platform-integrations/logo-b.svg';
+import aladdin from '@/assets/platform-integrations/logo-aladdin.svg';
+import github from '@/assets/platform-integrations/logo-github.svg';
+import aMark from '@/assets/platform-integrations/logo-a.svg';
+import blurRight from '@/assets/platform-integrations/logo-blur-right.svg';
+import stack from '@/assets/platform-integrations/logo-stack.svg';
+import slack from '@/assets/platform-integrations/logo-slack.svg';
+import snowflake from '@/assets/platform-integrations/logo-snowflake.svg';
+
+type Logo = { src: ImageMetadata; at: number; size: number; w?: number; h?: number; alt: string };
+type Tile = { x: number; y: number; logo?: Logo };
+const em = (px: number) => `${+(px / 14).toFixed(4)}em`;
+const X = [20.42, 122.52, 224.61, 326.7, 428.79, 530.89, 632.98, 735.07, 837.17, 939.26, 1041.36, 1143.45, 1245.54, 1347.63];
+const tiles: Tile[] = [
+  { x: X[0], y: 112.3 }, { x: X[0], y: 214.4 }, { x: X[0], y: 316.49 },
+  { x: X[1], y: 57.17, logo: { src: google, at: 25.52, size: 42.879, alt: 'Google' } },
+  { x: X[1], y: 159.27 },
+  { x: X[1], y: 261.36, logo: { src: blurLeft, at: 20.42, size: 53.089, alt: '' } },
+  { x: X[2], y: 132.72 }, { x: X[2], y: 234.81 }, { x: X[2], y: 336.91 },
+  { x: X[3], y: 20.42 }, { x: X[3], y: 122.51 },
+  { x: X[3], y: 224.61, logo: { src: asterisk, at: 27.57, size: 38.795, alt: '' } },
+  { x: X[4], y: -20.42 },
+  { x: X[4], y: 81.67, logo: { src: notion, at: 25.52, size: 42.879, alt: 'Notion' } },
+  { x: X[4], y: 183.77 },
+  { x: X[5], y: 51.05, logo: { src: bMark, at: 27.57, size: 38.795, alt: '' } },
+  { x: X[5], y: 153.14 }, { x: X[5], y: 255.23 },
+  { x: X[6], y: 102.09, logo: { src: aladdin, at: 5.09, size: 82.961, h: 82, alt: 'Aladdin by BlackRock' } },
+  { x: X[6], y: 204.19 }, { x: X[6], y: 0 },
+  { x: X[7], y: 30.63, logo: { src: github, at: 23.48, size: 46.963, alt: 'GitHub' } },
+  { x: X[7], y: 132.72 }, { x: X[7], y: 234.81 },
+  { x: X[8], y: -10.21 },
+  { x: X[8], y: 91.88, logo: { src: aMark, at: 25.52, size: 42.879, alt: '' } },
+  { x: X[8], y: 193.98 },
+  { x: X[9], y: 71.47 }, { x: X[9], y: 173.56 },
+  { x: X[9], y: 275.65, logo: { src: blurRight, at: 20.42, size: 53.089, alt: '' } },
+  { x: X[10], y: 20.42, logo: { src: stack, at: 25.52, size: 42.879, alt: '' } },
+  { x: X[10], y: 122.51 }, { x: X[10], y: 224.61 },
+  { x: X[11], y: 81.67 },
+  { x: X[11], y: 183.77, logo: { src: slack, at: 23.48, size: 46.963, alt: 'Slack' } },
+  { x: X[11], y: 285.86 },
+  { x: X[12], y: 40.84, logo: { src: snowflake, at: 24.3, size: 42.879, alt: 'Snowflake' } },
+  { x: X[12], y: 142.93 }, { x: X[12], y: 245.02 },
+  { x: X[13], y: 112.3 }, { x: X[13], y: 214.4 }, { x: X[13], y: 316.49 },
+];
+// Stagger left to right, so the intro sweeps across the wall.
+const ordered = tiles.map((t, i) => ({ ...t, i })).sort((a, b) => a.x - b.x || a.y - b.y);
+---
+<div class="itiles" data-itiles>
+  {ordered.map((t) => (
+    <div class:list={['itile', { 'has-logo': t.logo }]} style={`left:${em(t.x)};top:${em(t.y)}`} data-itile>
+      {t.logo && (
+        <>
+          <Image class="itile-glow" src={glow} alt="" />
+          <Image class="itile-logo" src={t.logo.src} alt={t.logo.alt}
+            style={`left:${em(t.logo.at)};top:${em(t.logo.h ? 5.91 : t.logo.at)};width:${em(t.logo.size)};height:${em(t.logo.h ?? t.logo.size)}`} />
+        </>
+      )}
+    </div>
+  ))}
+</div>
+
+<style>
+  /* 1470.145 × 398.164 px */
+  .itiles { position: relative; width: 105.0104em; height: 28.4403em; flex: none; }
+  .itile {
+    position: absolute; width: 6.709em; height: 6.709em; border-radius: 1.6044em; /* 93.926 · 22.461 px */
+    background-color: #ffffff21;
+  }
+  .itile.has-logo { overflow: clip; background: linear-gradient(#ffffff33, #ffffff80); }
+  /* Glow: 75.549px circle, centred, with the SVG's blur bleed (−32.43%). */
+  .itile :global(.itile-glow) { position: absolute; left: 50%; top: 50%; width: 8.8967em; height: 8.8967em; max-width: none; translate: -50% -50%; }
+  .itile :global(.itile-logo) { position: absolute; max-width: none; }
+</style>
+
+<script>
+  import { gsap, ScrollTrigger, reducedMotion } from '@/scripts/modules/gsap';
+  import { DURATION, EASE_OUT, SHIFT } from '@/scripts/modules/motion';
+
+  // Staggered fade-in when the wall scrolls into view (requested intro pattern). Plays once; no loops.
+  for (const wall of document.querySelectorAll<HTMLElement>('[data-itiles]')) {
+    if (reducedMotion()) continue;
+    const tiles = wall.querySelectorAll<HTMLElement>('[data-itile]');
+    gsap.set(tiles, { autoAlpha: 0, y: SHIFT });
+    ScrollTrigger.create({
+      trigger: wall, start: 'top 85%', once: true,
+      onEnter: () => gsap.to(tiles, { autoAlpha: 1, y: 0, duration: DURATION, ease: EASE_OUT, stagger: 0.02, clearProps: 'transform,opacity,visibility' }),
+    });
+  }
+</script>
