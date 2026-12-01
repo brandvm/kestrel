@@ -54,12 +54,22 @@ const tiles: Tile[] = [
 ];
 // Waterfall (requested): each column is a strip of slots, one tile step apart, holding its Figma tiles
 // (and empty gaps) in place. The strip is rendered twice and drifts down one period in a seamless loop.
+const SHARP = tiles.map((t) => t.logo).filter((l): l is Logo => !!l && l.src !== blurLeft && l.src !== blurRight);
 const STEP = 102.09, SLOTS = 6, PERIOD = STEP * SLOTS;   // 612.5px per loop
 const columns = X.map((x, c) => {
   const own = tiles.filter((t) => t.x === x);
   const off = ((Math.min(...own.map((t) => t.y)) % STEP) + STEP) % STEP;
   const slots: (Tile | null)[] = Array(SLOTS).fill(null);
   own.forEach((t) => { slots[Math.round((t.y - off) / STEP) % SLOTS] = t; });
+  // At least five logos on screen at any moment (requested): every column carries two logos half a loop
+  // (3 slots) apart, so each column always has one in view — ≥14 on desktop, ≥5 on a phone's ~5 columns.
+  let first = slots.findIndex((t) => t?.logo);
+  if (first < 0) first = c % 3;
+  [first, (first + 3) % SLOTS].forEach((k, n) => {
+    if (slots[k]?.logo) return;
+    const logo = SHARP[(c * 2 + n * 5) % SHARP.length];
+    slots[k] = { x, y: off + k * STEP, logo };
+  });
   return { x, off, slots, c };
 });
 ---
