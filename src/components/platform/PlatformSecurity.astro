@@ -62,7 +62,11 @@ const items = [
   }
   .pf-sec-visual :global(.pf-sec-shield) {
     position: absolute; left: -15.789%; top: 0.833%; width: 120.877%; height: auto; max-width: none; pointer-events: none;
+    /* Requested: a gentle bob, a few px (transform only — never mix with `translate` in one rule). */
+    animation: pf-sec-bob 4.8s var(--_motion---ease-in-out) infinite alternate;
   }
+  @keyframes pf-sec-bob { from { transform: translateY(-0.25em); } to { transform: translateY(0.25em); } }
+  @media (prefers-reduced-motion: reduce) { .pf-sec-visual :global(.pf-sec-shield) { animation: none; } }
   .pf-sec-list {
     position: absolute; left: 50.526%; top: 64.333%; width: 17.8571em; /* 288, 386 · 250px */
     margin: 0; padding: 0.4286em 1.2857em; list-style: none;

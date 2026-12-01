@@ -52,26 +52,47 @@ const tiles: Tile[] = [
   { x: X[12], y: 142.93 }, { x: X[12], y: 245.02 },
   { x: X[13], y: 112.3 }, { x: X[13], y: 214.4 }, { x: X[13], y: 316.49 },
 ];
-// Stagger left to right, so the intro sweeps across the wall.
-const ordered = tiles.map((t, i) => ({ ...t, i })).sort((a, b) => a.x - b.x || a.y - b.y);
+// Waterfall (requested): each column is a strip of slots, one tile step apart, holding its Figma tiles
+// (and empty gaps) in place. The strip is rendered twice and drifts down one period in a seamless loop.
+const STEP = 102.09, SLOTS = 6, PERIOD = STEP * SLOTS;   // 612.5px per loop
+const columns = X.map((x, c) => {
+  const own = tiles.filter((t) => t.x === x);
+  const off = ((Math.min(...own.map((t) => t.y)) % STEP) + STEP) % STEP;
+  const slots: (Tile | null)[] = Array(SLOTS).fill(null);
+  own.forEach((t) => { slots[Math.round((t.y - off) / STEP) % SLOTS] = t; });
+  return { x, off, slots, c };
+});
 ---
 <div class="itiles" data-itiles>
-  {ordered.map((t) => (
-    <div class:list={['itile', { 'has-logo': t.logo }]} style={`left:${em(t.x)};top:${em(t.y)}`} data-itile>
-      {t.logo && (
-        <>
-          <Image class="itile-glow" src={glow} alt="" />
-          <Image class="itile-logo" src={t.logo.src} alt={t.logo.alt}
-            style={`left:${em(t.logo.at)};top:${em(t.logo.h ? 5.91 : t.logo.at)};width:${em(t.logo.size)};height:${em(t.logo.h ?? t.logo.size)}`} />
-        </>
-      )}
+  {columns.map((col) => (
+    <div class="icol" style={`left:${em(col.x)}`}>
+      <!-- Two copies of the column's slots, one period apart; the strip slides down one period and repeats. -->
+      <div class="icol-strip" style={`top:${em(col.off - PERIOD)};height:${em(PERIOD * 2)}`} data-icol-strip>
+        {[0, 1].flatMap((copy) => col.slots.map((t, k) => t && (
+          <div class:list={['itile', { 'has-logo': t.logo }]} style={`top:${em(copy * PERIOD + k * STEP)}`} data-itile aria-hidden={copy === 1 ? 'true' : undefined}>
+            {t.logo && (
+              <>
+                <Image class="itile-glow" src={glow} alt="" />
+                <Image class="itile-logo" src={t.logo.src} alt={copy === 1 ? '' : t.logo.alt}
+                  style={`left:${em(t.logo.at)};top:${em(t.logo.h ? 5.91 : t.logo.at)};width:${em(t.logo.size)};height:${em(t.logo.h ?? t.logo.size)}`} />
+              </>
+            )}
+          </div>
+        )))}
+      </div>
     </div>
   ))}
 </div>
 
 <style>
   /* 1470.145 × 398.164 px */
-  .itiles { position: relative; width: 105.0104em; height: 28.4403em; flex: none; }
+  .itiles {
+    position: relative; width: 105.0104em; height: 28.4403em; flex: none; overflow: clip;
+    /* Tiles enter softly at the top edge as they fall in. */
+    -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%);
+  }
+  .icol { position: absolute; top: 0; bottom: 0; width: 6.709em; }
+  .icol-strip { position: absolute; left: 0; width: 100%; will-change: transform; }
   .itile {
     position: absolute; width: 6.709em; height: 6.709em; border-radius: 1.6044em; /* 93.926 · 22.461 px */
     background-color: #ffffff21;
@@ -94,6 +115,20 @@ const ordered = tiles.map((t, i) => ({ ...t, i })).sort((a, b) => a.x - b.x || a
     ScrollTrigger.create({
       trigger: wall, start: 'top 85%', once: true,
       onEnter: () => gsap.to(tiles, { autoAlpha: 1, y: 0, duration: DURATION, ease: EASE_OUT, stagger: 0.02, clearProps: 'transform,opacity,visibility' }),
+    });
+
+    // Slow waterfall (requested): every column drifts down one period and loops seamlessly, each at its own
+    // unhurried pace (~36–52s per 612px loop) and phase, so the wall never moves in lockstep.
+    const strips = wall.querySelectorAll<HTMLElement>('[data-icol-strip]');
+    const loops = [...strips].map((strip, i) => {
+      const tween = gsap.fromTo(strip, { y: 0 }, { y: () => strip.offsetHeight / 2, duration: 36 + ((i * 7) % 5) * 4, ease: 'none', repeat: -1, paused: true });
+      tween.progress((i * 0.37) % 1);   // each column starts at its own phase
+      return tween;
+    });
+    // Only run while the wall is on screen.
+    ScrollTrigger.create({
+      trigger: wall, start: 'top bottom', end: 'bottom top',
+      onToggle: (st) => loops.forEach((l) => (st.isActive ? l.play() : l.pause())),
     });
   }
 </script>
