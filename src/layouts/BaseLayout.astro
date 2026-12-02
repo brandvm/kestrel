@@ -12,6 +12,8 @@ import GFooter from '@/components/global/GFooter.astro';
 
 /** footer: false when the page renders the footer itself (home: inside the #demo window). */
 interface Props { title?: string; description?: string; namespace?: string; footer?: boolean; nav?: boolean }
+// Sub-pages (/platform/ …) need base-absolute asset paths; BASE_URL may lack its trailing slash.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const { title = site.title, description = site.description, namespace = 'home', footer = true, nav = true } = Astro.props;
 ---
 <!doctype html>
@@ -21,7 +23,7 @@ const { title = site.title, description = site.description, namespace = 'home', 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="preload" href="fonts/BDOGrotesk-VF.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href={`${base}fonts/BDOGrotesk-VF.ttf`} as="font" type="font/ttf" crossorigin />
     <!-- Fallback: never keep the page locked if the bundle fails to boot. -->
     <script is:inline>document.documentElement.classList.add('has-js'); setTimeout(() => document.documentElement.classList.remove('is-loading'), 3000);</script>
   </head>

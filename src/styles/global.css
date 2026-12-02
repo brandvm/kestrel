@@ -319,7 +319,7 @@ html.lenis, html.lenis body { height: auto; }
    (Figma px ÷ 14 = em, so the 1440-frame proportions hold).
    ============================================================ */
 @media (max-width: 899px) {
-  body:has(.g-main-w:is([data-barba-namespace="platform"], [data-barba-namespace="home"], [data-barba-namespace="contact"])) { font-size: 14px; }   /* up to 899px, where the Platform sections stack */
+  body:has(.g-main-w:is([data-barba-namespace="platform"], [data-barba-namespace="home"], [data-barba-namespace="contact"], [data-barba-namespace="solutions"])) { font-size: 14px; }   /* up to 899px, where the Platform sections stack */
 }
 /* Home on portrait tablets: the phone layout stretched to 600–899px left phone-sized text and cards with empty
    space around them. Grow the base with the width — 14px at 600px up to ~18px at 899px — so the whole em-based

@@ -5,7 +5,7 @@ export const site = {
   // href is relative to the site base (BASE_URL is prepended in GNav). menu: the mega menu it opens (Figma 63:8281, 63:8364).
   nav: [
     { label: 'Platform', href: 'platform', expandable: true, menu: 'platform' },
-    { label: 'Solutions', href: '#solutions', expandable: true, menu: 'solutions' },
+    { label: 'Solutions', href: 'solutions', expandable: true, menu: 'solutions' },
     { label: 'Company', href: '#company', expandable: false },
   ],
   cta: { label: 'Book a Demo', href: 'contact' },

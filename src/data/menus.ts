@@ -35,6 +35,6 @@ export const menus = {
         { icon: 'signal', title: 'Signals scanned', value: '1M+ per day' },
       ],
     },
-    overview: { title: 'Solutions overview', body: 'Built for every investment team', href: '#solutions' },
+    overview: { title: 'Solutions overview', body: 'Built for every investment team', href: 'solutions' },
   },
 } as const;

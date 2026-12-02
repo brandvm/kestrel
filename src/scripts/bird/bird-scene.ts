@@ -5,8 +5,9 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { createPinkSalt, DECOR } from './crystal-material';
 import type { BirdFrame } from '../story/timeline';
 
-const MODEL_URL = 'models/hummingbird.glb';
-const FLAP_URL = 'models/flap.json';
+const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');   // absolute: sub-pages (/solutions/) load it too
+const MODEL_URL = `${BASE}models/hummingbird.glb`;
+const FLAP_URL = `${BASE}models/flap.json`;
 const FOV = 30, DIST = 10;
 const BOX_FILL = 0.8;               // share of the Figma image box the bird itself fills
 // Wing timing follows the reference clip (5 s loop): rest, three beats ~1 s apart, settle.
