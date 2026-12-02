@@ -1,6 +1,7 @@
 // #demo → footer, scrubbed while the window is pinned.
 //   0 → 0.4    Figma 56:6204 → 56:6170: copy lifts 129px, the 3D bird flies in from the bottom right, the landscape settles.
 //   0.5 → 0.8  copy blurs away; the bird flies off to the top left.
+//   0.5 → 1    phones + portrait tablets: the hills slide down, clear of the footer links.
 //   0.65 → 0.95 the footer content resolves from a blur in the same window.
 // The bird is the hero's crystal hummingbird (bird-scene.ts), loaded when the section nears the viewport.
 import { gsap, ScrollTrigger } from './gsap';
@@ -27,6 +28,26 @@ export function initDemoStory() {
     .fromTo('[data-demo-copy]', { y: 0 }, { y: em(-129), duration: 0.4 }, 0)
     .to('[data-demo-copy]', { autoAlpha: 0, filter: 'blur(0.75em)', duration: 0.25 }, 0.5)
     .to(footer, { autoAlpha: 1, filter: 'blur(0em)', y: 0, duration: 0.3, ease: 'power1.out' }, 0.65);
+
+  // Phones + portrait tablets (requested): the stacked footer links reach the hills, so as the footer comes in the
+  // hills slide down until they start just below the last link. The clouds stay put; CSS fades the photo's top edge.
+  const HILLS = 0.63;   // where the hills start, as a share of the photo's height
+  const drop = () => {
+    const links = footer?.querySelector<HTMLElement>('.g-footer-links'), h = win.clientHeight;
+    if (!links) return 0;
+    let top = links.offsetHeight, el: HTMLElement | null = links;   // layout position, ignoring the fade-in shift
+    while (el && el !== win) { top += el.offsetTop; el = el.offsetParent as HTMLElement | null; }
+    return gsap.utils.clamp(0, h * 0.3, top - h * HILLS);
+  };
+  gsap.matchMedia().add('(max-width: 899px)', () => {
+    gsap.fromTo('.home-demo-img', { y: 0 }, {
+      y: drop, ease: 'none', immediateRender: false,
+      scrollTrigger: {
+        trigger: root, scrub: 0.6, invalidateOnRefresh: true,
+        start: () => `top+=${(root.offsetHeight - innerHeight) * 0.5} top`, end: 'bottom bottom',
+      },
+    });
+  });
 
   // Bird path in design px (bird-scene: x from the window's centre line, y from its top; 16 design px = 1em).
   let bird: import('../bird/bird-scene').BirdScene | null = null;

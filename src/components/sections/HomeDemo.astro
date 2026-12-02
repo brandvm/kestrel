@@ -51,6 +51,8 @@ import { demo } from '@/data/sections';
   @media (max-width: 899px) {
     .home-demo-copy { top: 18%; width: calc(100% - 3em); gap: 1.25em; }
     .home-demo-title { font-size: 3em; }
+    /* The hills slide down behind the footer (demo-story.ts): soft top edge, so no line shows. */
+    .home-demo-img { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%); mask-image: linear-gradient(to bottom, transparent, #000 35%); }
     /* Embedded footer: no tall landscape gap at the bottom, so the stacked columns fit the window. */
     .home-demo-window :global(.g-footer-w.is-embedded .g-footer) { display: flex; flex-direction: column; }
     .home-demo-window :global(.g-footer-w.is-embedded .g-footer-inner) { flex: 1 1 auto; height: auto; min-height: 0; padding-bottom: 2em; }
