@@ -49,4 +49,12 @@ import ArrowDown from '@/assets/icons/arrow-down-double.svg';
     .home-hero-intro { top: 14em; width: min(24.5714em, calc(100vw - 3rem)); }
     .home-hero-dashboard { font-size: calc((100vw - 2rem) / 83); top: 250px; }
   }
+  /* Portrait tablets: a larger wordmark, and a bigger dashboard set lower so it fills the window instead of
+     leaving the bottom third empty (still ≤ the width at the story's 1.15× zoom). */
+  @media (min-width: 600px) and (max-width: 899px) {
+    .home-hero-eyebrow { top: 7.5em; }
+    .home-hero-wordmark { font-size: 6.5em; top: 1.6em; }
+    .home-hero-intro { top: 19.5em; width: min(30em, calc(100vw - 4rem)); }
+    .home-hero-dashboard { font-size: calc((100vw - 3rem) / 80); top: max(26em, 34vh); }
+  }
 </style>

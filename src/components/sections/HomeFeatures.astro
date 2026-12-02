@@ -275,4 +275,10 @@ const n = features.items.length;
     .fc-answer { top: 22%; }
     .fc-building { bottom: 2.5em; }
   }
+  /* Portrait tablets: a taller visual and larger copy, so the pinned screen is filled rather than phone-sized. */
+  @media (min-width: 600px) and (max-width: 899px) {
+    .home-features-visual { height: min(36em, calc(100svh - 20em)); font-size: 0.95em; }
+    .home-features-title { font-size: 2.6em; }
+    .home-features-body { font-size: 1.1em; max-width: 36em; }
+  }
 </style>

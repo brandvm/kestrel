@@ -32,4 +32,9 @@ import { story } from '@/data/story';
     .home-intro-beat :global(.story-copy) { align-items: center; white-space: normal; }
     .home-intro-beat :global(.story-copy-title) { max-width: 10em; }
   }
+  /* Portrait tablets: the beats' copy scales up so it holds the larger window. */
+  @media (min-width: 600px) and (max-width: 899px) {
+    .home-intro-beat.is-left, .home-intro-beat.is-right, .home-intro-beat.is-center { padding-top: 9em; }
+    .home-intro-beat :global(.story-copy) { font-size: 1.4em; }
+  }
 </style>

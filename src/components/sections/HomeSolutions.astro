@@ -161,4 +161,12 @@ import { solutions } from '@/data/sections';
     .feature-pills__item-label { font-size: 1.125em; }
     .feature-pills__item-inner { padding: 1.25em 1.25em 1.5em; }
   }
+  /* Portrait tablets: the visual takes more of the box and the pills read larger, so the lower half isn't empty. */
+  @media (min-width: 600px) and (max-width: 899px) {
+    .feature-pills__col.is--visual { height: 52%; }
+    .feature-pills__info-collection { justify-content: center; padding: 1.5em; }
+    .feature-pills__info-list { gap: 0.75em; }
+    .feature-pills__item-label { font-size: 1.35em; }
+    .feature-pills__item-body { font-size: 1.1em; }
+  }
 </style>
