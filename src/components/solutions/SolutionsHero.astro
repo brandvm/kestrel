@@ -21,6 +21,7 @@ const connections = [{ name: 'Bloomberg', icon: bloomberg }, { name: 'Slack', ic
 ---
 <section class="section sol-hero" aria-labelledby="sol-hero-title">
   <div class="sol-window">
+    <canvas class="sol-clouds" data-ascii-clouds aria-hidden="true"></canvas>
     <header class="sol-copy" data-reveal-group>
       <p class="label-text text-accent sol-eyebrow" data-reveal>Solutions</p>
       <h1 class="sol-title" id="sol-hero-title" data-reveal="lines">Built for the people who <br class="sol-br" />answer for the risk.</h1>
@@ -86,6 +87,7 @@ const connections = [{ name: 'Bloomberg', icon: bloomberg }, { name: 'Slack', ic
     position: relative; overflow: clip; height: 70em; /* 980px */
     border-radius: var(--_radius---20); background-color: #f3ddd4; color: var(--_colors---brand--ink);
   }
+  .sol-clouds { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } /* the site's ASCII sky */
   .sol-copy {
     position: relative; z-index: 1; padding-top: 8.9286em; /* 125px */
     display: flex; flex-direction: column; align-items: center; gap: 1.7143em; text-align: center;
@@ -111,7 +113,8 @@ const connections = [{ name: 'Bloomberg', icon: bloomberg }, { name: 'Slack', ic
     transform: translate(calc(cos(var(--a) + var(--rot)) * var(--rx) - 50%), calc(sin(var(--a) + var(--rot)) * var(--ry) - 50%));
   }
   .sol-tile-in { position: absolute; inset: 0; }
-  .sol-bird { --b: calc(185 * var(--su)); position: absolute; left: calc(var(--ox) - var(--b) / 2); top: calc(var(--oy) - var(--b) / 2); width: var(--b); height: var(--b); z-index: 2; pointer-events: none; }
+  /* Canvas = bird box + the room it may fly in; --room-y is the room above as a share of the canvas height. */
+  .sol-bird { --w: calc(435 * var(--su)); --h: calc(245 * var(--su)); --room-y: 0.122; position: absolute; left: calc(var(--ox) - var(--w) / 2); top: calc(var(--oy) - var(--h) / 2); width: var(--w); height: var(--h); z-index: 2; pointer-events: none; }
   .sol-photo { position: absolute; inset: 0; overflow: hidden; border-radius: calc(16 * var(--su)); }
   .sol-photo :global(img) { position: absolute; width: 100%; height: 100%; max-width: none; object-fit: cover; }
   .is-elena { --a: 195deg; width: calc(184 * var(--su)); height: calc(184 * var(--su)); }
@@ -173,7 +176,7 @@ const connections = [{ name: 'Bloomberg', icon: bloomberg }, { name: 'Slack', ic
     .sol-tile { --su: calc((100vw - 2rem) / 640 * 0.88); }
     .sol-callout { left: calc(10 * var(--su)); }
     .sol-connections { left: calc(-20 * var(--su)); }
-    .sol-bird { --b: calc(150 * var(--su)); }
+    .sol-bird { --w: calc(250 * var(--su)); --h: calc(240 * var(--su)); --room-y: 0.1875; }
   }
   @media (max-width: 599px) {
     .sol-stage {
@@ -183,6 +186,6 @@ const connections = [{ name: 'Bloomberg', icon: bloomberg }, { name: 'Slack', ic
     .sol-tile { --su: calc((100vw - 2rem) / 346 * 0.75); }
     .sol-callout { left: calc(-17 * var(--su)); }
     .sol-connections { left: calc(-2 * var(--su)); }
-    .sol-bird { --b: calc(125 * var(--su)); }
+    .sol-bird { --w: calc(155 * var(--su)); --h: calc(245 * var(--su)); --room-y: 0.245; }
   }
 </style>

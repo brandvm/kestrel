@@ -29,6 +29,10 @@ export class BirdScene {
   private clock = new THREE.Clock();
   private t = 0;
   private running = false;
+  /** Optional hummingbird flight (Solutions page). 0 = the home page's slow 5 s flap loop. */
+  beatsPerSecond = 0;
+  tilt = 0;                         // nose-down lean, radians
+  private beat = 0;
   private reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /** origin: the home window — bird x is from its centre line, y from its top. */
@@ -70,7 +74,8 @@ export class BirdScene {
 
   private loop = () => {
     if (!this.running) return;
-    if (!this.reduceMotion) this.t += this.clock.getDelta();
+    const dt = this.clock.getDelta();
+    if (!this.reduceMotion) { this.t += dt; this.beat += Math.min(dt, 0.1) * this.beatsPerSecond; }
     this.render();
     requestAnimationFrame(this.loop);
   };
@@ -87,12 +92,19 @@ export class BirdScene {
       this.holder.position.set((ox + s.x - wD / 2) * k, (hD / 2 - oy - s.y) * k, 0);
       this.holder.scale.setScalar((s.size * k * BOX_FILL) / this.naturalSize);
       this.holder.rotation.y = s.r;
+      this.holder.rotation.z = this.tilt;
     }
     this.sway.position.y = Math.sin(this.t * 0.8) * 0.05;
     this.sway.rotation.y = Math.sin(this.t * 0.35) * 0.1;
-    const f = this.flapAngle(this.t);
+    const f = this.beatsPerSecond ? this.hoverAngle() : this.flapAngle(this.t);
     for (const w of this.wings) w.pivot.quaternion.setFromAxisAngle(w.axis, w.sign * f);
     this.renderer.render(this.scene, this.camera);
+  }
+
+  /** Continuous beats, kept inside the checked range so wings never cross the body. */
+  private hoverAngle() {
+    const w = 0.5 - 0.5 * Math.cos(this.beat * Math.PI * 2);
+    return this.flap.up + (this.flap.down * 0.85 - this.flap.up) * w;
   }
 
   /** Wing angle at time t: rest, lift, three beats (quicker downstroke), settle. */

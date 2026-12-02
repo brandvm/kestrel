@@ -3,6 +3,7 @@
 // After a drag it glides, then keeps drifting in the direction it was thrown.
 // Runs only while on screen. Reduced motion: no drift or glide, dragging still works.
 import { gsap, reducedMotion } from '../modules/gsap';
+import { Hummingbird } from './hummingbird';
 
 const DRIFT = 5;        // degrees per second (72s a lap)
 const MAX = 90;         // fastest throw, degrees per second
@@ -62,7 +63,7 @@ export function initOrbit() {
     paint();
   });
 
-  // The home page's crystal hummingbird, small, in the middle. Three.js loads after the page.
+  // The home page's crystal hummingbird, small, flying in the middle (hummingbird.ts). Three.js loads after the page.
   const canvas = stage.querySelector<HTMLCanvasElement>('[data-orbit-bird]');
   let bird: import('../bird/bird-scene').BirdScene | null = null;
   const sync = () => { if (bird) (visible && !document.hidden ? bird.start() : bird.stop()); };
@@ -71,14 +72,12 @@ export function initOrbit() {
   if (!canvas) return;
   import('../bird/bird-scene').then(async ({ BirdScene }) => {
     bird = new BirdScene(canvas, canvas);
-    const place = () => {
-      const box = canvas.clientHeight / (parseFloat(getComputedStyle(canvas).fontSize) / 16);   // design px
-      bird!.setState({ x: 0, y: box / 2, size: box * 0.82, r: 0, b: 0 });
-    };
-    place();
-    new ResizeObserver(place).observe(canvas);
+    const flight = new Hummingbird(bird, canvas);
+    flight.place();
+    new ResizeObserver(() => flight.place()).observe(canvas);
     await bird.load();
-    place();
+    flight.place();
     sync();
+    if (!still) gsap.ticker.add((_t, ms) => { if (visible) flight.step(Math.min(ms, 60) / 1000); });
   });
 }
