@@ -3,7 +3,7 @@ export const menus = {
   platform: {
     eyebrow: 'PLATFORM',
     links: [
-      { title: 'Risk score', body: 'One number for every holding, updated live', href: 'platform#risk-score', badge: 'coming soon' },
+      { title: 'Risk score', body: 'One number for every holding, updated live', href: 'platform#risk-score' },
       { title: 'Early alerts', body: 'Warnings before risk hits your portfolio', href: 'platform#early-alerts' },
       { title: 'AI insights', body: 'What changed and why, in plain language', href: 'platform#ai-insights' },
       { title: 'Integrations', body: 'Brokers, custodians and CSV upload', href: 'integrations' },

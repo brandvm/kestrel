@@ -5,7 +5,7 @@ import Wordmark from '@/assets/icons/wordmark.svg';
 import { site } from '@/data/site';
 import { footer } from '@/data/footer';
 import { Image } from 'astro:assets';
-import landscape from '@/assets/images/landscape.webp';
+import landscape from '@/assets/images/footer-landscape.webp';
 // The footer is on every page: icons and home-section links (#solutions …) must start from the site base.
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const link = (href: string) => (/^(#.|[a-z]+$)/.test(href) ? `${base}${href}` : href);
@@ -21,7 +21,7 @@ const R = embedded ? {} : { 'data-reveal': '' };
     {!embedded && <div class="g-footer-bg" aria-hidden="true">
       <!-- Same sky as the hero window: the landscape plus the interactive ASCII cloud layer, moving together. -->
       <div class="g-footer-sky" data-parallax-enter="-2">
-        <Image class="g-footer-img" src={landscape} alt="" width={1672} height={941} loading="lazy" quality={88} />
+        <Image class="g-footer-img" src={landscape} alt="" widths={[900, 1440, 1912]} sizes="100vw" loading="lazy" quality={88} />
         <canvas class="g-footer-clouds" data-ascii-clouds></canvas>
       </div>
     </div>}
@@ -59,7 +59,7 @@ const R = embedded ? {} : { 'data-reveal': '' };
   .g-footer-w { padding: 0.5714em; background-color: var(--_colors-semantic---background--page); color: var(--_colors---brand--ink); }
   .g-footer {
     position: relative; overflow: hidden; isolation: isolate;
-    min-height: min(62.857em, calc(100svh - 1.1428em)); border-radius: 1.4286em;
+    min-height: 62.857em; /* always tall enough for low hills under the links */ border-radius: 1.4286em;
     background-color: #f0dbd5;
   }
   .g-footer-bg { position: absolute; inset: 0; z-index: -1; }

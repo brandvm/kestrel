@@ -1,6 +1,6 @@
 ---
 /** Platform · Security — Figma 101:4444 – 101:4479 (1440 frame). Copy left; pink sky card right with the crystal
- *  shield breaking out of its bottom edge, and a checklist card. Figma px ÷ 14 = em. Static apart from the copy reveal. */
+ *  shield inside it (Figma 146:4091, Mari), and a checklist card. Figma px ÷ 14 = em. Static apart from the copy reveal. */
 import { Image } from 'astro:assets';
 import sky from '@/assets/platform-integrations/security-sky.png';
 import shield from '@/assets/platform-integrations/security-shield.png';
@@ -61,14 +61,14 @@ const items = [
     position: absolute; max-width: none; left: -83.02%; top: -0.87%; width: 193.3%; height: 101.75%; /* Figma crop */
   }
   .pf-sec-visual :global(.pf-sec-shield) {
-    position: absolute; left: -15.789%; top: 0.833%; width: 120.877%; height: auto; max-width: none; pointer-events: none;
+    position: absolute; left: -5.16%; top: 0; width: 110.42%; height: 100%; object-fit: fill; max-width: none; pointer-events: none;
     /* Requested: a gentle bob, a few px (transform only — never mix with `translate` in one rule). */
     animation: pf-sec-bob 4.8s var(--_motion---ease-in-out) infinite alternate;
   }
   @keyframes pf-sec-bob { from { transform: translateY(-0.25em); } to { transform: translateY(0.25em); } }
   @media (prefers-reduced-motion: reduce) { .pf-sec-visual :global(.pf-sec-shield) { animation: none; } }
   .pf-sec-list {
-    position: absolute; left: 50.526%; top: 64.333%; width: 17.8571em; /* 288, 386 · 250px */
+    position: absolute; right: 1.7143em; bottom: 1.7143em; width: 17.8571em; /* 24px from the corner · 250px */
     margin: 0; padding: 0.4286em 1.2857em; list-style: none;
     background-color: #fff; border-radius: 1.1429em; box-shadow: 0 0.7143em 1.7143em #45272414;
     font-family: var(--_typography-scale---family--ui);
@@ -87,7 +87,6 @@ const items = [
     .pf-sec-inner { margin-inline: auto; }
     .pf-sec-copy { width: auto; max-width: 26.0714em; }
     .pf-sec-visual { width: 100%; max-width: 40.7143em; margin-inline: auto; overflow: visible; }
-    .pf-sec-visual :global(.pf-sec-shield) { left: 0; width: 100%; } /* keep inside the viewport */
     .pf-sec-list { left: auto; right: 4%; top: auto; bottom: 6%; font-size: 0.9em; }
   }
 </style>

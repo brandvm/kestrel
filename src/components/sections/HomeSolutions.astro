@@ -3,8 +3,10 @@
  *  Blush band; arcs in from the features section above (cover) and lifts off into company below (reveal). */
 import { Image } from 'astro:assets';
 import landscape from '@/assets/images/landscape.webp';
+import Button from '@/components/ui/Button.astro';
 import AudienceVisual from '@/components/audience/AudienceVisual.astro';
 import { solutions } from '@/data/sections';
+const contact = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}contact`;
 ---
 <section class="section home-solutions" id="solutions" aria-labelledby="solutions-title">
   <div class="s-wrapper home-solutions-wrapper">
@@ -30,7 +32,10 @@ import { solutions } from '@/data/sections';
                   <div class="feature-pills__item-content" data-feature-pills-content aria-hidden="true">
                     <div class="feature-pills__item-mask">
                       <div class="feature-pills__item-inner" data-feature-pills-inner>
-                        <p class="body-s feature-pills__item-body">{s.label}. {s.body}<br /><br /><span class="feature-pills__item-body-span">{s.detail}</span></p>
+                        <p class="label-text text-accent feature-pills__item-eyebrow">{s.body}</p>
+                        <h3 class="feature-pills__item-title">{s.label}.</h3>
+                        <p class="body-s feature-pills__item-body">{s.detail}</p>
+                        <Button href={contact} class="feature-pills__item-cta">Book a Demo</Button>
                       </div>
                     </div>
                   </div>
@@ -119,9 +124,14 @@ import { solutions } from '@/data/sections';
   .feature-pills__item-icon-bar.is--horizontal { width: 50%; height: 1px; }
   .feature-pills__item-content { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
   .feature-pills__item-mask { width: 100%; height: 100%; overflow: hidden; }
-  .feature-pills__item-inner { display: flex; flex-direction: column; width: max-content; max-width: var(--content-item-expanded); padding: 1.5em 1.5em 2em; }
+  .feature-pills__item-inner { display: flex; flex-direction: column; width: max-content; max-width: var(--content-item-expanded); padding: 1.5em; }
   .feature-pills__item-body { margin: 0; color: var(--_colors-semantic---text--primary); }   /* body-s, same as the earlier sections */
-  .feature-pills__item-body-span { color: inherit; }
+  /* Figma 58:7448 (Mari): accent line, team name, text, button. */
+  .feature-pills__item-eyebrow { margin: 0; font-size: 0.875em; letter-spacing: 0.04em; }
+  .feature-pills__item-title { margin: 0.4848em 0; font-size: 2.0625em; font-weight: 400; line-height: 1.1; letter-spacing: -0.04em; }
+  .feature-pills__item-inner :global(.feature-pills__item-cta) { align-self: flex-start; margin-top: 1.75em; }
+  .feature-pills__info-item:not([data-active="true"]) .feature-pills__item-inner { visibility: hidden; }
+  .feature-pills__info-item[data-active="true"] .feature-pills__item-content { pointer-events: auto; }
 
   .feature-pills__close { position: absolute; top: 1.75em; right: 1.75em; z-index: 2; }
   .feature-pills__close-button {
@@ -150,20 +160,22 @@ import { solutions } from '@/data/sections';
     .feature-pills__wrap { --content-item-expanded: calc(100vw - 6em); height: calc(100svh - 10em); border-radius: 1.75em; }
     .feature-pills__layout { flex-direction: column-reverse; }
     .feature-pills__col { width: 100%; }
-    .feature-pills__col.is--visual { flex: none; height: 42%; padding: 0.5em; }
+    .feature-pills__col.is--visual { flex: none; height: 34%; padding: 0.5em; }
     .feature-pills__col:not(.is--visual) { flex: 1; min-height: 0; }
     .feature-pills__visual-collection, .feature-pills__visual-cover { border-radius: 1.375em; }
     .feature-pills__visual-cover { inset: 0.5em; }
     .feature-pills__cover-card { left: 1em; bottom: 1em; padding: 1em 1.25em; }
     .feature-pills__cover-stat { font-size: 2.25em; }
-    .feature-pills__info-collection { justify-content: flex-start; padding: 1.25em 1em; }
+    .feature-pills__info-collection { justify-content: flex-start; padding: 1em; }
     .feature-pills__info-list { gap: 0.5em; }
     .feature-pills__item-label { font-size: 1.125em; }
-    .feature-pills__item-inner { padding: 1.25em 1.25em 1.5em; }
+    .feature-pills__item-inner { padding: 1.125em 1.25em 1.25em; }
+    .feature-pills__item-title { font-size: 1.6em; }
+    .feature-pills__item-inner :global(.feature-pills__item-cta) { margin-top: 1em; }
   }
   /* Portrait tablets: the visual takes more of the box and the pills read larger, so the lower half isn't empty. */
   @media (min-width: 600px) and (max-width: 899px) {
-    .feature-pills__col.is--visual { height: 52%; }
+    .feature-pills__col.is--visual { height: 46%; }
     .feature-pills__info-collection { justify-content: center; padding: 1.5em; }
     .feature-pills__info-list { gap: 0.75em; }
     .feature-pills__item-label { font-size: 1.35em; }

@@ -18,6 +18,7 @@ export function initNavMenus() {
     if (open) {
       const p = panel(open)!;
       p.classList.remove('is-open');
+      p.querySelector<HTMLVideoElement>('[data-menu-video]')?.pause();
       const was = open;
       setTimeout(() => { if (open !== was) p.hidden = true; }, 260);
     }
@@ -27,6 +28,8 @@ export function initNavMenus() {
       const p = panel(key)!;
       p.hidden = false;
       requestAnimationFrame(() => p.classList.add('is-open'));
+      const video = p.querySelector<HTMLVideoElement>('[data-menu-video]');
+      if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches) { video.currentTime = 0; video.play().catch(() => {}); }   // once per opening
       nav.classList.remove('is-hidden');
     }
     nav.classList.toggle('is-menu-open', !!key);

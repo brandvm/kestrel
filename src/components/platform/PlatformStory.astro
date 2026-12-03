@@ -114,9 +114,9 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5l15.5
       {CAPS.map(([e, h, d], i) => (
         <div class="ps-cap" data-cap={i}><p class="ps-eyebrow">{e}</p><h2 class="ps-h2">{h}</h2><p class="ps-p">{d}</p></div>
       ))}
-      <div class="ps-tabs" data-story-tabs role="tablist" aria-label="Jump to feature">
-        {TABS.map(([l, k], i) => <button type="button" role="tab" data-k={i} aria-selected={i === 0 ? 'true' : 'false'} class:list={[{ on: i === 0 }]}><span class="ps-ti" set:html={ic(k)} />{l}</button>)}
-      </div>
+    </div>
+    <div class="ps-tabs" data-story-tabs role="tablist" aria-label="Jump to feature">
+      {TABS.map(([l, k], i) => <button type="button" role="tab" data-k={i} aria-selected={i === 0 ? 'true' : 'false'} class:list={[{ on: i === 0 }]}><span class="ps-ti" set:html={ic(k)} />{l}</button>)}
     </div>
   </div>
 ) : (
@@ -166,7 +166,8 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5l15.5
   .ps-p { margin: 0; font-size: 14px; line-height: 1.56; color: var(--ink); }
 
   .ps-tabs {
-    position: absolute; left: 50%; top: 978px; translate: -50% 0; display: flex; gap: 4px; padding: 5px; border-radius: 14px;
+    /* Fixed 24px from the bottom of the visible screen, whatever its height (story.ts sets --tabs-off). */
+    position: absolute; left: 50%; bottom: calc(24px + var(--tabs-off, 0px)); translate: -50% 0; z-index: 8; display: flex; gap: 4px; padding: 5px; border-radius: 14px;
     background: var(--panel); border: 1px solid #ffffffb3; opacity: 0; pointer-events: none;
   }
   .ps-tabs button {
@@ -187,7 +188,7 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5l15.5
     gap: calc(14.4px + 1.6px * var(--e)); overflow: hidden; transform-origin: 0 0; opacity: 0; will-change: transform, opacity;
     font-family: var(--_typography-scale---family--ui); font-size: 14px; line-height: 1.25; text-align: left;
   }
-  .ps-fly :global(button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; letter-spacing: inherit; cursor: default; }
+  .ps-fly :global(button) { font: inherit; text-align: inherit; color: inherit; background: none; border: 0; padding: 0; letter-spacing: inherit; cursor: default; }
   .ps-fly :global(svg) { display: block; }
   .ps-fly :global(.pic) { display: block; width: 20.8px; height: 20.8px; flex: none; overflow: hidden; color: var(--mid); }
   .ps-fly :global(.pic svg) { width: 20.8px; height: 20.8px; }

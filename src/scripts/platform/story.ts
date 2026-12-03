@@ -57,7 +57,9 @@ export function initStory() {
   const storyLen = () => STEPS_VH * innerHeight * P_END;
 
   function layout() {
-    const W = layer.clientWidth, H = layer.clientHeight;
+    // Only the part of the window that fits on screen counts, so nothing (tabs included) is cut off below.
+    const full = layer.clientHeight, W = layer.clientWidth, H = Math.min(full, innerHeight - 20);
+    layer.style.setProperty('--tabs-off', `${full - H}px`);
     Ls = Math.min(W / 1420, H / 1060); ox = (W - 1420 * Ls) / 2; oy = (H - 1060 * Ls) / 2;
     st2.style.transform = `translate(${ox}px, ${oy}px) scale(${Ls})`;
   }

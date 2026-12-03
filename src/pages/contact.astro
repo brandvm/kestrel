@@ -1,5 +1,5 @@
 ---
-/** Contact / Book a demo — Figma 63:8520 (1440 × 900). No site nav or footer. */
+/** Contact / Book a demo — Figma 146:4504 (1440 × 890). No site nav or footer. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ContactForm from '@/components/contact/ContactForm.astro';
 import ContactAside from '@/components/contact/ContactAside.astro';
@@ -15,14 +15,11 @@ import { site } from '@/data/site';
 </BaseLayout>
 
 <style>
-  /* Figma: 10px white frame, blush window r20 with 12px padding/gap; image panel 684px wide. */
-  .contact { min-height: 100vh; min-height: 100svh; padding: 0.7143em; display: flex; }
-  .contact-window {
-    flex: 1; display: grid; grid-template-columns: 1fr 48.8571em; gap: 0.8571em; padding: 0.8571em;
-    min-height: calc(100svh - 1.4286em); border-radius: 1.4286em;
-    background-color: var(--_colors---brand--blush-soft);
-  }
-  @media (max-width: 1199px) { .contact-window { grid-template-columns: 1fr 1fr; } }
-  /* minmax(0, 1fr): let the column shrink below the form's 440px preferred width on phones. */
-  @media (max-width: 899px) { .contact-window { grid-template-columns: minmax(0, 1fr); min-height: 0; } }
+  /* Figma 146:4504 (Mari): two separate cards on white, 12px frame and gap. The height is fixed (866px);
+     on wider screens only the two cards get wider. */
+  .contact { min-height: 100vh; min-height: 100svh; padding: 12px; display: flex; align-items: center; background-color: #fff; }
+  .contact-window { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; height: 866px; font-size: 14px; }
+  .contact-window > :global(*) { border-radius: 24px; }
+  .contact-window > :global(.contact-side) { background-color: var(--_colors---brand--blush-soft); }
+  @media (max-width: 899px) { .contact { align-items: flex-start; } .contact-window { grid-template-columns: minmax(0, 1fr); height: auto; } }
 </style>

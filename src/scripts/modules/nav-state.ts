@@ -12,6 +12,7 @@ export function initNavState() {
     ticking = false;
     const y = scrollY;
     nav.classList.toggle('is-pill', y > PILL_AT);
+    nav.classList.toggle('is-past-hero', y > innerHeight * 0.8);   // home: the full logo shows once the big name is gone
     if (Math.abs(y - last) < DELTA) return;
     // Keep it visible near the top and while keyboard focus is inside it.
     const hide = y > last && y > nav.offsetHeight * 2 && !nav.contains(document.activeElement);
