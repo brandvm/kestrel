@@ -1,0 +1,44 @@
+---
+/** Resources library — Figma 137:2919. Articles come from src/content/resources. */
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ResourceCard from '@/components/resources/ResourceCard.astro';
+import ResourceFeature from '@/components/resources/ResourceFeature.astro';
+import Promo from '@/components/resources/Promo.astro';
+import search from '@/assets/resources/search.svg';
+import '@/styles/resources.css';
+const all = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
+const [lead, ...side] = all.filter((e) => e.data.featured).slice(0, 3);
+const filters = ['All', 'Hedge funds', 'Asset managers', 'Family offices', 'Banks'];
+const key = (e: (typeof all)[number]) => `${e.data.title} ${e.data.summary} ${e.data.audience}`.toLowerCase();
+---
+<BaseLayout title="Resources · Kestrel" description="Notes on positioning, rates, liquidity and reporting, for the teams who have to explain risk." namespace="resources">
+  <section class="section rs rs-top" aria-labelledby="rs-title">
+    <div class="rs-inner">
+      <header class="rs-head" data-reveal-group>
+        <div><p class="label-text rs-eyebrow" data-reveal>Resources</p><h1 class="rs-h1" id="rs-title" data-reveal="lines">Reading for people who <br />answer for the risk.</h1></div>
+        <p class="rs-lede" data-reveal>Notes on positioning, rates, liquidity and reporting, written for the teams who have to explain risk, not just measure it.</p>
+      </header>
+      <p class="rs-label" data-reveal>Featured</p>
+      <ResourceFeature entries={[lead, ...side]} eager />
+    </div>
+  </section>
+
+  <section class="section rs rs-library" aria-label="All resources" data-library>
+    <div class="rs-inner">
+      <div class="rs-tools" data-reveal>
+        <label class="rs-search"><Image src={search} alt="" /><span class="sr-only">Search resources</span><input type="search" placeholder="Search resources" autocomplete="off" data-search /></label>
+        <div class="rs-filters" role="group" aria-label="Filter by audience">{filters.map((f, i) => <button type="button" class="rs-filter" aria-pressed={i ? 'false' : 'true'} data-filter={f}>{f}</button>)}</div>
+      </div>
+      <!-- Featured articles join the grid only while searching or filtering. -->
+      <ul class="rs-grid" data-grid>{all.map((e) => <ResourceCard entry={e} hidden={e.data.featured} data-item data-key={key(e)} data-audience={e.data.audience} data-featured={e.data.featured ? '' : undefined} />)}</ul>
+      <p class="rs-empty" role="status" aria-live="polite" data-empty></p>
+    </div>
+  </section>
+  <Promo />
+</BaseLayout>
+<script>
+  import { initResources } from '@/scripts/resources/resources';
+  initResources();
+</script>

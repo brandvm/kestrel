@@ -1,0 +1,64 @@
+---
+/** Company · 01 Hero (Figma 131:2919) + 02 Works with (131:2975).
+ *  The four panels drift sideways in a loop and can be dragged, like the Solutions oval. Hovering the logos
+ *  softens them and brings up "See all integrations" (the state Figma shows). scripts/company/company.ts */
+import { Image } from 'astro:assets';
+import Button from '@/components/ui/Button.astro';
+import texture from '@/assets/company/texture-pink.png';
+import laptop from '@/assets/company/person-laptop.png';
+import group from '@/assets/company/person-group.png';
+import bird from '@/assets/company/bird.png';
+import askMark from '@/assets/company/ask-mark.png';
+import send from '@/assets/company/send.svg';
+import l1 from '@/assets/company/logo1.svg';
+import l2 from '@/assets/company/logo2.svg';
+import l3 from '@/assets/company/logo3.svg';
+import l4 from '@/assets/company/logo4.svg';
+import l5 from '@/assets/company/logo5.svg';
+import l6 from '@/assets/company/logo6.svg';
+import l7 from '@/assets/company/logo7.svg';
+import l8 from '@/assets/company/logo8.svg';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const logos = [[l1, 'Google'], [l2, 'Bloomberg'], [l3, 'Snowflake'], [l4, 'Slack'], [l5, 'GitHub'], [l6, 'Aladdin'], [l7, 'SS&C'], [l8, 'Notion']] as const;
+---
+<section class="section cp cp-hero" aria-labelledby="cp-title">
+  <header class="cp-hero-copy" data-reveal-group>
+    <p class="label-text text-accent cp-eyebrow" data-reveal>Named after the bird that holds still in the wind</p>
+    <h1 class="cp-h1" id="cp-title" data-reveal="lines">We watch the field, <br />so you can see further.</h1>
+    <p class="body-s cp-body" data-reveal>Kestrel is an AI risk platform for the people who answer for other people's money. We notice early, explain plainly and stay steady when markets don't.</p>
+    <div class="cp-buttons" data-reveal><Button href={`${base}contact`}>Book a Demo</Button><Button href="#our-mark" variant="outline">Explore</Button></div>
+  </header>
+
+  <div class="cp-strip" data-strip data-reveal>
+    <div class="cp-strip-track" data-strip-track>
+      {[0, 1].map((copy) => (
+        <div class="cp-strip-set" aria-hidden={copy ? 'true' : undefined} data-strip-set>
+          <div class="cp-panel is-ask">
+            <Image class="cp-fill" src={texture} alt="" widths={[700, 1199]} sizes="45em" quality={88} loading="eager" />
+            <span class="cp-veil"></span>
+            <div class="cp-chat" data-chat>
+              <p class="cp-msg is-you" data-chat-item>Why did my risk score rise this week?</p>
+              <p class="cp-msg is-kestrel" data-chat-item>Semis grew to 31% of the book, past your 25% limit.</p>
+              <p class="cp-msg is-you" data-chat-item>Show me what’s driving it</p>
+              <div class="cp-ask" data-chat-item><Image class="cp-ask-mark" src={askMark} alt="" width={104} height={104} /><span>Ask Kestrel about your holdings</span><i><Image src={send} alt="" /></i></div>
+            </div>
+          </div>
+          <div class="cp-panel is-person"><Image class="cp-fill" src={laptop} alt={copy ? '' : 'An adviser thinking at a laptop'} widths={[500, 683]} sizes="30em" quality={92} loading="eager" /></div>
+          <div class="cp-panel is-mark">
+            <Image class="cp-bird" src={bird} alt={copy ? '' : 'The Kestrel mark: a folded crystal bird grown over with moss and flowers'} widths={[600, 1000, 1440]} sizes="30em" quality={92} loading="eager" />
+            <div class="cp-mark-text"><p class="cp-h3">Patient eyes on every holding.</p><p class="cp-body">The Kestrel mark: folded from one sheet, set in stone, grown over with moss.</p></div>
+          </div>
+          <div class="cp-panel is-person"><Image class="cp-fill" src={group} alt={copy ? '' : 'Three colleagues talking over notes'} widths={[500, 827]} sizes="30em" quality={92} loading="eager" /></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section cp cp-logos" aria-label="Integrations" data-reveal-group>
+  <p class="cp-logos-title" data-reveal>Works with the data and tools your team already trusts</p>
+  <div class="cp-logos-stage" data-reveal>
+    <div class="cp-logos-row">{logos.map(([src, name], i) => <Image class:list={['cp-logo', { 'is-wide': i === 5 }]} src={src} alt={name} />)}</div>
+    <a class="cp-logos-link" href={`${base}platform`}>See all integrations</a>
+  </div>
+</section>

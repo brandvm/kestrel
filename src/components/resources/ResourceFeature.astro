@@ -1,0 +1,29 @@
+---
+/** One large article and two small ones (Resources top, Solutions "Field notes"). */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Badge from './Badge.astro';
+interface Props { entries: CollectionEntry<'resources'>[]; eager?: boolean }
+const { entries: [lead, ...side], eager = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<div class="rs-featured" data-reveal-group>
+        <a class="rs-lead" href={`${base}resources/${lead.id}`} data-reveal>
+          <Image class="rs-fill" src={lead.data.cover} alt="" widths={[800, 1507]} sizes="(min-width: 900px) 56em, 92vw" quality={92} loading={eager ? 'eager' : 'lazy'} data-settle />
+          {lead.data.badge && <Badge {...lead.data.badge} />}
+          <span class="rs-story">
+            <span class="rs-meta"><span class="rs-tag is-glass">{lead.data.audience}</span><span>{lead.data.minutes} min read</span></span>
+            <span class="rs-story-title" role="heading" aria-level="2">{lead.data.title}</span>
+            <span class="button"><span class="button-color is-outline"><span class="button-size"><span class="button-content">Read Article</span></span></span></span>
+          </span>
+        </a>
+        <div class="rs-side">
+          {side.map((e) => (
+            <a class="rs-side-card" href={`${base}resources/${e.id}`} data-reveal>
+              <span class="rs-side-img"><Image class="rs-fill" src={e.data.cover} alt="" widths={[600, 1200]} sizes="(min-width: 900px) 31em, 92vw" quality={90} loading={eager ? 'eager' : 'lazy'} style={`object-position:${e.data.coverPosition}`} data-settle /></span>
+              <span class="rs-meta"><span class="rs-tag is-glass">{e.data.audience}</span><span>{e.data.minutes} min read</span></span>
+              <span class="rs-side-title" role="heading" aria-level="2">{e.data.title}</span>
+            </a>
+          ))}
+        </div>
+      </div>

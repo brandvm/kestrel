@@ -14,6 +14,7 @@ import Watchlist from '@/assets/icons/nav-watchlist.svg';
 import Reports from '@/assets/icons/nav-reports.svg';
 import landscape from '@/assets/images/landscape.webp';
 
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');   // used on sub-pages too
 const navIcons = { overview: Overview, signals: Signals, watchlist: Watchlist, reports: Reports };
 ---
 <div class="c-dashboard" data-component="C | Dashboard" aria-label="Kestrel dashboard preview (sample data)" role="img">
@@ -22,7 +23,7 @@ const navIcons = { overview: Overview, signals: Signals, watchlist: Watchlist, r
       <div class="dashboard-side-logo"><LogoMark class="dashboard-side-mark" /><SidebarIcon class="dashboard-side-icon" /></div>
       <hr class="dashboard-side-divider" />
       <div class="dashboard-side-workspace">
-        <img class="dashboard-avatar" src="images/northwind-logo.png" alt="" />
+        <img class="dashboard-avatar" src={`${base}images/northwind-logo.png`} alt="" />
         <span class="dashboard-side-ws-name">{workspace.name}</span>
         <Chevrons class="dashboard-side-chev" />
       </div>
@@ -46,7 +47,7 @@ const navIcons = { overview: Overview, signals: Signals, watchlist: Watchlist, r
 
     <section class="dashboard-main">
       <header class="dashboard-main-head">
-        <img class="dashboard-main-mark" src="images/northwind-logo.png" alt="" />
+        <img class="dashboard-main-mark" src={`${base}images/northwind-logo.png`} alt="" />
         <div class="dashboard-main-title"><p class="dashboard-main-name">{portfolio.name}</p><p class="dashboard-main-meta">{portfolio.meta}</p></div>
         <span class="dashboard-main-btn">Run scan</span>
       </header>

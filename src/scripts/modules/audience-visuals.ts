@@ -7,6 +7,7 @@
 //                  Loop: the dial slowly rotates and the dot breathes.
 //   Banks          ruler ticks draw down, the hand grows from the centre, each ring notch appears as the hand passes
 //                  it (the red one last). Loop: a light dot travels along the hand; notches blink as it passes.
+// Also used, without the number labels, by the Solutions page slider ([data-audience-host]).
 // Each intro plays when its pill opens ([data-feature-pills-visual][data-active="true"]); loops pause when hidden.
 // Reduced motion: the finished frame, no loop.
 import { gsap, reducedMotion } from './gsap';
@@ -25,7 +26,7 @@ export function initAudienceVisuals() {
     if (!build) return;
     const ctl = build(root, svg, v, range);
 
-    const host = root.closest<HTMLElement>('[data-feature-pills-visual]');
+    const host = root.closest<HTMLElement>('[data-feature-pills-visual], [data-audience-host]');
     const sync = () => (host?.dataset.active === 'true' ? ctl.play() : ctl.stop());
     if (host) new MutationObserver(sync).observe(host, { attributes: true, attributeFilter: ['data-active'] });
     sync();
@@ -79,7 +80,7 @@ function hedge(root: HTMLElement, _svg: SVGSVGElement, _v: (n: number) => SVGGra
         .fromTo(corners, { x: (i) => out[i][0] * 28, y: (i) => out[i][1] * 28, opacity: 0 },
           { x: 0, y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0.9)
         .fromTo(ring, { scale: 0.6, opacity: 0, svgOrigin: '470 350' }, { scale: 1, opacity: 1, duration: 0.7, ease: 'power3.out' }, 1.0)
-        .fromTo(label, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.1)
+        .fromTo(label ?? [], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.1)
         .to(count, { n: 92, duration: 1.2, ease: 'power2.out', onUpdate: show }, 1.1);
     },
     () => {
@@ -167,7 +168,7 @@ function family(root: HTMLElement, _svg: SVGSVGElement, v: (n: number) => SVGGra
         .fromTo(dot, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3 }, 0.5)
         .fromTo(draw, { f: 0 }, { f: 1, duration: 1.4, ease: 'power2.inOut',
           onUpdate: () => { arc.style.strokeDashoffset = `${len * (1 - draw.f)}`; ride(draw.f); } }, 0.5)
-        .fromTo(label, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 1.4);
+        .fromTo(label ?? [], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 1.4);
     },
     () => {
       const spin = gsap.to(dial, { rotation: '+=360', svgOrigin: '400 400', duration: 90, ease: 'none', repeat: -1 });

@@ -6,7 +6,7 @@ export const site = {
   nav: [
     { label: 'Platform', href: 'platform', expandable: true, menu: 'platform' },
     { label: 'Solutions', href: 'solutions', expandable: true, menu: 'solutions' },
-    { label: 'Company', href: '#company', expandable: false },
+    { label: 'Company', href: 'company', expandable: false },
   ],
   cta: { label: 'Book a Demo', href: 'contact' },
 } as const;

@@ -1,0 +1,54 @@
+---
+/** Solutions · What teams catch — Figma 127:2918. One signal line, five moments. The track is wider than the window
+ *  (1823px): while pinned it slides and the line draws with scroll, and each card
+ *  scales up from its dot as the line reaches it. Dots sit on the peaks of the path (nx, ny). */
+import { Image } from 'astro:assets';
+import gold from '@/assets/solutions/mini-gold.png';
+import pink from '@/assets/company/texture-pink.png';
+import sky from '@/assets/platform-integrations/security-sky.png';
+import rose from '@/assets/solutions/texture-pink.png';
+import crystal from '@/assets/solutions/mini-crystal.png';
+import mark from '@/assets/company/ask-mark.png';
+const cards = [
+  { id: 'semis', img: gold, x: 56, y: 386, nx: 253.1, ny: 632.1, tone: 'red', title: 'Concentration', body: 'One name quietly becomes a quarter of the book. Kestrel flags it the moment a holding or sector crosses your limit.', signal: 'Semis · 31% of book' },
+  { id: 'crowd', img: pink, x: 269, y: 881, nx: 636.4, ny: 852.9, tone: 'amber', title: 'Crowded trades', body: 'Everyone is in the same position. See the overlap early, so you can trim before the exit gets narrow.', signal: 'Crowding 8.4 / 10' },
+  { id: 'rates', img: rose, x: 688, y: 386, nx: 914.2, ny: 630.7, tone: 'amber', title: 'Rate moves', body: 'A 25bp surprise hits more than bonds. Every holding carries a rate sensitivity, so you know who moves with yields.', signal: '+25bp → −1.8% book' },
+  { id: 'exit', img: sky, x: 1005, y: 881, nx: 1242.3, ny: 850.7, tone: 'red', title: 'Liquidity', body: 'Some positions are easy to buy and slow to sell. Days-to-exit for every holding, flagged when it stretches.', signal: 'Exit in 6.2 days' },
+  { id: 'report', img: crystal, x: 1320, y: 386, nx: 1553.5, ny: 631.0, tone: 'green', title: 'Client & board reports', body: 'The answer before the question. Plain-language summaries ready for a client call or a board pack.', signal: 'Q4 risk summary · PDF' },
+];
+const wave = 'M0 97.0614H173.391C188.081 97.0614 201.588 89.0096 208.576 76.0882L247.565 3.98823C249.143 1.06986 253.384 1.23071 254.736 4.26024L285.589 73.3679C292.023 87.7802 306.331 97.0614 322.114 97.0614H506.47C521.3 97.0614 534.913 105.266 541.839 118.38L567.131 166.263C568.549 168.948 572.324 169.135 574.002 166.604L590.731 141.363C592.495 138.702 596.512 139.078 597.752 142.019L630.72 220.256C632.192 223.75 637.245 223.427 638.26 219.774L664.222 126.351C669.032 109.041 684.795 97.0614 702.761 97.0614H825.207C838.699 97.0614 851.281 90.2603 858.672 78.973L908.869 2.30888C910.505 -0.190095 914.204 -0.0791169 915.687 2.51346L958.267 76.9273C965.392 89.3788 978.64 97.0614 992.985 97.0614H1168.21C1185.54 97.0614 1200.9 108.219 1206.25 124.698L1236.48 217.699C1237.72 221.512 1243.17 221.334 1244.16 217.449L1267.11 127.202C1271.62 109.472 1287.58 97.0614 1305.88 97.0614H1471.37C1485.79 97.0614 1499.08 89.3066 1506.18 76.7621L1548.04 2.80189C1549.55 0.138862 1553.36 0.0851988 1554.94 2.70482L1600.24 77.7329C1607.48 89.7291 1620.47 97.0614 1634.48 97.0614H1823';
+---
+<section class="section sv sv-catch" aria-labelledby="sv-catch-title" data-catch>
+  <div class="sv-catch-window">
+    <header class="sv-head" data-reveal-group>
+      <p class="label-text text-accent sv-eyebrow" data-reveal>What you get</p>
+      <h2 class="sv-h2" id="sv-catch-title" data-reveal="lines">What teams catch with Kestrel.</h2>
+      <p class="body-s sv-body" data-reveal>The same signals, read the way your team needs them. Five moments Kestrel is built to catch early.</p>
+    </header>
+    <span class="sv-baseline" aria-hidden="true"></span>
+    <div class="sv-track" data-catch-track>
+      <svg class="sv-wave" viewBox="0 -3 1823 230" fill="none" aria-hidden="true"><defs><linearGradient id="sv-wave-g" x1="0" x2="1823" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#B4574B"/><stop offset=".283" stop-color="#C9925E"/><stop offset=".504" stop-color="#C9925E"/><stop offset=".694" stop-color="#B5574B"/><stop offset=".851" stop-color="#7E8B5A"/><stop offset="1" stop-color="#7E8B5A"/></linearGradient></defs><path d={wave} stroke="url(#sv-wave-g)" stroke-opacity=".6" data-wave /></svg>
+      <ol class="sv-moments">
+        {cards.map((c) => (
+          <li class:list={['sv-moment', `is-${c.tone}`]} style={`--x:${c.x};--y:${c.y};--nx:${c.nx};--ny:${c.ny}`} data-moment={c.nx}>
+            <i class="sv-node" aria-hidden="true" data-node></i>
+            <div class="sv-card" data-card>
+              <div class="sv-mini" aria-hidden="true">
+                <Image class="sv-fill" src={c.img} alt="" widths={[420, 700]} sizes="(min-width: 900px) 15em, 92vw" quality={88} loading="lazy" />
+                <span class="sv-behind"></span><span class="sv-mini-haze"></span>
+                <div class:list={['sv-widget', `is-${c.id}`]}>
+                  {c.id === 'semis' && <><p class="w-label">SEMIS</p><p class="w-pill">Over limit</p><p class="w-num"><span data-num="31">31</span>%<small>of book</small></p><span class="w-bar"><i data-bar style="--w:62%"></i><b></b></span><p class="w-note is-mid">Limit 25%</p></>}
+                  {c.id === 'crowd' && <><p class="w-label">CROWDING</p><p class="w-pill">High</p><svg class="w-gauge" viewBox="0 0 96 54" fill="none"><path d="M8 50a40 40 0 0 1 80 0" stroke="#452724" stroke-opacity=".08" stroke-width="7" stroke-linecap="round"/><path d="M8 50A40 40 0 0 1 80.4 26.5" stroke="#C9925E" stroke-width="7" stroke-linecap="round" pathLength="1" data-line/></svg><p class="w-score"><span data-num="8.4">8.4</span><small>/ 10</small></p></>}
+                  {c.id === 'rates' && <><p class="w-label">IF RATES +25BP</p><p class="w-num">−<span data-num="1.8">1.8</span>%</p><svg class="w-line" viewBox="0 0 56 34" fill="none"><path d="M2 6L11 10L19 7L28 16L37 14L45 24L54 30" stroke="#B5574B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" data-line/><circle cx="54" cy="30" r="2" fill="#B5574B"/></svg><p class="w-note">book value</p><p class="w-pill is-low">3 holdings</p></>}
+                  {c.id === 'exit' && <><p class="w-label">DAYS TO EXIT</p><p class="w-pill">Slow</p><p class="w-num"><span data-num="6.2">6.2</span><small>days</small></p><span class="w-cells">{Array.from({ length: 10 }, (_, i) => <i class:list={{ 'is-on': i < 3, 'is-half': i > 2 && i < 6 }}></i>)}</span><p class="w-note">Threshold 3 days</p></>}
+                  {c.id === 'report' && <><p class="w-brand"><Image src={mark} alt="" width={56} height={56} />Kestrel</p><p class="w-title">Q4 risk summary</p><span class="w-rows"><i></i><i></i><i></i></span><p class="w-pill is-low">Ready · PDF</p></>}
+                </div>
+              </div>
+              <div class="sv-card-text"><h3 class="sv-h4">{c.title}</h3><p class="body-s sv-body">{c.body}</p><p class="sv-signal">{c.signal}</p></div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

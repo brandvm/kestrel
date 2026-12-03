@@ -1,0 +1,7 @@
+---
+/** Round score badge on a cover (Figma "Badge · Crowding"). */
+import { Image } from 'astro:assets';
+import ring from '@/assets/resources/ring.svg';
+const { value, label } = Astro.props as { value: number; label: string };
+---
+<div class="rs-badge" role="img" aria-label={`${label} score ${value}`}><Image src={ring} alt="" /><b data-score={value}>{value}</b><span>{label}</span></div>

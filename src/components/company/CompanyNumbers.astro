@@ -1,0 +1,26 @@
+---
+/** Company · 05 Numbers — Figma 132:2934. Figures count up once, like the home cards. */
+import { Image } from 'astro:assets';
+import stat from '@/assets/company/stat.png';
+const stats = [
+  { n: 1284, after: '', title: 'Signals Scanned', body: 'Per portfolio, every day, across prices, filings, news and flows.' },
+  { n: 24, after: '/7', title: 'Always On', body: 'Monitoring across markets, including the hours you’re asleep.' },
+  { n: 2, after: ' min', title: 'Signal To Alert', body: 'From the first movement in the data to a note in your inbox.' },
+];
+---
+<section class="section cp cp-numbers" aria-labelledby="cp-numbers-title">
+  <header class="cp-head" data-reveal-group>
+    <p class="label-text text-accent cp-eyebrow" data-reveal>How we work</p>
+    <h2 class="cp-h2" id="cp-numbers-title" data-reveal="lines">Quiet numbers, <br />kept honest.</h2>
+    <p class="body-s cp-body" data-reveal>We measure ourselves the way we ask you to measure risk: specific, and on the record.</p>
+  </header>
+  <ul class="cp-stats" data-reveal-group data-stats>
+    {stats.map((s, i) => (
+      <li class:list={['cp-stat', { 'is-photo': !i }]} data-reveal>
+        {!i && <Image class="cp-fill" src={stat} alt="" widths={[500]} sizes="30em" quality={80} loading="lazy" />}
+        <p class="cp-stat-n"><span data-count={s.n}>{s.n.toLocaleString('en-US')}</span>{s.after}</p>
+        <div class="cp-stat-text"><h3 class="cp-h4">{s.title}</h3><p class="body-s cp-body">{s.body}</p></div>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,54 @@
+---
+/** Solutions · audience slider — Figma 105:6040, 105:6810, 105:7349, 105:8264 (window 1420 × 900).
+ *  Requested: pinned, the slides change on scroll and the tabs show the scroll progress; each slide changes with a subtle zoom and fade, and carries the home page's animated illustration
+ *  (scripts/modules/audience-visuals.ts). Slider: scripts/solutions/solutions.ts. Text/tag positions are Figma px. */
+import { Image } from 'astro:assets';
+import hedge from '@/assets/solutions/slide-hedge.png';
+import asset from '@/assets/solutions/slide-asset.png';
+import family from '@/assets/solutions/slide-family.png';
+import banks from '@/assets/solutions/slide-banks.png';
+import elHedge from '@/assets/audience/el-hedge.svg?raw';
+import elAsset from '@/assets/audience/el-asset.svg?raw';
+import elFamily from '@/assets/audience/el-family.svg?raw';
+import elBanks from '@/assets/audience/el-banks.svg?raw';
+// el: top-left of the 798px illustration. tags: anchor point inside it, chip on its right or left;
+// m: side on phones. flip: mirrored photo / illustration.
+const slides = [
+  { kind: 'hedge', img: hedge, svg: elHedge, copy: 206, el: [643, 257], title: 'Hedge funds.', eyebrow: 'Catch crowded trades early.', body: 'Volatility and concentration alerts fire before positions hit their limits, so you can trim on your terms.',
+    tags: [{ t: 'Crowded trades', x: 565, y: 287, s: 'r', m: 'l' }, { t: 'Concentration limits', x: 730, y: 165, s: 'l', m: 'l' }, { t: 'Volatility alerts', x: 341, y: 460, s: 'l', m: 'l' }] },
+  { kind: 'asset', img: asset, svg: elAsset, flipImg: true, copy: 944, el: [-50, 257], title: 'Asset managers.', eyebrow: 'Watch every fund at once.', body: 'Sector roll-ups show where pressure is building across mandates, with the holdings driving it.',
+    tags: [{ t: 'Fund-wide view', x: 469, y: 238, s: 'r', m: 'l' }, { t: 'Mandate pressure', x: 560, y: 381, s: 'r', m: 'l' }, { t: 'Sector roll-ups', x: 380, y: 420, s: 'r', m: 'd' }] },
+  { kind: 'family', img: family, svg: elFamily, copy: 206, el: [603, 163], title: 'Family offices.', eyebrow: 'Explain risk in plain words.', body: 'Every score comes with a reason you can read out in a review meeting, no quant team needed.',
+    tags: [{ t: 'Plain-language scores', x: 399, y: 157, s: 'r', m: 'r' }, { t: 'Review-ready notes', x: 614, y: 417, s: 'r', m: 'l' }, { t: 'No quant team needed', x: 188, y: 438, s: 'l', m: 'd' }] },
+  { kind: 'banks', img: banks, svg: elBanks, flipImg: true, flipEl: true, copy: 944, el: [6, 102], title: 'Banks.', eyebrow: 'Prove the process.', body: 'Every signal, score and alert is logged, so you can show what you knew and when you knew it.',
+    tags: [{ t: 'Signal history', x: 563, y: 225, s: 'r', m: 'l' }, { t: 'Logged alerts', x: 436, y: 391, s: 'r', m: 'r' }, { t: 'Full audit trail', x: 318, y: 539, s: 'r', m: 'r' }] },
+];
+const pct = (n: number) => `${(n / 798) * 100}%`;
+const live = (svg: string, kind: string) => svg
+  .replace(/id="([^"]+)"/g, `id="${kind}-$1"`).replace(/url\(#([^)]+)\)/g, `url(#${kind}-$1)`)
+  .replace(/ width="798" height="798"/, ' width="100%" height="100%"').replace(/ style="display: block;"/, '');
+---
+<section class="section sv sv-slider-s" aria-label="Who Kestrel is for" data-slider>
+  <div class="sv-sticky"><div class="sv-slider">
+    {slides.map((s, i) => (
+      <article class="sv-slide" id={`slide-${s.kind}`} aria-label={`${i + 1} of ${slides.length}`} aria-hidden={i ? 'true' : 'false'} data-slide data-audience-host data-active="false">
+        <div class="sv-zoom" data-zoom>
+          <Image class:list={['sv-photo', `is-${s.kind}`, { 'is-flip': s.flipImg }]} src={s.img} alt="" widths={[1000, 1672]} sizes="(min-width: 900px) 102em, 180vw" quality={90} loading="eager" draggable="false" />
+          <span class="sv-slide-haze"></span>
+          <div class="sv-el" style={`--ex:${s.el[0]};--ey:${s.el[1]}`} aria-hidden="true">
+            <div class:list={['sv-el-svg', { 'is-flip': s.flipEl }]} data-audience={s.kind} set:html={live(s.svg, s.kind)} />
+            {s.tags.map((t) => <span class:list={['sv-tag', `is-${t.s}`, `is-m${t.m}`]} style={`left:${pct(t.x)};top:${pct(t.y)}`} data-tag><i></i><b>{t.t}</b></span>)}
+          </div>
+        </div>
+        <div class="sv-slide-copy" style={`--cx:${s.copy}`}>
+          <p class="label-text text-accent sv-eyebrow" data-slide-text>{s.eyebrow}</p>
+          <h2 class="sv-h3" data-slide-text>{s.title}</h2>
+          <p class="body-s sv-body" data-slide-text>{s.body}</p>
+        </div>
+      </article>
+    ))}
+    <div class="sv-dots" role="group" aria-label="Choose a team">
+      {slides.map((s, i) => <button type="button" class="sv-dot" aria-current={i ? 'false' : 'true'} data-dot><span>{s.title.replace('.', '')}</span><i data-dot-bar></i></button>)}
+    </div>
+  </div></div>
+</section>

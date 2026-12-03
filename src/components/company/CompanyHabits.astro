@@ -1,0 +1,20 @@
+---
+/** Company · 04 How we work — Figma 132:2918. Inset window like the site's other skies, with the ASCII clouds. */
+import { Image } from 'astro:assets';
+import field from '@/assets/company/field.png';
+const habits = [['Watch quietly', 'Attention without alarm'], ['Say it plainly', 'A reason with every score'], ['Stay steady', 'Calm when markets aren’t']];
+---
+<section class="section cp cp-habits" aria-labelledby="cp-habits-title" data-parallax-root>
+  <div class="cp-window">
+    <div class="cp-field" aria-hidden="true" data-parallax-enter="-2"><Image src={field} alt="" widths={[1000, 1672]} sizes="100vw" quality={90} loading="lazy" /></div>
+    <span class="cp-haze is-bottom"></span>
+    <span class="cp-field-veil"></span>
+    <canvas class="cp-clouds" data-ascii-clouds aria-hidden="true"></canvas>
+    <header class="cp-head" data-reveal-group>
+      <p class="label-text text-accent cp-eyebrow" data-reveal>How we work</p>
+      <h2 class="cp-h2" id="cp-habits-title" data-reveal="lines">Three habits behind every alert.</h2>
+      <p class="body-s cp-body" data-reveal>No noise, no theatre. A steady way of turning signals into calm decisions.</p>
+    </header>
+    <ul class="cp-habit-list" data-reveal-group>{habits.map(([t, b]) => <li data-reveal><h3 class="cp-h3">{t}</h3><p class="body-s cp-body">{b}</p></li>)}</ul>
+  </div>
+</section>

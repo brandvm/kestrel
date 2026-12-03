@@ -1,0 +1,18 @@
+---
+/** Solutions · Field notes — Figma 128:2918. Real articles from src/content/resources; the filter swaps the three shown. */
+import { getCollection } from 'astro:content';
+import ResourceFeature from '@/components/resources/ResourceFeature.astro';
+const all = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
+const filters = ['All', 'Hedge funds', 'Asset managers', 'Family offices', 'Banks'];
+const pick = (f: string) => f === 'All' ? all.filter((e) => e.data.featured).slice(0, 3)
+  : [...all.filter((e) => e.data.audience === f), ...all.filter((e) => e.data.audience === 'All teams')].slice(0, 3);
+---
+<section class="section rs sv sv-notes" aria-labelledby="sv-notes-title" data-notes>
+  <div class="rs-inner">
+    <header class="sv-notes-head" data-reveal-group>
+      <div><p class="label-text text-accent sv-eyebrow" data-reveal>Field notes</p><h2 class="sv-h2" id="sv-notes-title" data-reveal="lines">Reading for people who <br />answer for the risk.</h2></div>
+      <div class="rs-filters" role="group" aria-label="Filter by audience" data-reveal>{filters.map((f, i) => <button type="button" class="rs-filter" aria-pressed={i ? 'false' : 'true'} data-note-filter>{f}</button>)}</div>
+    </header>
+    {filters.map((f, i) => <div class="sv-notes-panel" hidden={i > 0} data-note-panel><ResourceFeature entries={pick(f)} /></div>)}
+  </div>
+</section>

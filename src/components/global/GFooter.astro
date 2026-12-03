@@ -8,7 +8,7 @@ import { Image } from 'astro:assets';
 import landscape from '@/assets/images/landscape.webp';
 // The footer is on every page: icons and home-section links (#solutions …) must start from the site base.
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const link = (href: string) => (/^#./.test(href) ? `${base}${href}` : href);
+const link = (href: string) => (/^(#.|[a-z]+$)/.test(href) ? `${base}${href}` : href);
 const year = new Date().getFullYear();
 /** embedded: only the footer content, no card or sky — used inside the home #demo window,
  *  which turns into the footer on scroll (scripts/modules/demo-story.ts). */

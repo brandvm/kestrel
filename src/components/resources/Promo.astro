@@ -1,0 +1,34 @@
+---
+/** Book a demo card — Figma 137:2919 / 138:3081. The live dashboard mock stands between two layers of hills. */
+import { Image } from 'astro:assets';
+import Dashboard from '@/components/dashboard/Dashboard.astro';
+import Button from '@/components/ui/Button.astro';
+import front from '@/assets/resources/hills-front.png';
+import back from '@/assets/resources/hills-back.png';
+import greenHills from '@/assets/solutions/cta-hills.png';
+import hand from '@/assets/solutions/cta-hand.png';
+/** folder: the Solutions page version (Figma 128:2996), a hand holding the risk review instead of the dashboard. */
+interface Props { variant?: 'dashboard' | 'folder' }
+const { variant = 'dashboard' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section class="section rs rs-promo-s" aria-labelledby="rs-promo-title">
+  <div class:list={['rs-promo', `is-${variant}`]} data-parallax-root>
+    {variant === 'folder' ? (<>
+      <div class="rs-hills-front" aria-hidden="true"><Image src={front} alt="" widths={[900, 1672]} sizes="86em" quality={92} loading="lazy" /></div>
+      <Image class="rs-hills-green" src={greenHills} alt="" widths={[1000, 2172]} sizes="86em" quality={92} loading="lazy" />
+      <span class="rs-promo-haze"></span>
+      <div class="rs-hand" data-parallax-enter="2"><Image src={hand} alt="A hand holding a frosted Kestrel folder: Risk Review, Q4 2026" widths={[800, 1564]} sizes="(min-width: 900px) 59em, 100vw" quality={92} loading="lazy" /></div>
+    </>) : (<>
+    <Image class="rs-hills-back" src={back} alt="" widths={[700, 1024]} sizes="86em" quality={92} loading="lazy" />
+    <div class="rs-dash" aria-hidden="true" data-parallax-enter="2"><Dashboard /></div>
+    <div class="rs-hills-front" aria-hidden="true"><Image src={front} alt="" widths={[900, 1672]} sizes="86em" quality={92} loading="lazy" /></div>
+    </>)}
+    <div class="rs-promo-copy" data-reveal-group>
+      <p class="label-text rs-eyebrow" data-reveal>Book a Demo</p>
+      <h2 class="rs-promo-title" id="rs-promo-title" data-reveal="lines">See Kestrel on your own portfolio.</h2>
+      <p class="body-s" data-reveal>Bring your holdings. We'll show you where the risk is in 30 minutes.</p>
+      <div data-reveal><Button href={`${base}contact`}>Get my risk check</Button></div>
+    </div>
+  </div>
+</section>

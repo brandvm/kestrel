@@ -1,0 +1,54 @@
+---
+/** Resource article — Figma 138:3081. Body is the Markdown file; the side card and badge come from its front matter. */
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ResourceCard from '@/components/resources/ResourceCard.astro';
+import Badge from '@/components/resources/Badge.astro';
+import Promo from '@/components/resources/Promo.astro';
+import '@/styles/resources.css';
+export async function getStaticPaths() {
+  const all = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry) => {
+    // Three others, starting with articles not featured on the library page (as in Figma).
+    const others = all.filter((e) => e.id !== entry.id);
+    return { params: { slug: entry.id }, props: { entry, more: [...others.filter((e) => !e.data.featured), ...others.filter((e) => e.data.featured)].slice(0, 3) } };
+  });
+}
+const { entry, more } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const date = d.date?.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<BaseLayout title={`${d.title.replace(/\.$/, '')} · Kestrel`} description={d.summary} namespace="resources">
+  <article class="section rs rs-article">
+    <div class="rs-inner">
+      <header class="rs-art-head" data-reveal-group>
+        <a class="rs-back" href={`${base}resources`} data-reveal>←&nbsp; All resources</a>
+        <div class="rs-meta" data-reveal><span class="rs-tag">{d.audience}</span><span>{d.minutes} min read{date && <>&nbsp; · &nbsp;{date}</>}</span></div>
+        <div class="rs-art-titles"><h1 class="rs-h1 is-article" data-reveal="lines">{d.title}</h1><p class="rs-lede" data-reveal>{d.intro ?? d.summary}</p></div>
+      </header>
+      <div class="rs-cover" data-reveal><Image class="rs-fill" src={d.cover} alt="" widths={[900, 1600, 2000]} sizes="(min-width: 900px) 86em, 92vw" quality={92} loading="eager" style={`object-position:${d.coverPosition}`} data-settle />{d.badge && <Badge {...d.badge} />}</div>
+      <div class="rs-columns">
+        <aside class="rs-facts" aria-label="Key facts" data-reveal>
+          <p class="rs-facts-label">Key facts</p>
+          <dl>{d.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          {d.stats.length > 0 && <div class="rs-facts-stats">{d.stats.map((s) => <p><b>{s.value}</b><span>{s.label}</span></p>)}</div>}
+        </aside>
+        <div class="rs-prose" data-prose><Content /></div>
+      </div>
+    </div>
+  </article>
+  <section class="section rs rs-more" aria-labelledby="rs-more-title">
+    <div class="rs-inner">
+      <div class="rs-more-head"><h2 class="rs-h2" id="rs-more-title" data-reveal="lines">More resources</h2><a class="rs-see" href={`${base}resources`}>See all&nbsp; →</a></div>
+      <ul class="rs-grid">{more.map((e) => <ResourceCard entry={e} data-item />)}</ul>
+    </div>
+  </section>
+  <Promo />
+</BaseLayout>
+<script>
+  import { initResources } from '@/scripts/resources/resources';
+  initResources();
+</script>

@@ -1,8 +1,24 @@
 ---
-/** Solutions page — hero (Figma 105:8684). Further sections to follow. */
+/** Solutions page — Figma 124:9542: hero, audience slider, what teams catch, field notes, demo card. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SolutionsHero from '@/components/solutions/SolutionsHero.astro';
+import SolutionsSlider from '@/components/solutions/SolutionsSlider.astro';
+import SolutionsCatch from '@/components/solutions/SolutionsCatch.astro';
+import SolutionsNotes from '@/components/solutions/SolutionsNotes.astro';
+import Promo from '@/components/resources/Promo.astro';
+import '@/styles/resources.css';
+import '@/styles/solutions.css';
 ---
 <BaseLayout title="Solutions · Kestrel" namespace="solutions">
   <SolutionsHero />
+  <SolutionsSlider />
+  <SolutionsCatch />
+  <SolutionsNotes />
+  <Promo variant="folder" />
 </BaseLayout>
+<script>
+  import { initSolutions } from '@/scripts/solutions/solutions';
+  import { initResources } from '@/scripts/resources/resources';
+  initSolutions();
+  initResources();
+</script>

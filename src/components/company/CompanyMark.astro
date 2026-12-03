@@ -1,0 +1,27 @@
+---
+/** Company · 03 Our mark — Figma 131:3047. */
+import { Image } from 'astro:assets';
+import feather from '@/assets/company/feather.png';
+import fold from '@/assets/company/fold.png';
+import blossom from '@/assets/company/blossom.png';
+const cards = [
+  { img: feather, haze: 'bottom', title: 'Hold still, look closely.', body: 'Like a kestrel in the wind, we stay steady and move only when it matters.' },
+  { img: fold, haze: 'bottom', title: 'One sheet, no cuts.', body: 'Each fold turns a thousand signals into one clear score.' },
+  { img: blossom, haze: 'top', title: 'Steady first. Then growth.', body: 'Stone to endure, moss for calm, flowers for what comes next.' },
+];
+---
+<section class="section cp cp-mark" id="our-mark" aria-labelledby="cp-mark-title">
+  <header class="cp-head" data-reveal-group>
+    <p class="label-text text-accent cp-eyebrow" data-reveal>Our mark</p>
+    <h2 class="cp-h2" id="cp-mark-title" data-reveal="lines">Folded from one sheet, <br />made to outlast the noise.</h2>
+    <p class="body-s cp-body is-narrow" data-reveal>Every part of the kestrel on our mark is there for a reason. Together they describe how we want to work for you.</p>
+  </header>
+  <ul class="cp-cards" data-cards>
+    {cards.map((c) => (
+      <li class="cp-card" data-card>
+        <div class="cp-card-photo"><Image class="cp-fill" src={c.img} alt="" widths={[500, 800, 1120]} sizes="(min-width: 900px) 28em, 90vw" quality={90} loading="lazy" data-card-photo /><span class:list={['cp-haze', `is-${c.haze}`]}></span></div>
+        <div class="cp-card-text" data-card-text><h3 class="cp-h3">{c.title}</h3><p class="body-s cp-body">{c.body}</p></div>
+      </li>
+    ))}
+  </ul>
+</section>

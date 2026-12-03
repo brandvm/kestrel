@@ -1,0 +1,23 @@
+---
+/** Company page — Figma 124:10023. Ends on the site's shared demo scene, which turns into the footer (as on home). */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CompanyHero from '@/components/company/CompanyHero.astro';
+import CompanyMark from '@/components/company/CompanyMark.astro';
+import CompanyHabits from '@/components/company/CompanyHabits.astro';
+import CompanyNumbers from '@/components/company/CompanyNumbers.astro';
+import CompanyValues from '@/components/company/CompanyValues.astro';
+import HomeDemo from '@/components/sections/HomeDemo.astro';
+import '@/styles/company.css';
+---
+<BaseLayout title="Company · Kestrel" namespace="company" footer={false}>
+  <CompanyHero />
+  <CompanyMark />
+  <CompanyHabits />
+  <CompanyNumbers />
+  <CompanyValues />
+  <HomeDemo />
+</BaseLayout>
+<script>
+  import { initCompany } from '@/scripts/company/company';
+  initCompany();
+</script>

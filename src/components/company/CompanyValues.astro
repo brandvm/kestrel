@@ -1,0 +1,59 @@
+---
+/** Company · What we stand for (Figma 140:10707) + From signal to decision (140:10767). */
+import { Image } from 'astro:assets';
+import valley from '@/assets/company/valley.png';
+import texture from '@/assets/company/texture-pink.png';
+import cursor from '@/assets/company/cursor.svg';
+import green from '@/assets/company/dot-green.svg';
+import amber from '@/assets/company/dot2.svg';
+import eye from '@/assets/company/box-eye.svg';
+import horizon from '@/assets/company/box-horizon.svg';
+import hand from '@/assets/company/box-hand.svg';
+import iEye from '@/assets/company/i-eye.svg';
+import iWave from '@/assets/company/i-wave.svg';
+import iLayers from '@/assets/company/i-layers.svg';
+import iGauge from '@/assets/company/i-gauge.svg';
+import iChat from '@/assets/company/i-chat.svg';
+import iFile from '@/assets/company/i-file.svg';
+import mark from '@/assets/company/mark.svg';
+const values = [
+  { icon: eye, t: 'Mission', b: 'Help every team see risk early enough to act calmly.' },
+  { icon: horizon, t: 'Vision', b: 'No portfolio surprised by what was already visible.' },
+  { icon: hand, t: 'Promise', b: 'Patient eyes on every holding, so what you’ve built has room to grow.' },
+];
+const chips = [{ x: 316, y: 228, dot: green, t: 'No new alerts in 6 days' }, { x: 114, y: 340, dot: amber, t: 'Last check · 2 min ago' }, { x: 266, y: 488, dot: green, t: 'Watching 48 holdings' }];
+const steps = [[iGauge, 'Patterns become one clear score'], [iChat, 'Every score comes with a reason'], [iFile, 'Decisions stay on the record'], [iEye, 'The watch goes on'], [iWave, 'Signals arrive from every corner'], [iLayers, 'Signals become patterns']] as const;
+---
+<section class="section cp cp-split is-stand" aria-labelledby="cp-stand-title">
+  <div class="cp-split-copy">
+    <div class="cp-caption" data-reveal-group>
+      <p class="label-text cp-eyebrow-s" data-reveal>What we stand for</p>
+      <h2 class="cp-h2" id="cp-stand-title" data-reveal="lines">See early. Say it plainly. Stay steady.</h2>
+      <p class="body-s cp-body" data-reveal>We build the early warning, not the trade. The decisions stay with the people who answer for them.</p>
+    </div>
+    <ul class="cp-values" data-reveal-group>
+      {values.map((v) => <li class="cp-value" data-reveal><div class="cp-value-head"><span class="cp-icon"><Image src={v.icon} alt="" /></span><h3 class="cp-h4">{v.t}</h3></div><p class="body-s cp-body">{v.b}</p></li>)}
+    </ul>
+  </div>
+  <div class="cp-tall" data-chips aria-hidden="true" data-reveal>
+    <Image class="cp-fill" src={valley} alt="" widths={[900, 1448]} sizes="60em" quality={90} loading="lazy" />
+    <span class="cp-haze is-bottom is-deep"></span>
+    {chips.map((c) => <div class="cp-chip" style={`--x:${c.x};--y:${c.y}`} data-chip><Image class="cp-cursor" src={cursor} alt="" /><span><Image src={c.dot} alt="" />{c.t}</span></div>)}
+  </div>
+</section>
+
+<section class="section cp cp-split is-steps" aria-labelledby="cp-steps-title">
+  <div class="cp-tall" data-steps data-reveal>
+    <Image class="cp-fill" src={texture} alt="" widths={[700, 1199]} sizes="41em" quality={88} loading="lazy" />
+    <ul class="cp-steps">{steps.map(([icon, t], i) => <li class:list={['cp-step', { 'is-active': !i }]} style={`--o:${i > 3 ? i - 6 : i}`} data-step><span class="cp-step-in"><span class="cp-icon"><Image src={icon} alt="" /></span>{t}</span></li>)}</ul>
+    <span class="cp-haze is-bottom is-steps"></span><span class="cp-haze is-top is-steps"></span>
+  </div>
+  <div class="cp-split-copy">
+    <div class="cp-caption" data-reveal-group>
+      <p class="label-text cp-eyebrow-s" data-reveal>From signal to decision</p>
+      <h2 class="cp-h2" id="cp-steps-title" data-reveal="lines">Turning signals into <br />calm decisions.</h2>
+      <p class="body-s cp-body" data-reveal>From the first flicker in the data to the note you read out in a review meeting, every step stays readable.</p>
+    </div>
+    <figure class="cp-quote" data-reveal><blockquote class="cp-h3">“We build the early warning, not the trade. The decisions stay yours.”</blockquote><figcaption class="body-s cp-body"><Image src={mark} alt="" />The Kestrel team</figcaption></figure>
+  </div>
+</section>
