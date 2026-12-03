@@ -6,8 +6,8 @@ export const site = {
   nav: [
     { label: 'Platform', href: 'platform', expandable: true, menu: 'platform' },
     { label: 'Solutions', href: 'solutions', expandable: true, menu: 'solutions' },
-    { label: 'Resources', href: 'resources', expandable: false },
-    { label: 'Company', href: 'company', expandable: false },
+    { label: 'Resources', href: 'resources', expandable: false, sheetOnly: true },   // phone menu only; on desktop it is inside Company
+    { label: 'Company', href: 'company', expandable: true, menu: 'company' },
   ],
   cta: { label: 'Book a Demo', href: 'contact' },
 } as const;

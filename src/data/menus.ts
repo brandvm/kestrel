@@ -1,4 +1,4 @@
-/** Nav mega menus — Figma 63:8281 (Platform) and 63:8364 (Solutions). Hrefs are relative to the site base. */
+/** Nav mega menus — Figma 63:8281 (Platform) 63:8364 (Solutions) and 142:3242 (Company). Hrefs are relative to the site base. */
 export const menus = {
   platform: {
     eyebrow: 'PLATFORM',
@@ -36,5 +36,14 @@ export const menus = {
       ],
     },
     overview: { title: 'Solutions overview', body: 'Built for every investment team', href: 'solutions' },
+  },
+  company: {
+    eyebrow: 'COMPANY',
+    links: [
+      { title: 'About Kestrel', body: 'Our mark, mission and how we work', href: 'company' },
+      { title: 'Contact', body: 'Talk to the team or book a demo', href: 'contact' },
+    ],
+    more: { eyebrow: 'RESOURCES', links: [{ title: 'Resource library', body: 'Field guides for every team', href: 'resources' }] },
+    article: 'one-view-across-five-custodians',   // shown on the right; a file name in src/content/resources
   },
 } as const;

@@ -1,8 +1,9 @@
 ---
 /** G | Nav W › nav G | Nav (wf-template conventions.md §1).
- *  Platform and Solutions open mega menus (Figma 63:8281, 63:8364) on hover or click; Escape / outside click closes.
+ *  Platform, Solutions and Company open mega menus (Figma 63:8281, 63:8364, 142:3242) on hover or click; Escape / outside click closes.
  *  Behaviour: scripts/modules/nav-menus.ts. Hrefs in src/data are relative to the site base. */
 import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
 import { site } from '@/data/site';
 import { menus } from '@/data/menus';
 import Button from '@/components/ui/Button.astro';
@@ -24,13 +25,14 @@ const url = (href: string) => `${BASE}${href}`;
 const icons: Record<string, string> = { gauge, bell, check, users, briefcase, signal };
 const images = { platform: platformImg, solutions: solutionsImg };
 // Strip Figma ids so the inlined icons never collide.
+const article = (await getEntry('resources', menus.company.article))!;
 const clean = (svg: string) => svg.replace(/ id="[^"]*"/g, '');
 ---
 <div class="g-nav-w" data-component="G | Nav W" data-nav>
   <nav class="g-nav nav" aria-label="Main">
     <a href={BASE} class="nav-logo" aria-label={`${site.name} home`}><LogoMark /></a>
     <div class="nav-menu" id="nav-menu">
-      {site.nav.map((item) => 'menu' in item ? (
+      {site.nav.filter((item) => !('sheetOnly' in item)).map((item) => 'menu' in item ? (
         <button type="button" class="nav-link" data-menu-trigger={item.menu} aria-expanded="false" aria-controls={`menu-${item.menu}`}>
           {item.label}<Plus class="nav-link-icon" aria-hidden="true" />
         </button>
@@ -61,8 +63,19 @@ const clean = (svg: string) => svg.replace(/ id="[^"]*"/g, '');
             <span class="mega-link-body">{l.body}</span>
           </a>
         ))}
+        {'more' in m && <>
+          <p class="mega-eyebrow is-more">{m.more.eyebrow}</p>
+          {m.more.links.map((l) => <a class="mega-link" href={url(l.href)}><span class="mega-link-title">{l.title}</span><span class="mega-link-body">{l.body}</span></a>)}
+        </>}
       </div>
       <div class="mega-visual-panel">
+        {'article' in m ? (
+        <a class="mega-visual" href={url(`resources/${article.id}`)}>
+          <div class="mega-image is-article"><Image src={article.data.cover} alt="" widths={[700, 1254]} sizes="40em" quality={90} loading="lazy" style={`object-position:${article.data.coverPosition}`} /></div>
+          <div class="mega-meta"><span>{article.data.audience}</span>{article.data.minutes} min read</div>
+          <div class="mega-overview is-article"><span class="mega-link-title">{article.data.title}</span><span class="mega-arrow" set:html={clean(arrow)} /></div>
+        </a>
+        ) : (
         <a class="mega-visual" href={url(m.overview.href)}>
           <div class:list={['mega-image', `is-${key}`]}>
             <Image src={images[key as keyof typeof images]} alt="" widths={[700, 1254]} sizes="40em" quality={90} loading="lazy" />
@@ -81,6 +94,7 @@ const clean = (svg: string) => svg.replace(/ id="[^"]*"/g, '');
             <span class="mega-arrow" set:html={clean(arrow)} />
           </div>
         </a>
+        )}
       </div>
     </div>
   ))}
@@ -129,6 +143,7 @@ const clean = (svg: string) => svg.replace(/ id="[^"]*"/g, '');
   .mega.is-open { opacity: 1; transform: none; }
   .mega-links { flex: 1; display: flex; flex-direction: column; gap: 1.875em; padding: 3.25em 3.5em; font-family: 'Inter Variable', system-ui, sans-serif; }
   .mega-eyebrow { margin: 0; font-size: 0.75em; font-weight: 500; letter-spacing: 0.08em; color: var(--_colors---status--risk-high); }
+  .mega-eyebrow.is-more { margin-top: 2.8333em; }   /* Figma: an 18px gap row between the two groups */
   .mega-link { display: flex; flex-direction: column; gap: 0.375em; color: var(--_colors---brand--ink); }
   .mega-link-title { display: inline-flex; align-items: center; gap: 0.75em; font-size: 1.5em; letter-spacing: -0.02em; line-height: 1.2; transition: opacity var(--_motion---duration-fast) var(--_motion---ease-out); }
   .mega-link-body { font-size: 1em; letter-spacing: -0.01em; color: #8e6e6e; }
@@ -141,6 +156,11 @@ const clean = (svg: string) => svg.replace(/ id="[^"]*"/g, '');
   .mega-image :global(img) { position: absolute; width: 100%; height: 100%; object-fit: cover; transition: scale var(--_motion---duration) var(--_motion---ease-out); }
   .mega-image.is-platform :global(img) { scale: -1 1; }   /* Figma mirrors the bird */
   .mega-image.is-solutions :global(img) { left: -9.17%; top: -22.07%; width: 118.22%; height: 164.73%; }
+  /* Company: an article — photo, tag + reading time, title + arrow (measured from the panel's bottom). */
+  .mega-image.is-article { height: 72.75%; }
+  .mega-meta { position: absolute; display: flex; align-items: center; gap: 0.8333em; font-family: 'Inter Variable', system-ui, sans-serif; font-size: 0.75em; left: 2em; bottom: 8.1667em; color: #8e6e6e; }
+  .mega-meta span { padding: 0.5833em 1em; border: 1px solid #45272414; border-radius: 99em; line-height: 1.2; color: var(--_colors---brand--ink); }
+  .mega-overview.is-article { bottom: 2.5em; }
   .mega-card {
     position: absolute; right: 1em; top: 45%; width: 20.625em; padding: 1.125em 1.25em 0.625em; border-radius: 0.75em;
     background-color: #fff; box-shadow: 0 1.25em 3em #4527241a; font-family: 'Inter Variable', system-ui, sans-serif;
