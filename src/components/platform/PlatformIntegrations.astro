@@ -7,17 +7,21 @@ import sky from '@/assets/platform-integrations/integrations-sky.png';
 import haze from '@/assets/images/haze.png';
 import hazeBottom from '@/assets/platform-integrations/haze-bottom.png';
 import IntegrationTiles from './sections2/IntegrationTiles.astro';
+/** hero: first section of the Integrations page (its title is the page's h1, its photo loads at once). */
+interface Props { hero?: boolean }
+const { hero = false } = Astro.props;
+const Title = hero ? 'h1' : 'h2';
 ---
 <section class="section pf-int" aria-labelledby="pf-int-title">
   <div class="pf-int-window">
     <div class="pf-int-bg" aria-hidden="true">
-      <Image class="pf-int-sky" src={sky} alt="" widths={[960, 1440, 1672]} sizes="100vw" quality={90} loading="lazy" />
+      <Image class="pf-int-sky" src={sky} alt="" widths={[960, 1440, 1672]} sizes="100vw" quality={90} loading={hero ? 'eager' : 'lazy'} />
       <canvas class="pf-int-clouds" data-ascii-clouds></canvas>
     </div>
 
     <header class="pf-int-copy" data-reveal-group>
       <p class="label-text text-accent pf-int-eyebrow" data-reveal>Integrations</p>
-      <h2 class="pf-int-title" id="pf-int-title" data-reveal="lines">Works with the tools you already use.</h2>
+      <Title class="pf-int-title" id="pf-int-title" data-reveal="lines">Works with the tools you already use.</Title>
       <p class="body-s pf-int-body" data-reveal>Connect brokers and custodians in minutes, or upload holdings as a CSV. Send alerts where your team already works.</p>
     </header>
 
