@@ -5,7 +5,7 @@ import ContactForm from '@/components/contact/ContactForm.astro';
 import ContactAside from '@/components/contact/ContactAside.astro';
 import { site } from '@/data/site';
 ---
-<BaseLayout title={`Book a demo — ${site.name}`} namespace="contact" nav={false} footer={false}>
+<BaseLayout title={`Book a demo — ${site.name}`} description="Book a 20-minute demo. We'll show your portfolio's risk score and the alerts Kestrel would send today." namespace="contact" nav={false} footer={false}>
   <section class="contact" aria-labelledby="contact-title">
     <div class="contact-window">
       <ContactForm />

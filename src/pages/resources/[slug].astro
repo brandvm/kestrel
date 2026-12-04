@@ -1,6 +1,6 @@
 ---
 /** Resource article — Figma 138:3081. Body is the Markdown file; the side card and badge come from its front matter. */
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ResourceCard from '@/components/resources/ResourceCard.astro';
@@ -18,10 +18,11 @@ export async function getStaticPaths() {
 const { entry, more } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
+const share = (await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const date = d.date?.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
-<BaseLayout title={`${d.title.replace(/\.$/, '')} · Kestrel`} description={d.summary} namespace="resources">
+<BaseLayout title={`${d.title.replace(/\.$/, '')} · Kestrel`} description={d.summary} image={share} namespace="resources">
   <article class="section rs rs-article">
     <div class="rs-inner">
       <header class="rs-art-head" data-reveal-group>
