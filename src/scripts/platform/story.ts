@@ -7,6 +7,7 @@
 // Scroll engine: one ScrollTrigger scrubbed by the (Lenis-smoothed) scroll, snapping directionally to each
 // step's resting frame, so one gesture moves one step. No wheel hijacking.
 // 900px and up only (below that, PlatformStory's stack variant shows the steps simply).
+import { onHashTarget } from '../modules/hash-links';
 import { gsap, ScrollTrigger, reducedMotion } from '../modules/gsap';
 import { lenis } from '../modules/smooth-scroll';
 
@@ -257,6 +258,17 @@ export function initStory() {
     });
   }
   tabs.forEach((t) => t.addEventListener('click', () => jumpTo(2 * +t.dataset.k!)));
+  // Nav links to a feature (platform#risk-score …): its step in the pinned story; stacked steps on phones.
+  const STEP_OF: Record<string, number> = { 'risk-score': 0, 'early-alerts': 2, 'ai-insights': 4 };
+  onHashTarget((id, instant) => {
+    const k = STEP_OF[id];
+    if (k === undefined) return false;
+    if (st) { if (instant) scrollNow(yOf(k)); else if (lenis) lenis.scrollTo(yOf(k), { duration: 1.2, force: true }); else window.scrollTo({ top: yOf(k), behavior: 'smooth' }); return true; }
+    const step = document.querySelectorAll<HTMLElement>('.ps-step')[k];
+    if (!step) return false;
+    if (lenis) lenis.scrollTo(step, { offset: -80, immediate: instant, force: true }); else step.scrollIntoView();
+    return true;
+  });
 
   // ---------- scroll engine (900px and up) ----------
   const mm = gsap.matchMedia();

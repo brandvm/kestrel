@@ -6,6 +6,7 @@
 //   notes   the filter swaps the three articles
 import { gsap, ScrollTrigger, reducedMotion } from '../modules/gsap';
 import { lenis } from '../modules/smooth-scroll';
+import { onHashTarget } from '../modules/hash-links';
 import { DURATION, EASE_IN_OUT, EASE_OUT, SHIFT, STAGGER } from '../modules/motion';
 
 gsap.config({ nullTargetWarn: false });   // some cards and slides have no figures or lines to animate
@@ -66,6 +67,14 @@ function slider(still: boolean) {
     if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else window.scrollTo({ top: y });
   };
   dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+  // Nav links to a team (solutions#family-offices): that slide's stretch of the pin.
+  onHashTarget((id, instant) => {
+    const i = slides.findIndex((s) => s.id === id);
+    if (i < 0) return false;
+    if (instant) { const y = st.start + ((st.end - st.start) * (i + 0.08)) / n; if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y); }
+    else goTo(i);
+    return true;
+  });
   root.querySelector('.sv-dots')!.addEventListener('keydown', (e) => {
     const k = (e as KeyboardEvent).key, i = dots.indexOf(document.activeElement as HTMLElement);
     const to = k === 'ArrowRight' ? i + 1 : k === 'ArrowLeft' ? i - 1 : -1;

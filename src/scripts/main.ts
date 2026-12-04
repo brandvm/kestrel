@@ -14,6 +14,7 @@ import { initAudienceVisuals } from './modules/audience-visuals';
 import { initHowItWorks } from './modules/how-it-works';
 import { initFeaturePills } from './modules/feature-pills';
 import { initPerspectiveHover } from './modules/perspective-hover';
+import { initHashLinks } from './modules/hash-links';
 
 // Each module runs in isolation: one that throws is logged and skipped,
 // and every module after it still initializes.
@@ -44,6 +45,7 @@ function boot() {
   run('demo-story', initDemoStory);
   run('audience-visuals', initAudienceVisuals);
   run('how-it-works', initHowItWorks);
+  run('hash-links', initHashLinks);   // last: section links land once every pin is set up
   // Add project feature initializers here: run('<name>', init<Name>);
 }
 

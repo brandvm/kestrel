@@ -14,13 +14,13 @@ import elBanks from '@/assets/audience/el-banks.svg?raw';
 // el: top-left of the 798px illustration. tags: anchor point inside it, chip on its right or left;
 // m: side on phones. flip: mirrored photo / illustration.
 const slides = [
-  { kind: 'hedge', img: hedge, svg: elHedge, copy: 206, el: [643, 257], title: 'Hedge funds.', eyebrow: 'Catch crowded trades early.', body: 'Volatility and concentration alerts fire before positions hit their limits, so you can trim on your terms.',
+  { id: 'hedge-funds', kind: 'hedge', img: hedge, svg: elHedge, copy: 206, el: [643, 257], title: 'Hedge funds.', eyebrow: 'Catch crowded trades early.', body: 'Volatility and concentration alerts fire before positions hit their limits, so you can trim on your terms.',
     tags: [{ t: 'Crowded trades', x: 565, y: 287, s: 'r', m: 'l' }, { t: 'Concentration limits', x: 730, y: 165, s: 'l', m: 'l' }, { t: 'Volatility alerts', x: 341, y: 460, s: 'l', m: 'l' }] },
-  { kind: 'asset', img: asset, svg: elAsset, flipImg: true, copy: 944, el: [-50, 257], title: 'Asset managers.', eyebrow: 'Watch every fund at once.', body: 'Sector roll-ups show where pressure is building across mandates, with the holdings driving it.',
+  { id: 'asset-managers', kind: 'asset', img: asset, svg: elAsset, flipImg: true, copy: 944, el: [-50, 257], title: 'Asset managers.', eyebrow: 'Watch every fund at once.', body: 'Sector roll-ups show where pressure is building across mandates, with the holdings driving it.',
     tags: [{ t: 'Fund-wide view', x: 469, y: 238, s: 'r', m: 'l' }, { t: 'Mandate pressure', x: 560, y: 381, s: 'r', m: 'l' }, { t: 'Sector roll-ups', x: 380, y: 420, s: 'r', m: 'd' }] },
-  { kind: 'family', img: family, svg: elFamily, copy: 206, el: [603, 163], title: 'Family offices.', eyebrow: 'Explain risk in plain words.', body: 'Every score comes with a reason you can read out in a review meeting, no quant team needed.',
+  { id: 'family-offices', kind: 'family', img: family, svg: elFamily, copy: 206, el: [603, 163], title: 'Family offices.', eyebrow: 'Explain risk in plain words.', body: 'Every score comes with a reason you can read out in a review meeting, no quant team needed.',
     tags: [{ t: 'Plain-language scores', x: 399, y: 157, s: 'r', m: 'r' }, { t: 'Review-ready notes', x: 614, y: 417, s: 'r', m: 'l' }, { t: 'No quant team needed', x: 188, y: 438, s: 'l', m: 'd' }] },
-  { kind: 'banks', img: banks, svg: elBanks, flipImg: true, flipEl: true, copy: 944, el: [6, 102], title: 'Banks.', eyebrow: 'Prove the process.', body: 'Every signal, score and alert is logged, so you can show what you knew and when you knew it.',
+  { id: 'banks', kind: 'banks', img: banks, svg: elBanks, flipImg: true, flipEl: true, copy: 944, el: [6, 102], title: 'Banks.', eyebrow: 'Prove the process.', body: 'Every signal, score and alert is logged, so you can show what you knew and when you knew it.',
     tags: [{ t: 'Signal history', x: 563, y: 225, s: 'r', m: 'l' }, { t: 'Logged alerts', x: 436, y: 391, s: 'r', m: 'r' }, { t: 'Full audit trail', x: 318, y: 539, s: 'r', m: 'r' }] },
 ];
 const pct = (n: number) => `${(n / 798) * 100}%`;
@@ -31,7 +31,7 @@ const live = (svg: string, kind: string) => svg
 <section class="section sv sv-slider-s" aria-label="Who Kestrel is for" data-slider>
   <div class="sv-sticky"><div class="sv-slider">
     {slides.map((s, i) => (
-      <article class="sv-slide" id={`slide-${s.kind}`} aria-label={`${i + 1} of ${slides.length}`} aria-hidden={i ? 'true' : 'false'} data-slide data-audience-host data-active="false">
+      <article class="sv-slide" id={s.id} aria-label={`${i + 1} of ${slides.length}`} aria-hidden={i ? 'true' : 'false'} data-slide data-audience-host data-active="false">
         <div class="sv-zoom" data-zoom>
           <Image class:list={['sv-photo', `is-${s.kind}`, { 'is-flip': s.flipImg }]} src={s.img} alt="" widths={[1000, 1672]} sizes="(min-width: 900px) 102em, 180vw" quality={90} loading="eager" draggable="false" />
           <span class="sv-slide-haze"></span>

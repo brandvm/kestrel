@@ -22,10 +22,10 @@ export const menus = {
   solutions: {
     eyebrow: 'SOLUTIONS',
     links: [
-      { title: 'Hedge funds', body: 'Real-time risk across every strategy', href: '#solutions' },
-      { title: 'Asset managers', body: 'Portfolio-wide oversight for PMs', href: '#solutions' },
-      { title: 'Family offices', body: 'One clear view across all assets', href: '#solutions' },
-      { title: 'Banks', body: 'Exposure monitoring at scale', href: '#solutions' },
+      { title: 'Hedge funds', body: 'Real-time risk across every strategy', href: 'solutions#hedge-funds' },
+      { title: 'Asset managers', body: 'Portfolio-wide oversight for PMs', href: 'solutions#asset-managers' },
+      { title: 'Family offices', body: 'One clear view across all assets', href: 'solutions#family-offices' },
+      { title: 'Banks', body: 'Exposure monitoring at scale', href: 'solutions#banks' },
     ],
     card: {
       title: 'Kestrel in numbers', meta: '2026', top: true,
