@@ -1,0 +1,23 @@
+{
+  "format": 3,
+  "profile": {"type":"new-build","features":["forms","cms"],"packages":{"maintenance":"basic"}},
+  "plans": [
+    {"id":"maintenance","kind":"maintenance","status":"active","started":"2026-12-05","cycle":{"day":5}},
+    {"id":"build","kind":"new-build","status":"active","started":"2026-12-05","goLive":"2026-12-14"}
+  ],
+  "ticks": {},
+  "skips": {},
+  "asks": {},
+  "reviews": {
+    "build/build/Before building": {
+      "2dc650e92036": {"result":"fail","ran":"2026-12-05T22:36:52.871Z","output":"reports/build/2026-12/2dc650e92036-2026-12-05T22-36-52-871Z-fail.md"}
+    }
+  },
+  "custom": {},
+  "todos": [],
+  "components": [],
+  "history": [
+    {"at":"2026-12-05T22:36:02.316Z","text":"Started maintenance"},
+    {"at":"2026-12-05T22:36:16.794Z","text":"Started new-build"}
+  ]
+}
