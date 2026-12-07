@@ -19,7 +19,7 @@ import pfizer from './assets/logo-pfizer.png';
 import microsoft from './assets/logo-microsoft.png';
 import jpmorgan from './assets/logo-jpmorgan.png';
 import apple from './assets/logo-apple.png';
-import { C, lvlC, holdings, Q, A, CHANGES, ic, type Holding } from '@/scripts/platform/hero-data';
+import { C, ink, lvlC, holdings, Q, A, CHANGES, ic, type Holding } from '@/scripts/platform/hero-data';
 
 interface Props { variant?: 'stage' | 'stack' }
 const { variant = 'stage' } = Astro.props;
@@ -33,7 +33,7 @@ const avatar = (h: Holding, cls = '') => {
   const k = h.crop;
   return `<span class="av ${cls}" style="background:${k.bg ?? '#fff'}"><img src="${logos[h.logo]}" alt="" style="left:${k.l}%;top:${k.t}%;width:${k.w}%;height:${k.h}%"></span>`;
 };
-const pill = (l: string, c: string) => `<span class="pill" style="background:${c}1f;color:${c}"><span class="dot" style="background:${c}"></span>${l}</span>`;
+const pill = (l: string, c: string) => `<span class="pill" style="background:${c}1f;color:${ink(c)}"><span class="dot" style="background:${c}"></span>${l}</span>`;
 const SI: Record<string, string> = {
   cal: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
@@ -43,7 +43,7 @@ const SI: Record<string, string> = {
 };
 const si = (k: string, c: string = C.mid, w = 16, sw = 1.6) =>
   `<svg viewBox="0 0 24 24" style="width:${w}px;height:${w}px;flex:none" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SI[k]}</svg>`;
-const mark = `<svg viewBox="0 0 35 33" style="width:18px;height:17px;flex:none" aria-hidden="true"><path d="M13.59 9.4c.56-.41 1.17-.92 1.74-1.35l5.23-3.870c2.92-2.14 2.18-2.05 5.770-2.070-.14.5-1.05 3.380-.87 3.690l.05.06c-.14.11-.26.22-.31.39-.33.98-.62 2.05-.9 3.05l-1.75 6.2c-.27.96-.65 2.4-.98 3.3-3.73 2.83-7.76 5.7-11.55 8.46l-4.69 3.42c-.53.39-2.910 2.25-3.35 2.19-.08-.12-.16-.18-.11-.35.35-1.19.87-2.52 1.29-3.68l3.36-9.2C5.16 16.78 3.61 13.92 2.22 11.07 1.64 9.89.37 7.66 0 6.49c1.68.76 3.41 1.94 5.09 2.79 1.23.85 3.46 2.04 4.84 2.83 1.090-.86 2.53-1.93 3.66-2.71z" fill="#452724"/><path d="M0 6.49c1.68.76 3.41 1.94 5.09 2.79 1.23.85 3.46 2.04 4.84 2.83.92.5 11.2 6.35 11.39 6.58-.02.06-.04.14-.12.15-4.56.29-9.12.62-13.69.91-.3.02-.73.05-.99-.11C5.16 16.78 3.61 13.92 2.22 11.07 1.64 9.89.37 7.66 0 6.49z" fill="#8E6E6E"/><path d="M2.38 3.21c1.02.39 2.43 1.270 3.43 1.8 2.57 1.37 5.22 3.03 7.78 4.39-1.13.78-2.58 1.86-3.67 2.71-1.37-.8-3.61-1.99-4.83-2.83-.05-.28-.43-.91-.56-1.23-.49-1.19-1.87-3.66-2.15-4.84z" fill="#BEB2B0"/><path d="M26.33 2.11l4.52-1.36c.7-.21 2.85-1.01 3.41-.67.02.13.02.15-.06.27-.55.75-7.3 4.67-8.69 5.51l-.05-.06c-.18-.31.73-3.19.87-3.69z" fill="#8E6E6E"/></svg>`;
+const mark = `<svg viewBox="0 0 35 33" style="width:18px;height:17px;flex:none" aria-hidden="true"><path d="M13.59 9.4c.56-.41 1.17-.92 1.74-1.35l5.23-3.870c2.92-2.14 2.18-2.05 5.770-2.070-.14.5-1.05 3.380-.87 3.690l.05.06c-.14.11-.26.22-.31.39-.33.98-.62 2.05-.9 3.05l-1.75 6.2c-.27.96-.65 2.4-.98 3.3-3.73 2.83-7.76 5.7-11.55 8.46l-4.69 3.42c-.53.39-2.910 2.25-3.35 2.19-.08-.12-.16-.18-.11-.35.35-1.19.87-2.52 1.29-3.68l3.36-9.2C5.16 16.78 3.61 13.92 2.22 11.07 1.64 9.89.37 7.66 0 6.49c1.68.76 3.41 1.94 5.09 2.79 1.23.85 3.46 2.04 4.84 2.83 1.090-.86 2.53-1.93 3.66-2.71z" fill="#452724"/><path d="M0 6.49c1.68.76 3.41 1.94 5.09 2.79 1.23.85 3.46 2.04 4.84 2.83.92.5 11.2 6.35 11.39 6.58-.02.06-.04.14-.12.15-4.56.29-9.12.62-13.69.91-.3.02-.73.05-.99-.11C5.16 16.78 3.61 13.92 2.22 11.07 1.64 9.89.37 7.66 0 6.49z" fill="#7c5d5d"/><path d="M2.38 3.21c1.02.39 2.43 1.270 3.43 1.8 2.57 1.37 5.22 3.03 7.78 4.39-1.13.78-2.58 1.86-3.67 2.71-1.37-.8-3.61-1.99-4.83-2.83-.05-.28-.43-.91-.56-1.23-.49-1.19-1.87-3.66-2.15-4.84z" fill="#BEB2B0"/><path d="M26.33 2.11l4.52-1.36c.7-.21 2.85-1.01 3.41-.67.02.13.02.15-.06.27-.55.75-7.3 4.67-8.69 5.51l-.05-.06c-.18-.31.73-3.19.87-3.69z" fill="#7c5d5d"/></svg>`;
 
 const hrow = (h: Holding, sel = false) => `<div class="rowc${sel ? ' sel' : ''}"><div class="sb"><div class="row" style="gap:10px">${avatar(h, 'lg')}<div><div style="font-size:14px;font-weight:500">${h.n}</div><div class="meta" style="font-size:11px">${h.s}</div></div></div><div class="row" style="gap:8px"><span class="dot" style="background:${lvlC[h.l]}"></span><span style="font-size:18px;letter-spacing:-.02em">${h.v}</span></div></div><div class="track"><i style="width:${h.v}%;background:${lvlC[h.l]}"></i></div></div>`;
 const chipsRow = `<div class="chips">${['All', 'High', 'Medium', 'Low'].map((f, i) => `<span class="chip${i === 0 ? ' on' : ''}">${f}</span>`).join('')}</div>`;
@@ -64,7 +64,7 @@ const CARDS: { top: number; h: number; html: string }[] = [
     <div class="toast"><div class="sb">${pill('High risk', C.high)}<span class="meta">now</span></div><div style="font-size:16px;font-weight:500;letter-spacing:-.01em">Tesla volatility above 30-day range</div><div class="meta" style="font-size:13px;line-height:1.5">The position is now 6.2% of your portfolio, close to your 7% limit.</div></div>
     <div class="chartbox"><div class="sb" style="font-size:13px;margin-bottom:6px"><b style="font-weight:500">Volatility · last 30 days</b><span class="meta" style="font-size:11px">Alert threshold</span></div>
      <svg viewBox="0 0 400 120" style="width:100%;height:118px;display:block" aria-hidden="true"><defs><linearGradient id="ps-ag" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${C.high}" stop-opacity=".16"/><stop offset="1" stop-color="${C.high}" stop-opacity="0"/></linearGradient></defs><path class="area" d="M0 96 C28 92 46 100 72 90 S114 88 134 84 S172 90 196 78 S232 70 254 56 S290 36 312 28 S356 18 400 14 L400 120 L0 120Z" fill="url(#ps-ag)"/><path class="drw" d="M0 96 C28 92 46 100 72 90 S114 88 134 84 S172 90 196 78 S232 70 254 56 S290 36 312 28 S356 18 400 14" stroke="${C.high}" stroke-width="2" fill="none" pathLength="100" style="stroke-dasharray:100;stroke-dashoffset:0"/><path d="M0 60H400" stroke="#452724" stroke-opacity=".35" stroke-dasharray="4 4"/><circle class="pulse" cx="250" cy="60" r="11" fill="${C.high}" fill-opacity=".16"/><circle class="mark" cx="250" cy="60" r="5" fill="#fff" stroke="${C.high}" stroke-width="2"/></svg></div>
-    ${[['Oil supply shock exposure in Energy', '1h'], ['Rate sensitivity rising on REITs', '3h']].map(([t, h]) => `<div class="rowc" style="gap:5px"><div class="sb"><span class="row" style="gap:6px;font-size:11px;color:${C.med};font-weight:500"><span class="dot" style="background:${C.med};width:6px;height:6px"></span>Monitoring</span><span class="meta" style="font-size:11px">${h}</span></div><div style="font-size:13px">${t}</div></div>`).join('')}` },
+    ${[['Oil supply shock exposure in Energy', '1h'], ['Rate sensitivity rising on REITs', '3h']].map(([t, h]) => `<div class="rowc" style="gap:5px"><div class="sb"><span class="row" style="gap:6px;font-size:11px;color:${ink(C.med)};font-weight:500"><span class="dot" style="background:${C.med};width:6px;height:6px"></span>Monitoring</span><span class="meta" style="font-size:11px">${h}</span></div><div style="font-size:13px">${t}</div></div>`).join('')}` },
   { top: 118, h: 464, html: `<div class="sb"><span class="row meta" style="gap:6px;font-size:12px">${si('cal', C.mid, 14)}Tue, 2 Dec · 09:16</span>${pill('Acknowledged', C.low)}</div>
     <div class="row" style="gap:10px;font-size:20px;letter-spacing:-.02em"><span style="width:20px;height:20px;border-radius:5px;background:${C.low};display:grid;place-items:center;flex:none">${si('check', '#fff', 13, 2.4)}</span>Tesla volatility above 30-day range</div>
     <p class="meta" style="font-size:14px;line-height:1.55;margin:0">Daily price swings on Tesla moved above their 30-day range this morning. The position is close to your 7% limit.</p>
@@ -77,7 +77,7 @@ const CARDS: { top: number; h: number; html: string }[] = [
   { top: 58, h: 584, html: `${aiHead}<div class="cap">What changed</div>
     <div class="changes">${CHANGES.map(([l, v, c]) => `<div class="r"><span class="row"><span class="dot" style="background:${c}"></span>${l}</span><b style="font-weight:500">${v}</b></div>`).join('')}</div>
     <div class="cap">Suggested next step</div>
-    <div class="sug"><div><b style="font-weight:500">Trim Tesla to 4% of the portfolio</b><div style="color:${C.low};font-size:12px;font-weight:500">Expected risk score 72 → 55</div></div><span class="btn dark">Review</span></div>
+    <div class="sug"><div><b style="font-weight:500">Trim Tesla to 4% of the portfolio</b><div style="color:${ink(C.low)};font-size:12px;font-weight:500">Expected risk score 72 → 55</div></div><span class="btn dark">Review</span></div>
     <div class="chartbox bars">${([['Risk score today', 72, C.high], ['After trimming Tesla', 55, C.med]] as const).map(([l, v, c]) => `<div style="display:flex;flex-direction:column;gap:6px"><div class="sb" style="font-size:12px"><span class="meta">${l}</span><b style="font-weight:500">${v}</b></div><div class="track" style="height:6px"><i class="gro" data-w="${v}" style="width:${v}%;background:${c}"></i></div></div>`).join('')}</div>${askBar}` },
 ];
 const SIDE = ['R', 'L', 'R', 'L', 'R', 'L'];
@@ -135,7 +135,7 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5l15.5
 
 <style>
   .ps {
-    --ink: #452724; --mid: #8e6e6e; --soft: #beb2b0; --cream: #eeded3; --panel: #fbf6f4; --line: #45272414;
+    --ink: #452724; --mid: #7c5d5d; --soft: #beb2b0; --cream: #eeded3; --panel: #fbf6f4; --line: #45272414;
     --high: #b5574b; --med: #c9925e; --low: #7e8b5a;
     color: var(--ink);
   }
@@ -247,7 +247,7 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5l15.5
   .fc :global(.btns) { display: flex; gap: 8px; flex-wrap: wrap; }
   .fc :global(.btn) { border-radius: 4px; padding: 8px 14px; font-size: 12px; border: 1px solid #4527242e; }
   .fc :global(.btn.dark) { background: var(--ink); color: var(--cream); border-color: var(--ink); }
-  .fc :global(.btn.acked) { background: var(--low); color: #fff; border-color: var(--low); }
+  .fc :global(.btn.acked) { background: #626c46; color: #fff; border-color: #626c46; }   /* a deeper sage: white reads at 4.5:1 */
   .fc :global(.chartbox) { background: var(--panel); border-radius: 12px; padding: 14px 16px; }
   .fc :global(.chartbox.log) { padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; font-size: 12px; }
   .fc :global(.chartbox.bars) { display: flex; flex-direction: column; gap: 9px; }
@@ -261,7 +261,7 @@ const cursor = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5l15.5
   .fc :global(.changes) { background: var(--panel); border-radius: 11px; padding: 2px 14px; }
   .fc :global(.sug) { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #7e8b5a1a; border: 1px solid #7e8b5a40; border-radius: 11px; padding: 11px 13px; font-size: 13px; }
   .fc :global(.ask) { display: flex; align-items: center; justify-content: space-between; background: var(--panel); border: 1px solid #4527241a; border-radius: 999px; padding: 6px 6px 6px 16px; font-size: 13px; }
-  .fc :global(.ask .ph) { color: var(--soft); }
+  .fc :global(.ask .ph) { color: var(--mid); }   /* placeholder at 4.5:1 */
   .fc :global(.send) { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--cream); display: grid; place-items: center; }
   .fc :global(.send svg) { width: 14px; height: 14px; }
 

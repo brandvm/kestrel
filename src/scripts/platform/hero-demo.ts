@@ -5,8 +5,7 @@
 import { reducedMotion } from '@/scripts/modules/gsap';
 import {
   C, lvlC, holdings, factors, baseAlerts, newAlert, AI_LIST, Q, A, CHANGES, ic,
-  type Alert, type Holding,
-} from './hero-data';
+  type Alert, type Holding, ink } from './hero-data';
 
 type Tab = 'risk' | 'alerts' | 'ai';
 const ORDER: Tab[] = ['risk', 'alerts', 'ai'];
@@ -17,6 +16,11 @@ function init(root: HTMLElement) {
   root.dataset.ready = '1';
 
   const app = root.querySelector<HTMLElement>('[data-app]')!;
+  // Phones show the app scaled to a picture (controls ~10px tall): there it plays on its own and is inert,
+  // so its tiny controls leave the tap and tab order. Tablets and up keep it interactive.
+  const small = matchMedia('(max-width: 767px)');
+  const syncInert = () => { app.inert = small.matches; };
+  syncInert(); small.addEventListener('change', syncInert);
   const cur = root.querySelector<HTMLElement>('[data-cursor]')!;
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s);
   const logos: Record<string, string> = JSON.parse(root.dataset.logos || '{}');
@@ -29,7 +33,7 @@ function init(root: HTMLElement) {
   let aSel = 2;
   let tab: Tab = 'risk';
 
-  const pill = (l: string, c: string) => `<span class="pill" style="background:${c}1f;color:${c}"><span class="dot" style="background:${c}"></span>${l}</span>`;
+  const pill = (l: string, c: string) => `<span class="pill" style="background:${c}1f;color:${ink(c)}"><span class="dot" style="background:${c}"></span>${l}</span>`;
   const avatar = (h: Holding, xl = false) => {
     const k = h.crop;
     return `<span class="av${xl ? ' xl' : ''}" style="background:${k.bg ?? '#fff'}"><img src="${logos[h.logo]}" alt="" style="left:${k.l}%;top:${k.t}%;width:${k.w}%;height:${k.h}%"></span>`;
@@ -65,7 +69,7 @@ function init(root: HTMLElement) {
     const dc = h.d > 0 ? C.high : h.d < 0 ? C.low : C.mid;
     $('#pf-D-risk')!.innerHTML = `<div class="sb"><div class="row" style="gap:.8em"><span class="meta">Updated 12 sec ago</span>${pill(h.l, c)}</div><div class="icons">${ic('expand')}${ic('more')}${ic('x')}</div></div>
     <div class="row" style="gap:.8em">${avatar(h, true)}<div><div style="font-size:1.6032em;letter-spacing:-.02em;line-height:1.15">${h.n}</div><div class="meta" style="font-size:.8016em;margin-top:.2em">${h.s} · ${h.p} of portfolio</div></div></div>
-    <div class="sb" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:.229em"><div class="cap">Risk score</div><div class="row" style="align-items:baseline;gap:.3436em"><span class="big" data-rv>0</span><span class="meta" style="font-size:1.0306em">/ 100</span></div><div style="font-size:.7443em;font-weight:500;color:${dc}">${delta}</div></div>
+    <div class="sb" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:.229em"><div class="cap">Risk score</div><div class="row" style="align-items:baseline;gap:.3436em"><span class="big" data-rv>0</span><span class="meta" style="font-size:1.0306em">/ 100</span></div><div style="font-size:.7443em;font-weight:500;color:${ink(dc)}">${delta}</div></div>
     <svg viewBox="0 0 200 110" style="width:11.4516em;height:auto"><path d="M14 100 A86 86 0 0 1 186 100" fill="none" stroke="#45272412" stroke-width="20"/><path class="gauge-arc" data-gauge d="M14 100 A86 86 0 0 1 186 100" fill="none" stroke="${c}" stroke-width="20" pathLength="100" style="stroke-dasharray:100;stroke-dashoffset:100"/></svg></div>
     <div class="hr"></div><div class="h3">What drives the score</div>
     <div style="display:flex;flex-direction:column;gap:.9161em">${factors.map((f, i) => { const v = h.f[i], cc = v > 66 ? C.high : v > 40 ? C.med : C.low; return `<div class="fac"><div class="sb"><span>${f}</span><span class="meta">${v} / 100</span></div><div class="track lg" style="height:.2857em"><i data-w="${v}" style="width:0;background:${cc}"></i></div></div>`; }).join('')}</div>
@@ -89,7 +93,7 @@ function init(root: HTMLElement) {
     const G: [Alert['g'], string][] = [['review', 'Needs review'], ['mon', 'Monitoring'], ['res', 'Resolved']];
     $('#pf-L-alerts')!.innerHTML = `<span class="pic">${ic('bell')}</span><h2 class="ptitle">Alerts</h2>` + G.map(([g, l]) => {
       const it = alerts.filter((a) => a.g === g); if (!it.length) return '';
-      return `<div class="grp"><div class="grph">${l}<em>${it.length}</em></div>${it.map((a) => `<button type="button" class="card${a.id === aSel ? ' sel' : ''}${a.id === fresh ? ' new' : ''}" data-alert="${a.id}"><span class="sb" style="width:100%"><span class="row" style="gap:.4em;font-size:.6871em;font-weight:500;color:${a.c}"><span class="dot" style="background:${a.c};width:.5em;height:.5em"></span>${a.st}</span><span class="meta" style="font-size:.6871em">${a.time}</span></span><span style="font-size:.8016em;line-height:1.3">${a.t}</span></button>`).join('')}</div>`;
+      return `<div class="grp"><div class="grph">${l}<em>${it.length}</em></div>${it.map((a) => `<button type="button" class="card${a.id === aSel ? ' sel' : ''}${a.id === fresh ? ' new' : ''}" data-alert="${a.id}"><span class="sb" style="width:100%"><span class="row" style="gap:.4em;font-size:.6871em;font-weight:500;color:${ink(a.c)}"><span class="dot" style="background:${a.c};width:.5em;height:.5em"></span>${a.st}</span><span class="meta" style="font-size:.6871em">${a.time}</span></span><span style="font-size:.8016em;line-height:1.3">${a.t}</span></button>`).join('')}</div>`;
     }).join('');
   }
   function renderAlertDetail() {
@@ -143,7 +147,7 @@ function init(root: HTMLElement) {
     let html = '';
     for (const w of A.split(' ')) { html += (html ? ' ' : '') + w; ans.innerHTML = html; await sleep(22, tok); }
     ab.insertAdjacentHTML('beforeend', `<div class="changes fade" data-step>${CHANGES.map(([l, v, c]) => `<div class="r"><span class="row" style="gap:.6em"><span class="dot" style="background:${c}"></span>${l}</span><b style="font-weight:500">${v}</b></div>`).join('')}</div>
-    <div class="cap fade" data-step style="margin-top:.4em">Suggested next step</div><div class="sug fade" data-step><div><b style="font-weight:500">Trim Tesla to 4% of the portfolio</b><div style="color:${C.low};font-size:.857em;font-weight:500;margin-top:.2em">Expected risk score 72 → 55</div></div><button type="button" class="btn dark" data-review>Review</button></div>`);
+    <div class="cap fade" data-step style="margin-top:.4em">Suggested next step</div><div class="sug fade" data-step><div><b style="font-weight:500">Trim Tesla to 4% of the portfolio</b><div style="color:${ink(C.low)};font-size:.857em;font-weight:500;margin-top:.2em">Expected risk score 72 → 55</div></div><button type="button" class="btn dark" data-review>Review</button></div>`);
     for (const el of root.querySelectorAll('#pf-D-ai [data-step]')) { await sleep(220, tok); el.classList.add('in'); }
   }
   /** Reduced motion / static: show the finished answer at once. */

@@ -1,7 +1,11 @@
 // Sample data for the Platform hero app window (ported from the user's prototype artifact).
 // Concept demo: sample portfolio and figures.
 
-export const C = { high: '#b5574b', med: '#c9925e', low: '#7e8b5a', ink: '#452724', mid: '#8e6e6e' };
+export const C = { high: '#b5574b', med: '#c9925e', low: '#7e8b5a', ink: '#452724', mid: '#7c5d5d' };
+/** Status colour → a deeper shade of it for text (4.5:1 on the light panels and on its own 12% tint).
+ *  Dots, bars, tints and icons keep the status colour itself. */
+const INK: Record<string, string> = { [C.high]: '#9f4d42', [C.med]: '#85603e', [C.low]: '#626c46' };
+export const ink = (c: string) => INK[c] ?? c;
 export type Level = 'High' | 'Medium' | 'Low';
 export const lvlC: Record<Level, string> = { High: C.high, Medium: C.med, Low: C.low };
 

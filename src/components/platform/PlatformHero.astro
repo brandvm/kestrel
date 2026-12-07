@@ -149,7 +149,7 @@ const watch = [['Core equities', C.low], ['Credit book', C.med], ['Growth tech',
 
   /* App window (Figma 65:11181): 994 × 737, clipped by the blush window at the bottom */
   .pf-app {
-    --ink: #452724; --mid: #8e6e6e; --soft: #beb2b0; --cream: #eeded3; --panel: #fbf6f4; --line: #45272414;
+    --ink: #452724; --mid: #7c5d5d; --soft: #beb2b0; --cream: #eeded3; --panel: #fbf6f4; --line: #45272414;
     --high: #b5574b; --med: #c9925e; --low: #7e8b5a;
     position: relative; flex: none; display: flex; gap: 0.5714em; padding: 0.5714em; margin-top: 3.1429em; /* 44px */
     width: 71em; height: 52.5714em;
@@ -255,7 +255,7 @@ const watch = [['Core equities', C.low], ['Credit book', C.med], ['Growth tech',
   .pf-app :global(.typing i:nth-child(3)) { animation-delay: 0.3s; }
   .pf-app :global(.ask) { display: flex; align-items: center; justify-content: space-between; padding: 0.4286em 0.4286em 0.4286em 1.1429em; border-radius: 999em; border: 1px solid #4527241a; background-color: var(--panel); font-size: 0.8571em; transition: border-color 0.3s; }
   .pf-app :global(.ask.focus) { border-color: #b5574b80; }
-  .pf-app :global(.ask .ph) { color: var(--soft); }
+  .pf-app :global(.ask .ph) { color: var(--mid); }   /* placeholder at 4.5:1 */
   .pf-app :global(.ask .ph.typed) { color: var(--ink); }
   .pf-app :global(.caret) { display: inline-block; width: 1px; height: 1em; margin-left: 1px; vertical-align: -0.15em; background-color: var(--ink); animation: pf-blink 0.9s infinite; }
   .pf-app :global(.send) { display: grid; place-items: center; width: 2.2857em; height: 2.2857em; border-radius: 50%; background-color: var(--ink) !important; color: var(--cream) !important; }

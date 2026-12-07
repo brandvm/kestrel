@@ -25,7 +25,7 @@ export function initReveal() {
     list.forEach((el, i) => {
       const at = i * STAGGER;
       if (el.dataset.reveal === 'lines') {
-        const split = SplitText.create(el, { type: 'words', wordsClass: 'text-word' });
+        const split = SplitText.create(el, { type: 'words', wordsClass: 'text-word', aria: ariaFor(el) });
         gsap.set(el, { autoAlpha: 1 });
         // First-screen titles start at 1% (see global.css: painted for LCP, still invisible); the rest
         // start fully hidden until they reveal.
@@ -40,3 +40,7 @@ export function initReveal() {
     ScrollTrigger.create({ trigger, start, once: true, onEnter: () => tl.play() });
   }
 }
+
+/** Headings take SplitText's aria-label; on a <p> that attribute isn't allowed, so the words stay plain text
+ *  (whole words, read in order: nothing for a screen reader to stitch back together). */
+export const ariaFor = (el: Element) => (/^H[1-6]$/.test(el.tagName) ? 'auto' : 'none') as 'auto' | 'none';

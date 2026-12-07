@@ -3,6 +3,7 @@
 // The copy uses the masked line reveal, but scrubbed with the scroll like the rest of the pin, so it
 // moves frame by frame with the visual instead of firing a separate timed tween at a threshold.
 // No-ops without [data-features].
+import { ariaFor } from './reveal';
 import { gsap, SplitText } from './gsap';
 import { SHIFT } from './motion';
 
@@ -28,7 +29,7 @@ export function initFeaturesStory() {
   const total = splitTargets.flat().length;
   splitTargets.forEach((els, i) => els.forEach((el) =>
     SplitText.create(el, {
-      type: 'lines', mask: 'lines', linesClass: 'text-line', autoSplit: true,
+      type: 'lines', mask: 'lines', linesClass: 'text-line', autoSplit: true, aria: ariaFor(el),
       onSplit() {
         lines[i] = q('.text-line', texts[i]);
         if (ready < total) { ready++; if (ready === total) build(); }

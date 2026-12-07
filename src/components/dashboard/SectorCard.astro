@@ -10,7 +10,7 @@ const levelLabel = { high: 'High', medium: 'Medium', low: 'Low' }[level];
 ---
 <article class:list={['c-sector-card', `is-${level}`]} data-component="C | Sector Card" style={`--score:${score}%`}>
   <div class="sector-card-top">
-    <h3 class="sector-card-name">{name}</h3>
+    <p class="sector-card-name">{name}</p>
     <div class="sector-card-meta">
       <span><LevelIcon aria-hidden="true" />{levelLabel}</span>
       <span><ExposureIcon aria-hidden="true" />{exposure}</span>

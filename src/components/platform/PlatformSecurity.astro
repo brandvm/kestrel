@@ -58,10 +58,10 @@ const items = [
   .pf-sec-visual { position: relative; width: 40.7143em; flex: none; aspect-ratio: 570 / 600; }
   .pf-sec-card { position: absolute; inset: 0; overflow: hidden; border-radius: 2.5446em; } /* 35.625px */
   .pf-sec-card :global(.pf-sec-sky) {
-    position: absolute; max-width: none; left: -83.02%; top: -0.87%; width: 193.3%; height: 101.75%; /* Figma crop */
+    position: absolute; max-width: none; left: -83.02%; top: -0.87%; width: 193.3%; height: 101.75%; object-fit: cover; /* Figma crop, never stretched */
   }
   .pf-sec-visual :global(.pf-sec-shield) {
-    position: absolute; left: -5.16%; top: 0; width: 110.42%; height: 100%; object-fit: fill; max-width: none; pointer-events: none;
+    position: absolute; left: -5.16%; top: 0; width: 110.42%; height: 100%; object-fit: contain; max-width: none;   /* square art: kept square inside the box */ pointer-events: none;
     /* Requested: a gentle bob, a few px (transform only — never mix with `translate` in one rule). */
     animation: pf-sec-bob 4.8s var(--_motion---ease-in-out) infinite alternate;
   }
@@ -79,7 +79,7 @@ const items = [
   .pf-sec-icon :global(img) { width: 1.1429em; height: 1.1429em; }
   .pf-sec-text { display: flex; flex-direction: column; gap: 1px; white-space: nowrap; }
   .pf-sec-name { font-size: 0.9286em; font-weight: 500; letter-spacing: -0.01em; }
-  .pf-sec-sub { font-size: 0.8571em; color: #8e6e6e; letter-spacing: -0.01em; }
+  .pf-sec-sub { font-size: 0.8571em; color: #7c5d5d; letter-spacing: -0.01em; }
 
   @media (max-width: 899px) {
     .pf-sec { padding-block: 5em 7em; }
