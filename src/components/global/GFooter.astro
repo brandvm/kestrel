@@ -45,6 +45,7 @@ const R = embedded ? {} : { 'data-reveal': '' };
         </div>
         <div class="g-footer-legal">
           <p>Copyright © {site.name} {year}. All rights reserved.</p>
+          <p class="g-footer-credit">Website by: <a href="https://www.brandvm.com" target="_blank" rel="noopener">Brand Vision</a></p>
           <ul class="g-footer-social">
             {footer.social.map((s) => <li><a href={s.href} aria-label={s.label}><img src={`${base}${s.icon}`} alt="" width="18" height="18" /></a></li>)}
           </ul>
@@ -88,6 +89,8 @@ const R = embedded ? {} : { 'data-reveal': '' };
     border-top: 1px solid #45272426; font-size: 0.857em;
   }
   .g-footer-legal p { margin: 0; }
+  .g-footer-credit a { text-decoration: underline; text-underline-offset: 0.2em; transition: opacity var(--_motion---duration-fast) var(--_motion---ease-out); }
+  .g-footer-credit a:hover { opacity: 0.6; }
   .g-footer-social { display: flex; gap: 2em; }
   .g-footer-social img { display: block; width: 1.5em; height: 1.5em; }
   /* Phones: wordmark sized to the screen, tagline above a two-column link grid, legal row stacked. */
