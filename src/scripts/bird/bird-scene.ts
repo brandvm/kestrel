@@ -13,6 +13,18 @@ const BOX_FILL = 0.8;               // share of the Figma image box the bird its
 // Wing timing follows the reference clip (5 s loop): rest, three beats ~1 s apart, settle.
 const FLAP = { loop: 5.0, start: 0.9, firstUp: 1.17, beat: 1.0, beats: 3 };
 
+type Flap = { hingeA: number[]; hingeB: number[]; down: number; up: number };
+
+// Loaded once per page and shared by every bird on it (home has two); geometry is prepared once too.
+let modelP: Promise<GLTF> | null = null, flapP: Promise<Flap | null> | null = null;
+const loadModel = () => (modelP ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(MODEL_URL));
+const loadFlap = () => (flapP ??= fetch(FLAP_URL).then((r) => r.json()).catch(() => null));
+const prepared = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>();
+const yieldToMain = () => new Promise<void>((resolve) => {
+  const sch = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+  sch?.yield ? sch.yield().then(resolve) : setTimeout(resolve, 0);
+});
+
 type Wing = { pivot: THREE.Object3D; axis: THREE.Vector3; sign: number };
 
 /** The crystal hummingbird, placed on the stage in design pixels. */
@@ -29,6 +41,7 @@ export class BirdScene {
   private clock = new THREE.Clock();
   private t = 0;
   private running = false;
+  private geo: { c: DOMRect; o: DOMRect; em: number } | null = null; // layout, read once per scroll frame
   /** Optional hummingbird flight (Solutions page). 0 = the home page's slow 5 s flap loop. */
   beatsPerSecond = 0;
   tilt = 0;                         // nose-down lean, radians
@@ -54,17 +67,15 @@ export class BirdScene {
   }
 
   async load() {
-    const [gltf, flap] = await Promise.all([
-      new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(MODEL_URL),
-      fetch(FLAP_URL).then((r) => r.json()).catch(() => null),
-    ]);
-    this.attach(gltf, flap);
+    const [gltf, flap] = await Promise.all([loadModel(), loadFlap()]);
+    await this.attach(gltf, flap);
     this.holder.visible = true;
   }
 
   /** Story state, in design px on the card. */
   setState(s: BirdFrame) {
     this.state = s;
+    this.measure();
     this.canvas.style.filter = s.b > 0.05 ? `blur(${s.b / 16}em)` : '';
     if (!this.running) this.render();
   }
@@ -80,12 +91,17 @@ export class BirdScene {
     requestAnimationFrame(this.loop);
   };
 
+  /** Layout is read here (scroll / resize), never in the wing loop, so idle frames cost no layout. */
+  private measure() {
+    this.geo = { c: this.canvas.getBoundingClientRect(), o: this.origin.getBoundingClientRect(), em: parseFloat(getComputedStyle(this.canvas).fontSize) / 16 };
+  }
+
   private render() {
     const s = this.state;
     if (s) {
       // Map design px (card space) onto the canvas: 1 design px = 1/16 em.
-      const c = this.canvas.getBoundingClientRect(), o = this.origin.getBoundingClientRect();
-      const em = parseFloat(getComputedStyle(this.canvas).fontSize) / 16; // screen px per design px
+      if (!this.geo) this.measure();
+      const { c, o, em } = this.geo!; // em: screen px per design px
       const hD = c.height / em, wD = c.width / em;                          // canvas size in design px
       const ox = (o.left + o.width / 2 - c.left) / em, oy = (o.top - c.top) / em; // window centre-top in canvas
       const k = (2 * DIST * Math.tan(THREE.MathUtils.degToRad(FOV / 2))) / hD; // world units per design px
@@ -128,11 +144,12 @@ export class BirdScene {
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
+    this.measure();
     this.render();
   }
 
-  private attach(gltf: GLTF, flap: { hingeA: number[]; hingeB: number[]; down: number; up: number } | null) {
-    const root = gltf.scene;
+  private async attach(gltf: GLTF, flap: Flap | null) {
+    const root = gltf.scene.clone(true);   // geometry is shared between scenes; prepared once (prepared below)
     const hb = root.getObjectByName('Hummingbird') ?? root;
     root.updateMatrixWorld(true);
     const toModel = hb.matrixWorld.clone().invert();
@@ -152,21 +169,31 @@ export class BirdScene {
 
     const v = new THREE.Vector3(), m = new THREE.Matrix4();
     for (const o of meshes) {
+      // One mesh per task: preparing ~380k vertices in one go blocked the page for a few hundred ms.
+      await yieldToMain();
       const mat = o.material as THREE.Material;
       if (mat.name === 'RoseQuartz') {
         // Quantised positions → float model units, so the vein shader lines up.
-        m.multiplyMatrices(toModel, o.matrixWorld);
-        const src = o.geometry.attributes.position, arr = new Float32Array(src.count * 3);
-        for (let i = 0; i < src.count; i++) v.fromBufferAttribute(src, i).applyMatrix4(m).toArray(arr, i * 3);
-        o.geometry = o.geometry.clone();
-        o.geometry.setAttribute('position', new THREE.BufferAttribute(arr, 3));
-        o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere();
+        let g = prepared.get(o.geometry);
+        if (!g) {
+          m.multiplyMatrices(toModel, o.matrixWorld);
+          const src = o.geometry.attributes.position, arr = new Float32Array(src.count * 3);
+          for (let i = 0; i < src.count; i++) v.fromBufferAttribute(src, i).applyMatrix4(m).toArray(arr, i * 3);
+          g = o.geometry.clone();
+          g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+          g.computeBoundingBox(); g.computeBoundingSphere();
+          prepared.set(o.geometry, g);
+        }
+        o.geometry = g;
         o.removeFromParent(); o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1);
         o.material = crystal; hb.add(o);
       } else {
-        o.geometry.computeVertexNormals();
-        const n = o.geometry.attributes.normal.array as Float32Array; // quantised slivers give NaN normals
-        for (let i = 0; i < n.length; i += 3) if (!(Math.abs(n[i]) + Math.abs(n[i + 1]) + Math.abs(n[i + 2]) > 1e-6)) { n[i] = 0; n[i + 1] = 1; n[i + 2] = 0; }
+        if (!prepared.has(o.geometry)) {
+          o.geometry.computeVertexNormals();
+          const n = o.geometry.attributes.normal.array as Float32Array; // quantised slivers give NaN normals
+          for (let i = 0; i < n.length; i += 3) if (!(Math.abs(n[i]) + Math.abs(n[i + 1]) + Math.abs(n[i + 2]) > 1e-6)) { n[i] = 0; n[i + 1] = 1; n[i + 2] = 0; }
+          prepared.set(o.geometry, o.geometry);
+        }
         o.material = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, ...(DECOR[mat.name] ?? DECOR.Moss) });
       }
     }

@@ -31,7 +31,7 @@ const markers = [
     <div class="home-window" data-track="card" data-story-stage>
       <div class="home-window-bg" aria-hidden="true">
         <div class="home-window-layer is-back" data-track="landscape">
-          <Image class="home-window-media" data-parallax="12" src={landscape} alt="" width={1672} height={941} loading="eager" quality={88} />
+          <Image class="home-window-media" data-parallax="12" src={landscape} alt="" width={1672} height={941} loading="eager" fetchpriority="high" quality={88} />
           <canvas class="home-window-clouds" data-ascii-clouds data-parallax="12"></canvas>
           <!-- Surface scan between frames 11 and 12 (Figma 56:6503): scripts/modules/surface-scan.ts -->
           <div class="home-window-scan" data-scan>
@@ -126,6 +126,12 @@ const markers = [
   .home-window-pblur i:nth-child(3) { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); mask: linear-gradient(transparent 50%, #000 80%); -webkit-mask: linear-gradient(transparent 50%, #000 80%); }
   .home-window-pblur i:nth-child(4) { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); mask: linear-gradient(transparent 75%, #000 100%); -webkit-mask: linear-gradient(transparent 75%, #000 100%); }
   .home-window-bird { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Canvases keep the full stage height while the window closes (frame 13), bottom-anchored like the hills:
+     a canvas that resizes every scroll frame reallocates its buffer (and the WebGL bird re-renders) each frame. */
+  .home-window-clouds, .home-window-scan, .home-window-bird {
+    inset: auto 0 0; height: calc(100vh - 2 * var(--_layout---window--inset));
+    height: calc(100svh - 2 * var(--_layout---window--inset));
+  }
 
 
   /* Phone + portrait tablet: markers pulled toward the centre so the 1.4× zoom keeps them inside the window. */

@@ -60,16 +60,31 @@ export function initDemoStory() {
   function fly(p: number) { progress = p; bird?.setState(frame(p)); }
 
   if (!canvas) return;
-  ScrollTrigger.create({
-    trigger: root, start: 'top 200%', once: true,
-    onEnter: () => import('../bird/bird-scene').then(async ({ BirdScene }) => {
+  // Building the scene (WebGL context, lighting, model, shaders) is one heavy burst. Do it while the
+  // reader pauses, not as they scroll toward it; arriving early still builds it then.
+  let built = false;
+  const build = () => {
+    if (built) return; built = true;
+    import('../bird/bird-scene').then(async ({ BirdScene }) => {
       bird = new BirdScene(canvas, win);
       bird.setState(frame(progress));
       await bird.load();
       bird.setState(frame(progress));
       new IntersectionObserver(([e]) => (e.isIntersecting ? bird!.start() : bird!.stop())).observe(root);
       document.addEventListener('visibilitychange', () => (document.hidden ? bird!.stop() : bird!.start()));
-    }),
-  });
+    });
+  };
+  whenStill(build);
+  ScrollTrigger.create({ trigger: root, start: 'top 200%', once: true, onEnter: build });
   void tl;
+}
+
+/** Run once the page has loaded, the main thread is idle and the reader hasn't scrolled for a moment. */
+function whenStill(fn: () => void) {
+  let scrolledAt = performance.now();
+  addEventListener('scroll', () => { scrolledAt = performance.now(); }, { passive: true });
+  const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 2000 }) : setTimeout(cb, 200));
+  const check = () => (performance.now() - scrolledAt > 400 ? fn() : setTimeout(() => idle(check), 300));
+  const go = () => setTimeout(() => idle(check), 1200);
+  document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
 }

@@ -70,7 +70,13 @@ export function initOrbit() {
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(stage);
   document.addEventListener('visibilitychange', sync);
   if (!canvas) return;
-  import('../bird/bird-scene').then(async ({ BirdScene }) => {
+  // Start the 2.7 MB model only after the page has loaded, so on a phone connection it never competes
+  // with the heading and the first-screen images.
+  const afterLoad = (fn: () => void) => {
+    const go = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
+    document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
+  };
+  afterLoad(() => import('../bird/bird-scene').then(async ({ BirdScene }) => {
     bird = new BirdScene(canvas, canvas);
     const flight = new Hummingbird(bird, canvas);
     flight.place();
@@ -79,5 +85,5 @@ export function initOrbit() {
     flight.place();
     sync();
     if (!still) gsap.ticker.add((_t, ms) => { if (visible) flight.step(Math.min(ms, 60) / 1000); });
-  });
+  }));
 }

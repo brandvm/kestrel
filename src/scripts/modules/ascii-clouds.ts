@@ -114,7 +114,8 @@ function setupClouds(canvas: HTMLCanvasElement) {
     }
   };
 
-  let last = 0, acc = 0;
+  let last = 0, acc = 0, scrolledAt = 0;
+  addEventListener('scroll', () => { scrolledAt = performance.now(); }, { passive: true });
   const loop = (now: number) => {
     if (!running) return;
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
@@ -123,7 +124,9 @@ function setupClouds(canvas: HTMLCanvasElement) {
     acc += dt;
     mouse.x += (mouse.tx - mouse.x) * EASE; mouse.y += (mouse.ty - mouse.y) * EASE;
     mouse.s += (mouse.ts - mouse.s) * EASE;
-    if (acc >= 1 / FPS) { acc = 0; draw(); }
+    // Hold the redraw while the page scrolls: the sky still moves with its layer (parallax / zoom), and
+    // the slow drift catching up a beat later is invisible, but a full redraw mid-scroll costs frames.
+    if (acc >= 1 / FPS && now - scrolledAt > 160) { acc = 0; draw(); }
     requestAnimationFrame(loop);
   };
   const start = () => { if (!running && !reducedMotion()) { running = true; requestAnimationFrame(loop); } };

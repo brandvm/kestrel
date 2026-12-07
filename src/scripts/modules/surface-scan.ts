@@ -62,10 +62,13 @@ export function initSurfaceScan(): SurfaceScan | null {
   const SCALE = 0.25;
   const sample = document.createElement('canvas');
   const sctx = sample.getContext('2d', { willReadFrequently: true })!;
-  let pixels: Uint8ClampedArray | null = null, sw = 0, sh = 0, sampledAt = -1;
+  let pixels: Uint8ClampedArray | null = null, sw = 0, sh = 0, sampledAt = -1, lastKey = '';
   const resample = () => {
     if (!img || !img.complete || !img.naturalWidth || !w) return;
     const rr = root.getBoundingClientRect(), ir = img.getBoundingClientRect();
+    const key = [rr.left, rr.top, rr.width, ir.left, ir.top, ir.width, ir.height, w, h].map(Math.round).join();
+    if (key === lastKey && pixels) return;
+    lastKey = key;
     const k = w / (rr.width || 1);
     const bw = ir.width * k, bh = ir.height * k, bx = (ir.left - rr.left) * k, by = (ir.top - rr.top) * k;
     // object-fit: cover, anchored centre-bottom
@@ -79,15 +82,36 @@ export function initSurfaceScan(): SurfaceScan | null {
     pixels = sctx.getImageData(0, 0, sw, sh).data;
   };
   img?.addEventListener('load', resample);
+  /** Index of the ground pixel under (x, y) in `pixels`, or -1 before the image is sampled. */
   const at = (x: number, y: number) => {
-    if (!pixels) return null;
-    const i = (Math.min(sh - 1, Math.max(0, Math.round(y * SCALE))) * sw + Math.min(sw - 1, Math.max(0, Math.round(x * SCALE)))) * 4;
-    return [pixels[i], pixels[i + 1], pixels[i + 2]];
+    if (!pixels) return -1;
+    return (Math.min(sh - 1, Math.max(0, Math.round(y * SCALE))) * sw + Math.min(sw - 1, Math.max(0, Math.round(x * SCALE)))) * 4;
+  };
+  // fillStyle strings, cached by colour (4-step channels) and alpha (1/32 steps): parsing a fresh
+  // rgba() string per figure was most of the scan's cost while scrolling. The steps are below what reads.
+  const styles = new Map<number, string>();
+  const rgba = (r: number, g: number, b: number, a: number) => {
+    const R = Math.round(r) >> 2, G = Math.round(g) >> 2, B = Math.round(b) >> 2, A = Math.round(a * 32);
+    const k = ((R * 64 + G) * 64 + B) * 33 + A;
+    let v = styles.get(k);
+    if (!v) { v = `rgba(${R * 4 + 2}, ${G * 4 + 2}, ${B * 4 + 2}, ${A / 32})`; styles.set(k, v); }
+    return v;
   };
 
+  let drawnKey = '';
   function draw(now: number) {
     const { show, line, t } = state();
+    const tick0 = reducedMotion() ? 0 : Math.floor(now / 140);
+    // The figures only change with scroll (line/show), size or the 140ms flicker tick; between those,
+    // keep the canvas and just breathe the markers.
+    const key = `${show.toFixed(4)}|${line.toFixed(4)}|${w}|${h}|${show > 0.001 ? tick0 : 0}|${lastKey}`;
+    if (key === drawnKey) { breathe(now); return; }
+    drawnKey = key;
+    // All layout reads first, then writes: reading a rect after a style write forces a layout per read.
     const ko = keepOut();
+    const cr = canvas.getBoundingClientRect(), kk = w / (cr.width || 1);
+    const mrs = markers.map((m) => m.el.getBoundingClientRect());
+    const em = parseFloat(getComputedStyle(root).fontSize) || 16;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     canvas.style.opacity = String(show);
@@ -95,7 +119,6 @@ export function initSurfaceScan(): SurfaceScan | null {
 
     if (show > 0.001) {
       if (sampledAt < 0 || now - sampledAt > 400) { resample(); sampledAt = now; }   // follows the zoom + parallax
-      const em = parseFloat(getComputedStyle(root).fontSize) || 16;
       const tick = reducedMotion() ? 0 : Math.floor(now / 140);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       for (let r = 0; r < ROWS; r++) {
@@ -111,15 +134,15 @@ export function initSurfaceScan(): SurfaceScan | null {
         const offset = (r % 2) * step * 0.5;
         for (let x = offset, c = 0; x < w; x += step, c++) {
           if (inside(ko, x, y)) continue;   // never draw over the copy
-          const px = at(x, y);
-          const lum = px ? (0.299 * px[0] + 0.587 * px[1] + 0.114 * px[2]) / 255 : 0.6;
+          const pi = at(x, y);
+          const p0 = pi < 0 ? 255 : pixels![pi], p1 = pi < 0 ? 251 : pixels![pi + 1], p2 = pi < 0 ? 246 : pixels![pi + 2];
+          const lum = pi < 0 ? 0.6 : (0.299 * p0 + 0.587 * p1 + 0.114 * p2) / 255;
           const n = hash(c, r);
           if (n > 0.15 + 0.75 * lum) continue;           // depth from shading: lit ridges dense, hollows sparse
           const flick = hash(c + tick * (n < 0.08 ? 1 : 0), r + 7);
           // The ground's own colour, lifted toward light so it reads as a glowing scan of that surface.
-          const [cr, cg, cb] = px ?? [255, 251, 246];
           const lift = 0.62 + 0.3 * near;
-          ctx.fillStyle = `rgba(${Math.round(cr + (255 - cr) * lift)}, ${Math.round(cg + (252 - cg) * lift)}, ${Math.round(cb + (246 - cb) * lift)}, ${Math.min(1, 0.25 + base * (0.8 + 0.6 * lum))})`;
+          ctx.fillStyle = rgba(p0 + (255 - p0) * lift, p1 + (252 - p1) * lift, p2 + (246 - p2) * lift, Math.min(1, 0.25 + base * (0.8 + 0.6 * lum)));
           ctx.fillText(GLYPHS[Math.floor(flick * GLYPHS.length)], x, y);
         }
       }
@@ -143,8 +166,18 @@ export function initSurfaceScan(): SurfaceScan | null {
     }
 
     // Markers pin on as the line passes them, then breathe a few px in place.
-    for (const m of markers) {
-      const mr = m.el.getBoundingClientRect(), cr = canvas.getBoundingClientRect(), kk = w / (cr.width || 1);
+    breathe(now, ko, cr, kk, mrs, show, lineY);
+  }
+
+  function breathe(now: number, ko?: ReturnType<typeof keepOut>, cr?: DOMRect, kk = 1, mrs?: DOMRect[], show = 0, lineY = 0) {
+    const full = !!mrs;
+    markers.forEach((m, mi) => {
+      if (!full) {
+        if (!reducedMotion()) { const s = now / 1000 + m.seed; m.el.style.translate = `${Math.sin(s * 0.9) * DRIFT}px ${Math.cos(s * 0.7) * DRIFT * 0.6}px`; }
+        return;
+      }
+      cr = cr!;
+      const mr = mrs![mi];
       const ml = (mr.left - cr.left) * kk, mrt = (mr.right - cr.left) * kk, mt = (mr.top - cr.top) * kk, mb = (mr.bottom - cr.top) * kk;
       const clear = !ko || mrt < ko.l || ml > ko.r || mb < ko.t || mt > ko.b;
       const on = show > 0.5 && lineY >= m.y * h && clear;
@@ -153,7 +186,7 @@ export function initSurfaceScan(): SurfaceScan | null {
         const s = now / 1000 + m.seed;
         m.el.style.translate = `${Math.sin(s * 0.9) * DRIFT}px ${Math.cos(s * 0.7) * DRIFT * 0.6}px`;
       }
-    }
+    });
   }
 
   const loop = (now: number) => {

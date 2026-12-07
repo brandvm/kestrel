@@ -34,7 +34,7 @@ const logos = [[l1, 'Google'], [l2, 'Bloomberg'], [l3, 'Snowflake'], [l4, 'Slack
       {[0, 1].map((copy) => (
         <div class="cp-strip-set" aria-hidden={copy ? 'true' : undefined} data-strip-set>
           <div class="cp-panel is-ask">
-            <Image class="cp-fill" src={texture} alt="" widths={[700, 1199]} sizes="45em" quality={88} loading="eager" />
+            <Image class="cp-fill" src={texture} alt="" widths={[700, 1199]} sizes="45em" quality={88} loading="eager" fetchpriority="high" />
             <span class="cp-veil"></span>
             <div class="cp-chat" data-chat>
               <p class="cp-msg is-you" data-chat-item>Why did my risk score rise this week?</p>
@@ -43,12 +43,12 @@ const logos = [[l1, 'Google'], [l2, 'Bloomberg'], [l3, 'Snowflake'], [l4, 'Slack
               <div class="cp-ask" data-chat-item><Image class="cp-ask-mark" src={askMark} alt="" width={104} height={104} /><span>Ask Kestrel about your holdings</span><i><Image src={send} alt="" /></i></div>
             </div>
           </div>
-          <div class="cp-panel is-person"><Image class="cp-fill" src={laptop} alt={copy ? '' : 'An adviser thinking at a laptop'} widths={[500, 683]} sizes="30em" quality={92} loading="eager" /></div>
+          <div class="cp-panel is-person"><Image class="cp-fill" src={laptop} alt={copy ? '' : 'An adviser thinking at a laptop'} widths={[500, 683]} sizes="30em" quality={92} loading="lazy" /></div>
           <div class="cp-panel is-mark">
-            <Image class="cp-bird" src={bird} alt={copy ? '' : 'The Kestrel mark: a folded crystal bird grown over with moss and flowers'} widths={[600, 1000, 1440]} sizes="30em" quality={92} loading="eager" />
+            <Image class="cp-bird" src={bird} alt={copy ? '' : 'The Kestrel mark: a folded crystal bird grown over with moss and flowers'} widths={[600, 1000, 1440]} sizes="30em" quality={92} loading="lazy" />
             <div class="cp-mark-text"><p class="cp-h3">Patient eyes on every holding.</p><p class="cp-body">The Kestrel mark: folded from one sheet, set in stone, grown over with moss.</p></div>
           </div>
-          <div class="cp-panel is-person"><Image class="cp-fill" src={group} alt={copy ? '' : 'Three colleagues talking over notes'} widths={[500, 827]} sizes="30em" quality={92} loading="eager" /></div>
+          <div class="cp-panel is-person"><Image class="cp-fill" src={group} alt={copy ? '' : 'Three colleagues talking over notes'} widths={[500, 827]} sizes="30em" quality={92} loading="lazy" /></div>
         </div>
       ))}
     </div>

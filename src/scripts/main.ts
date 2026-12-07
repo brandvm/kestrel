@@ -26,10 +26,17 @@ function run(name: string, init: () => void) {
   }
 }
 
-function boot() {
+/** Hand the main thread back between modules, so boot is a row of short tasks instead of one long one. */
+const yieldToMain = () => new Promise<void>((resolve) => {
+  const sch = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+  sch?.yield ? sch.yield().then(resolve) : setTimeout(resolve, 0);
+});
+
+async function boot() {
   // Release the pre-paint scroll lock first (wf-template): Lenis measures the page height at init.
   document.documentElement.classList.remove('is-loading');
 
+  // The hero (first screen) sets up in one go; order is kept for everything after it, one task each.
   // Lenis first: it measures the page height when it starts.
   // Modules that scroll or lock the page take this instance (handle null).
   run('smooth-scroll', () => { initSmoothScroll(); });
@@ -37,16 +44,20 @@ function boot() {
   run('parallax', initParallax);
   run('ascii-clouds', initAsciiClouds);
   run('nav-state', initNavState);
-  run('features-story', initFeaturesStory);
-  run('reveal', initReveal);
-  run('feature-pills', initFeaturePills);
-  run('perspective-hover', initPerspectiveHover);
-  run('arc-transition', initArcTransition);
-  run('demo-story', initDemoStory);
-  run('audience-visuals', initAudienceVisuals);
-  run('how-it-works', initHowItWorks);
-  run('hash-links', initHashLinks);   // last: section links land once every pin is set up
-  // Add project feature initializers here: run('<name>', init<Name>);
+  const later: [string, () => void][] = [
+    ['features-story', initFeaturesStory],
+    ['reveal', initReveal],
+    ['feature-pills', initFeaturePills],
+    ['perspective-hover', initPerspectiveHover],
+    ['arc-transition', initArcTransition],
+    ['demo-story', initDemoStory],
+    ['audience-visuals', initAudienceVisuals],
+    ['how-it-works', initHowItWorks],
+    ['hash-links', initHashLinks],   // last: section links land once every pin is set up
+    // Add project feature initializers here: ['<name>', init<Name>],
+  ];
+  for (const [name, init] of later) { await yieldToMain(); run(name, init); }
+  ScrollTrigger.refresh();
 }
 
 // Scroll-driven sections measure their positions at boot; images and fonts that finish loading later shift
@@ -58,7 +69,7 @@ else addEventListener('load', remeasure, { once: true });
 document.fonts?.ready.then(remeasure);
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', boot, { once: true });
+  document.addEventListener('DOMContentLoaded', () => { void boot(); }, { once: true });
 } else {
-  boot();
+  void boot();
 }

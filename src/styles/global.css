@@ -299,7 +299,10 @@ html.lenis, html.lenis body { height: auto; }
    ============================================================ */
 /* Reveal targets start hidden only once JS is running (BaseLayout adds .has-js), so no-JS still shows everything. */
 .has-js [data-reveal] { visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { .has-js [data-reveal] { visibility: visible; } }
+/* Line-reveal titles are in the page from the first paint at 1% (still invisible), so the browser counts
+   the heading as painted (LCP) without waiting for the script; reveal.ts starts its words from the same 1%. */
+.has-js [data-reveal="lines"] { visibility: visible; opacity: 0.01; }
+@media (prefers-reduced-motion: reduce) { .has-js [data-reveal] { visibility: visible; opacity: 1; } }
 .text-line-mask { padding-bottom: 0.12em; margin-bottom: -0.12em; }
 
 /* Hovers: colour/opacity only, never movement. */

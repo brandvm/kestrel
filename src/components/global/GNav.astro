@@ -142,6 +142,9 @@ const clean = (svg: string) => svg.replace(/ id="[^"]*"/g, '');
     transition: opacity var(--_motion---duration-fast) var(--_motion---ease-out), transform var(--_motion---duration) var(--_motion---ease-out);
   }
   .mega[hidden] { display: flex; visibility: hidden; pointer-events: none; }
+  /* Closed menus stay out of the page until the pointer or focus first reaches the nav (nav-menus.ts adds
+     .is-warm), so their images and poster don't download with every page. */
+  .g-nav-w:not(.is-warm) .mega[hidden] { display: none; }
   .mega.is-open { opacity: 1; transform: none; }
   .mega-links { flex: 1; display: flex; flex-direction: column; gap: 1.875em; padding: 3.25em 3.5em; font-family: 'Inter Variable', system-ui, sans-serif; }
   .mega-eyebrow { margin: 0; font-size: 0.75em; font-weight: 500; letter-spacing: 0.08em; color: var(--_colors---status--risk-high); }

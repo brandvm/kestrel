@@ -2,7 +2,7 @@
    Source: https://lokalcontainer.com/BDO-Grotesk */
 @font-face {
   font-family: 'BDO Grotesk';
-  src: url('/fonts/BDOGrotesk-VF.ttf') format('truetype');
+  src: url('/fonts/BDOGrotesk-VF.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;

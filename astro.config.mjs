@@ -11,4 +11,7 @@ export default defineConfig({
   base,
   server: { host: true, port: 4330 }, // reachable on the LAN
   devToolbar: { enabled: false },
+  build: { inlineStylesheets: 'always' },   // ~15 KB gzipped: one round trip less before first paint
+  // Every <Image> gets a srcset + sizes, so phones download a phone-sized file (no layout styles added).
+  image: { layout: 'constrained', responsiveStyles: false },
 });

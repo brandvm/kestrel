@@ -54,19 +54,19 @@ export const features = {
       id: 'risk',
       title: 'Risk score.',
       body: 'One number for every holding, updated live. Kestrel rates each stock, bond and fund from 0 to 100 based on price swings, news and market conditions, so you see at a glance what is safe and what needs attention.',
-      image: 'images/features/risk.jpg',
+      image: 'images/features/risk.webp',
     },
     {
       id: 'alerts',
       title: 'Early alerts.',
       body: 'Kestrel watches volatility, credit spreads and sector moves around the clock, and tells you the moment a holding drifts outside its normal range, with the reason and the positions it touches.',
-      image: 'images/features/alerts.jpg',
+      image: 'images/features/alerts.webp',
     },
     {
       id: 'insights',
       title: 'Insights.',
       body: 'Ask why a score moved and get a plain answer: what changed, which holdings drove it, and what a further drop would cost you. Then act on it in one tap.',
-      image: 'images/features/insights.jpg',
+      image: 'images/features/insights.webp',
     },
   ],
 };

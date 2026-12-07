@@ -5,6 +5,9 @@ export function initNavMenus() {
   const nav = document.querySelector<HTMLElement>('[data-nav]');
   if (!nav || nav.dataset.menusReady) return;
   nav.dataset.menusReady = '1';
+  // Bring the closed menus into the page (and start their images) on first intent, before any can open.
+  const warm = () => nav.classList.add('is-warm');
+  ['pointerenter', 'focusin', 'touchstart'].forEach((ev) => nav.addEventListener(ev, warm, { once: true, passive: true }));
   const triggers = [...nav.querySelectorAll<HTMLButtonElement>('[data-menu-trigger]')];
   const panel = (key: string) => nav.querySelector<HTMLElement>(`[data-menu="${key}"]`);
   let open: string | null = null;

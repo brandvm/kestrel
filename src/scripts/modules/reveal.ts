@@ -27,8 +27,11 @@ export function initReveal() {
       if (el.dataset.reveal === 'lines') {
         const split = SplitText.create(el, { type: 'words', wordsClass: 'text-word' });
         gsap.set(el, { autoAlpha: 1 });
+        // First-screen titles start at 1% (see global.css: painted for LCP, still invisible); the rest
+        // start fully hidden until they reveal.
+        const first = el.getBoundingClientRect().top < innerHeight;
         tl.fromTo(split.words,
-          { autoAlpha: 0, y: SHIFT, filter: 'blur(0.4em)' },
+          { autoAlpha: first ? 0.01 : 0, y: SHIFT, filter: 'blur(0.4em)' },
           { autoAlpha: 1, y: 0, filter: 'blur(0em)', duration: DURATION * 1.25, ease: EASE_OUT, stagger: STAGGER * 0.75, clearProps: 'filter' }, at);
       } else {
         tl.fromTo(el, { autoAlpha: 0, y: SHIFT }, { autoAlpha: 1, y: 0, duration: DURATION, ease: EASE_OUT }, at);
