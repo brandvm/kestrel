@@ -1,22 +1,22 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // The static site (dist/) on Cloudflare Workers. worker/index.js only redirects the bare
-  // domain to www; every other request is served straight from the built assets.
+  // The static site (dist/) on Cloudflare Workers: assets only, no Worker code.
+  // Only www is attached. Redirects live on the kestrelrisklabs.com zone in the dashboard:
+  //   - Redirect rule: any host other than www → https://www.kestrelrisklabs.com (301, path + query kept)
+  //   - SSL/TLS: Always Use HTTPS
+  //   - DNS: A @ 192.0.2.1, proxied (placeholder so the root reaches the redirect rule)
   "name": "kestrel",
   "account_id": "ce645e22953cc9c203c64fe0f2bada66",
   "compatibility_date": "2026-12-01",
-  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
-    "run_worker_first": true,
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
   "routes": [
-    { "pattern": "www.kestrelrisklabs.com", "custom_domain": true },
-    { "pattern": "kestrelrisklabs.com", "custom_domain": true }
+    { "pattern": "www.kestrelrisklabs.com", "custom_domain": true }
   ],
-  "workers_dev": true,
+  // workers.dev is off so the site has one public address; branch previews stay on.
+  "workers_dev": false,
   "preview_urls": true
 }
