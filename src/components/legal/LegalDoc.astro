@@ -29,7 +29,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <aside class="rs-facts legal-toc" aria-label="On this page" data-reveal>
         <p class="rs-facts-label">On this page</p>
         <ol>{toc.map((t, i) => <li><a href={`#${t.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{t.label}</a></li>)}</ol>
-        <p class="legal-contact">Questions about this document? Write to <a href={`mailto:${contact}`}>{contact}</a>.</p>
+        <p class="legal-contact">Questions about this document? Write to <span>{contact}</span>.</p>
       </aside>
       <div class="rs-prose legal-prose" data-prose>
         <slot />
@@ -50,7 +50,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .legal-toc a:hover { opacity: 0.6; }
   .legal-toc a span { flex: none; width: calc(18 * var(--cu)); color: #7c5d5d; font-variant-numeric: tabular-nums; }
   .legal .legal-contact { margin-top: calc(18 * var(--cu)); padding-top: calc(18 * var(--cu)); border-top: 1px solid #45272414; font-size: calc(12 * var(--cu)); line-height: 1.5; color: #7c5d5d; }
-  .legal .legal-contact a { color: var(--_colors---brand--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+  .legal .legal-contact span { color: var(--_colors---brand--ink); }
 
   /* The slot's markup: numbered sections, sub-headings, bullet lists and inline links. */
   .legal-prose { counter-reset: legal; }

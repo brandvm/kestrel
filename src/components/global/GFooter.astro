@@ -46,9 +46,9 @@ const R = embedded ? {} : { 'data-reveal': '' };
         <div class="g-footer-legal">
           <p>Copyright © {site.legalName} {year}. All rights reserved.</p>
           <p class="g-footer-credit">Website by: <a href="https://www.brandvm.com" target="_blank" rel="noopener">Brand Vision</a></p>
-          <ul class="g-footer-social">
+          {footer.social.length > 0 && <ul class="g-footer-social">
             {footer.social.map((s) => <li><a href={s.href} aria-label={s.label}><img src={`${base}${s.icon}`} alt="" width="18" height="18" /></a></li>)}
-          </ul>
+          </ul>}
         </div>
       </div>
     </div>

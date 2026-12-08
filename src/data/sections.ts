@@ -40,7 +40,7 @@ export const demo = {
   eyebrow: 'GET FREE DEMO',
   title: 'Stay one move ahead',
   body: "Book a live demo. We'll connect a sample of your holdings, show your risk score and walk you through the alerts Kestrel would send today.",
-  cta: { label: 'Get my risk check', href: 'mailto:hello@kestrel.ai?subject=Kestrel%20risk%20check' },
+  cta: { label: 'Get my risk check', href: 'contact' },
 };
 
 /** #features — "What you get" (Figma 31:2463). One pinned visual, three items scrubbed by scroll. */
