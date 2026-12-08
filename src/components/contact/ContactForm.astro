@@ -1,5 +1,6 @@
 ---
-/** Contact form side — Figma 63:8522. Concept only: validated on the page, nothing is sent.
+/** Contact form side — Figma 63:8522. Validated on the page, then posted to /api/contact, which saves it
+ *  to D1 (worker/index.js). The hidden "website" field is a honeypot for bots.
  *  1em = 14px at the 1440 frame (Figma px ÷ 14). */
 import Logo from '@/assets/icons/logo.svg';
 import ArrowLeft from '@/assets/icons/contact/arrow-left.svg';
@@ -75,7 +76,13 @@ const notes = ['20-minute call', 'No setup needed', 'Your data stays private'];
         </div>
       </div>
 
+      <div class="contact-hp" aria-hidden="true">
+        <label for="cf-website">Website</label>
+        <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" data-hp />
+      </div>
+
       <Button type="submit" class="contact-submit">Book a demo</Button>
+      <p class="contact-err contact-send-err" data-contact-error role="alert"></p>
 
       <ul class="contact-notes">
         {notes.map((n) => <li><Check class="contact-check" aria-hidden="true" />{n}</li>)}
@@ -128,6 +135,10 @@ const notes = ['20-minute call', 'No setup needed', 'Your data stays private'];
   .contact-err:empty { display: none; }
   .contact-field.is-invalid input, .contact-field.is-invalid select { border-color: var(--_colors---brand--accent); }
 
+  .contact-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .contact-send-err { margin-top: -1.4286em; text-align: center; }
+  .contact-form[aria-busy="true"] .contact-submit { opacity: 0.6; pointer-events: none; }
+
   .contact-submit { width: 100%; font-family: var(--_typography-scale---family--ui); }
   .contact-submit :global(.button-color) { width: 100%; }
   .contact-submit :global(.button-size) { font-size: 1em; padding: 0; display: flex; justify-content: center; align-items: center; height: 3.4286em; }
@@ -155,7 +166,9 @@ const notes = ['20-minute call', 'No setup needed', 'Your data stays private'];
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
     const success = form.parentElement?.querySelector<HTMLElement>('[data-contact-success]');
-    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select'));
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input:not([data-hp]), select'));
+    const sendError = form.querySelector<HTMLElement>('[data-contact-error]');
+    let sending = false;
 
     const message = (el: HTMLInputElement | HTMLSelectElement) => {
       const v = el.value.trim();
@@ -178,12 +191,31 @@ const notes = ['20-minute call', 'No setup needed', 'Your data stays private'];
       el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => { if (el.closest('.is-invalid')) check(el); });
     });
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (sending) return;
       const bad = fields.filter((el) => !check(el));
       if (bad.length) { bad[0].focus(); return; }
-      form.hidden = true;
-      if (success) { success.hidden = false; success.focus(); }
+
+      sending = true;
+      form.setAttribute('aria-busy', 'true');
+      if (sendError) sendError.textContent = '';
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error(out.error || `HTTP ${res.status}`);
+        form.hidden = true;
+        if (success) { success.hidden = false; success.focus(); }
+      } catch {
+        if (sendError) sendError.textContent = 'Something went wrong sending your request. Please try again in a moment.';
+      } finally {
+        sending = false;
+        form.removeAttribute('aria-busy');
+      }
     });
   });
 </script>

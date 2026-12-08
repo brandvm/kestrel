@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // The static site (dist/) on Cloudflare Workers: assets only, no Worker code.
+  // The static site (dist/) on Cloudflare Workers, plus one small endpoint: POST /api/contact saves
+  // Book a demo submissions to D1 (worker/index.js). Only /api/* runs Worker code; every page and
+  // file is served straight from the assets.
   // Only www is attached. Redirects live on the kestrelrisklabs.com zone in the dashboard:
   //   - Redirect rule: any host other than www → https://www.kestrelrisklabs.com (301, path + query kept)
   //   - SSL/TLS: Always Use HTTPS
@@ -8,11 +10,25 @@
   "name": "kestrel",
   "account_id": "ce645e22953cc9c203c64fe0f2bada66",
   "compatibility_date": "2026-12-01",
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
+  // Submissions: table demo_requests (migrations/). Read them in the dashboard under
+  // Storage & Databases → D1 → kestrel-forms, or: npx wrangler d1 execute kestrel-forms --remote
+  //   --command "SELECT * FROM demo_requests ORDER BY id DESC"
+  "d1_databases": [
+    {
+      "binding": "FORMS",
+      "database_name": "kestrel-forms",
+      "database_id": "43b8614f-4e4c-478b-9e9c-f38bc70bb686",
+      "migrations_dir": "migrations"
+    }
+  ],
   "routes": [
     { "pattern": "www.kestrelrisklabs.com", "custom_domain": true }
   ],
