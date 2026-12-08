@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
 // canonical, Open Graph and sitemap URLs. PAGES_BASE is kept for a sub-path build (the old GitHub Pages
 // deploy used /kestrel); asset paths in markup are relative (images/…), so they work under either base.
 const base = process.env.PAGES_BASE ?? '/';
-const site = process.env.SITE_URL ?? 'https://kestrel.hamoun-ce6.workers.dev';
+const site = process.env.SITE_URL ?? 'https://www.kestrelrisklabs.com';
 
 export default defineConfig({
   site,
