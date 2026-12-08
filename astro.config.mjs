@@ -1,13 +1,14 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages serves the site at https://brandvm.github.io/kestrel/. The deploy workflow sets
-// PAGES_BASE=/kestrel; locally it stays at the root. Asset paths in markup are relative (images/…),
-// so they work under either base.
+// Hosted on Cloudflare (wrangler.jsonc) at the domain root. SITE_URL sets the absolute origin used for
+// canonical, Open Graph and sitemap URLs. PAGES_BASE is kept for a sub-path build (the old GitHub Pages
+// deploy used /kestrel); asset paths in markup are relative (images/…), so they work under either base.
 const base = process.env.PAGES_BASE ?? '/';
+const site = process.env.SITE_URL ?? 'https://kestrel.hamoun-ce6.workers.dev';
 
 export default defineConfig({
-  site: 'https://brandvm.github.io',
+  site,
   base,
   server: { host: true, port: 4330 }, // reachable on the LAN
   devToolbar: { enabled: false },
