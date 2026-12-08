@@ -1,6 +1,6 @@
 ---
 /** Resource article — Figma 138:3081. Body is the Markdown file; the side card and badge come from its front matter. */
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { pages, brand, articleTitle } from '@/data/seo';
@@ -19,15 +19,15 @@ export async function getStaticPaths() {
 const { entry, more } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
-const share = (await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const share = `og/resources/${entry.id}.jpg`; // made by `npm run og`
 const date = d.date?.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 // Article schema. A publish date only when the entry has one; the company is author and publisher.
 const url = new URL(`${base}resources/${entry.id}/`, Astro.site).href;
 const org = { '@id': new URL(`${base}#organization`, Astro.site).href };
 const article = {
   '@type': 'Article', '@id': `${url}#article`, headline: d.title, description: d.summary, url,
-  image: new URL(share, Astro.site).href, inLanguage: 'en', articleSection: 'Resources', audience: { '@type': 'Audience', audienceType: d.audience },
+  image: new URL(`${base}${share}`, Astro.site).href, inLanguage: 'en', articleSection: 'Resources', audience: { '@type': 'Audience', audienceType: d.audience },
   timeRequired: `PT${d.minutes}M`, author: { '@type': 'Organization', name: `${brand.name} research team`, url: new URL(base, Astro.site).href }, publisher: org,
   mainEntityOfPage: { '@id': `${url}#webpage` },
   ...(d.date ? { datePublished: d.date.toISOString().slice(0, 10), dateModified: d.date.toISOString().slice(0, 10) } : {}),

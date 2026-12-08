@@ -5,7 +5,7 @@ import { pages } from '@/data/seo';
 import ContactForm from '@/components/contact/ContactForm.astro';
 import ContactAside from '@/components/contact/ContactAside.astro';
 ---
-<BaseLayout title={pages.contact.title} description={pages.contact.description} schemaType={pages.contact.type} crumbs={[[pages.contact.crumb, pages.contact.path]]} namespace="contact" nav={false} footer={false}>
+<BaseLayout title={pages.contact.title} description={pages.contact.description} image="og/contact.jpg" schemaType={pages.contact.type} crumbs={[[pages.contact.crumb, pages.contact.path]]} namespace="contact" nav={false} footer={false}>
   <section class="contact" aria-labelledby="contact-title">
     <div class="contact-window">
       <ContactForm />

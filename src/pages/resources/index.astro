@@ -18,7 +18,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const list = { '@type': 'ItemList', '@id': new URL(`${baseUrl}resources/#articles`, Astro.site).href, name: 'Kestrel field notes', numberOfItems: all.length,
   itemListElement: all.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.data.title, url: new URL(`${baseUrl}resources/${e.id}/`, Astro.site).href })) };
 ---
-<BaseLayout title={pages.resources.title} description={pages.resources.description} schemaType={pages.resources.type} crumbs={[[pages.resources.crumb, pages.resources.path]]} schema={[list]} namespace="resources">
+<BaseLayout title={pages.resources.title} description={pages.resources.description} image="og/resources.jpg" schemaType={pages.resources.type} crumbs={[[pages.resources.crumb, pages.resources.path]]} schema={[list]} namespace="resources">
   <section class="section rs rs-top" aria-labelledby="rs-title">
     <div class="rs-inner">
       <header class="rs-head" data-reveal-group>
