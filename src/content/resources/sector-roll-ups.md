@@ -1,5 +1,5 @@
 ---
-title: "Sector roll-ups: spotting pressure before it spreads across mandates."
+title: "Sector roll-ups: spotting pressure before it spreads across mandates"
 summary: "One sector view across every mandate, so pressure in one place is seen in all of them."
 audience: Asset managers
 minutes: 5

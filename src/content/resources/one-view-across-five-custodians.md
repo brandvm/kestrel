@@ -1,5 +1,5 @@
 ---
-title: "One view across five custodians."
+title: "One view across five custodians"
 summary: "Why scattered statements hide concentration, and what a single view changes."
 audience: Family offices
 minutes: 4

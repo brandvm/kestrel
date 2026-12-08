@@ -1,5 +1,5 @@
 ---
-title: "Rate shocks: which holdings really move with yields."
+title: "Rate shocks: which holdings really move with yields"
 summary: "Rate sensitivity hides in places a bond screen never shows. Here is how to find it."
 audience: All teams
 minutes: 5

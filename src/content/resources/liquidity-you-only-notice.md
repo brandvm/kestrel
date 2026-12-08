@@ -1,5 +1,5 @@
 ---
-title: "Liquidity you only notice when you need it."
+title: "Liquidity you only notice when you need it"
 summary: "Days-to-exit as a daily habit, not a crisis calculation."
 audience: Hedge funds
 minutes: 5

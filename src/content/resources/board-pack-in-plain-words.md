@@ -1,5 +1,5 @@
 ---
-title: "Writing a board pack in plain words."
+title: "Writing a board pack in plain words"
 summary: "Turning a risk dashboard into three paragraphs a board will actually read."
 audience: Asset managers
 minutes: 6

@@ -10,7 +10,7 @@ const pick = (f: string) => f === 'All' ? all.filter((e) => e.data.featured).sli
 <section class="section rs sv sv-notes" aria-labelledby="sv-notes-title" data-notes>
   <div class="rs-inner">
     <header class="sv-notes-head" data-reveal-group>
-      <div><p class="label-text text-accent sv-eyebrow" data-reveal>Field notes</p><h2 class="sv-h2" id="sv-notes-title" data-reveal="lines">Reading for people who <br />answer for the risk.</h2></div>
+      <div><p class="label-text text-accent sv-eyebrow" data-reveal>Field notes</p><h2 class="sv-h2" id="sv-notes-title" data-reveal="lines">Reading for people who <br />answer for the risk</h2></div>
       <div class="rs-filters" role="group" aria-label="Filter by audience" data-reveal>{filters.map((f, i) => <button type="button" class="rs-filter" aria-pressed={i ? 'false' : 'true'} data-note-filter>{f}</button>)}</div>
     </header>
     {filters.map((f, i) => <div class="sv-notes-panel" hidden={i > 0} data-note-panel><ResourceFeature entries={pick(f)} /></div>)}

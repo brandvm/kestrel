@@ -1,5 +1,5 @@
 ---
-title: "How crowded is your long book? A field guide to positioning risk."
+title: "How crowded is your long book? A field guide to positioning risk"
 summary: "See crowding early, measure it simply and act before it becomes a headline."
 audience: Hedge funds
 minutes: 6

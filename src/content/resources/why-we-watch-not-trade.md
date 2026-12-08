@@ -1,5 +1,5 @@
 ---
-title: "Why we built Kestrel to watch, not to trade."
+title: "Why we built Kestrel to watch, not to trade"
 summary: "The early warning is ours. The decision stays with the people who answer for it."
 audience: All teams
 minutes: 3

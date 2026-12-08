@@ -1,5 +1,5 @@
 ---
-title: "What “we knew” looks like in an audit."
+title: "What “we knew” looks like in an audit"
 summary: "A logged trail of signals, scores and alerts turns a hard question into a short answer."
 audience: Banks
 minutes: 7

@@ -3,7 +3,7 @@
 
 export const platform = {
   eyebrow: 'PLATFORM',
-  title: 'One view of every risk you hold.',
+  title: 'One view of every risk you hold',
   body: 'Kestrel scores each holding against prices, news, credit and macro signals, then rolls it up by sector so you see where pressure is building.',
   points: [
     { title: 'Live risk scores', body: 'Every holding scored 0–100 and refreshed as signals arrive.' },
@@ -14,7 +14,7 @@ export const platform = {
 
 export const solutions = {
   eyebrow: 'SOLUTIONS',
-  title: 'Built for the people who answer for the portfolio.',
+  title: 'Built for the people who answer for the portfolio',
   body: 'Pick who you are. Each team gets the same live scores and alerts, tuned to the questions it has to answer.',
   cover: { label: 'One risk view', stat: '4 teams', note: 'Open a pill to see how each one uses Kestrel.' },
   items: [
@@ -27,7 +27,7 @@ export const solutions = {
 
 export const company = {
   eyebrow: 'COMPANY',
-  title: 'We build the early warning, not the trade.',
+  title: 'We build the early warning, not the trade',
   body: 'Kestrel is named after the bird that hovers still and spots the smallest movement below. We make tools that help investors see threats sooner, and leave the decisions to them.',
   facts: [
     { value: '1,284', label: 'signals scanned per portfolio, daily' },
@@ -38,7 +38,7 @@ export const company = {
 
 export const demo = {
   eyebrow: 'GET FREE DEMO',
-  title: 'Stay one move ahead.',
+  title: 'Stay one move ahead',
   body: "Book a live demo. We'll connect a sample of your holdings, show your risk score and walk you through the alerts Kestrel would send today.",
   cta: { label: 'Get my risk check', href: 'mailto:hello@kestrel.ai?subject=Kestrel%20risk%20check' },
 };
@@ -46,25 +46,25 @@ export const demo = {
 /** #features — "What you get" (Figma 31:2463). One pinned visual, three items scrubbed by scroll. */
 export const features = {
   eyebrow: 'WHAT YOU GET',
-  title: 'Clarity, before the market reacts.',
+  title: 'Clarity, before the market reacts',
   primary: { label: 'Book a Demo', href: '#demo' },
   secondary: { label: 'Explore Platform', href: '#platform' },
   items: [
     {
       id: 'risk',
-      title: 'Risk score.',
+      title: 'Risk score',
       body: 'One number for every holding, updated live. Kestrel rates each stock, bond and fund from 0 to 100 based on price swings, news and market conditions, so you see at a glance what is safe and what needs attention.',
       image: 'images/features/risk.webp',
     },
     {
       id: 'alerts',
-      title: 'Early alerts.',
+      title: 'Early alerts',
       body: 'Kestrel watches volatility, credit spreads and sector moves around the clock, and tells you the moment a holding drifts outside its normal range, with the reason and the positions it touches.',
       image: 'images/features/alerts.webp',
     },
     {
       id: 'insights',
-      title: 'Insights.',
+      title: 'Insights',
       body: 'Ask why a score moved and get a plain answer: what changed, which holdings drove it, and what a further drop would cost you. Then act on it in one tap.',
       image: 'images/features/insights.webp',
     },

@@ -1,5 +1,5 @@
 ---
-title: "Explaining risk to a family board, without the jargon."
+title: "Explaining risk to a family board, without the jargon"
 summary: "Plain words for a board that wants to understand, not be impressed."
 audience: Family offices
 minutes: 4

@@ -1,6 +1,6 @@
 /** Footer copy (Figma 31:2632 "Footer / Desktop"). */
 export const footer = {
-  headline: ['AI risk intelligence.', 'For modern investors.'],
+  headline: ['AI risk intelligence', 'For modern investors'],
   tagline: ['Watch the market.', 'Protect what you own.'],
   columns: [
     { title: 'Platform', links: [['Risk score', 'platform#risk-score'], ['Early alerts', 'platform#early-alerts'], ['AI insights', 'platform#ai-insights'], ['Integrations', 'integrations']] },
