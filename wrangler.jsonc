@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // Static site on Cloudflare Workers (static assets only, no server code).
   "name": "kestrel",
+  "account_id": "ce645e22953cc9c203c64fe0f2bada66",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
