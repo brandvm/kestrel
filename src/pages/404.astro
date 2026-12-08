@@ -1,12 +1,13 @@
 ---
 /** Page not found. GitHub Pages serves this for any unknown address. Kept out of search results. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pages } from '@/data/seo';
 import Button from '@/components/ui/Button.astro';
 import { Image } from 'astro:assets';
 import landscape from '@/assets/images/footer-landscape.webp';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-<BaseLayout title="Page not found · Kestrel" description="This page doesn't exist." namespace="notfound" noindex>
+<BaseLayout title={pages.notFound.title} description={pages.notFound.description} namespace="notfound" noindex>
   <section class="nf" aria-labelledby="nf-title">
     <div class="nf-window">
       <Image class="nf-img" src={landscape} alt="" widths={[900, 1440, 1912]} sizes="100vw" loading="eager" quality={88} />

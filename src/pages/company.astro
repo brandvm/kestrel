@@ -1,6 +1,7 @@
 ---
 /** Company page — Figma 124:10023. Ends on the site's shared demo scene, which turns into the footer (as on home). */
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pages } from '@/data/seo';
 import CompanyHero from '@/components/company/CompanyHero.astro';
 import CompanyMark from '@/components/company/CompanyMark.astro';
 import CompanyHabits from '@/components/company/CompanyHabits.astro';
@@ -9,7 +10,7 @@ import CompanyValues from '@/components/company/CompanyValues.astro';
 import HomeDemo from '@/components/sections/HomeDemo.astro';
 import '@/styles/company.css';
 ---
-<BaseLayout title="Company · Kestrel" description="Named after the bird that holds still in the wind. Kestrel builds the early warning, not the trade, for the people who answer for other people's money." namespace="company" footer={false}>
+<BaseLayout title={pages.company.title} description={pages.company.description} schemaType={pages.company.type} crumbs={[[pages.company.crumb, pages.company.path]]} namespace="company" footer={false}>
   <CompanyHero />
   <CompanyMark />
   <CompanyHabits />

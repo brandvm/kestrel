@@ -7,17 +7,67 @@
 import '@fontsource-variable/inter';
 import '@/styles/global.css';
 import { site } from '@/data/site';
+import { brand, type SchemaPageType } from '@/data/seo';
 import GNav from '@/components/global/GNav.astro';
 import GFooter from '@/components/global/GFooter.astro';
 
 /** footer: false when the page renders the footer itself (home: inside the #demo window). */
-interface Props { title?: string; description?: string; namespace?: string; footer?: boolean; nav?: boolean; image?: string; noindex?: boolean }
+interface Props {
+  title?: string; description?: string; namespace?: string; footer?: boolean; nav?: boolean; image?: string; noindex?: boolean;
+  /** schema.org type of this page (src/data/seo.ts). */
+  schemaType?: SchemaPageType;
+  /** Breadcrumb trail after Home, as [name, route relative to the site base]. Home has none. */
+  crumbs?: [string, string][];
+  /** Extra schema.org nodes for this page (an Article, the product …), added to the same graph. */
+  schema?: Record<string, unknown>[];
+}
 // Sub-pages (/platform/ …) need base-absolute asset paths; BASE_URL may lack its trailing slash.
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const { title = site.title, description = site.description, namespace = 'home', footer = true, nav = true, image, noindex = false } = Astro.props;
+const { title = site.title, description = site.description, namespace = 'home', footer = true, nav = true, image, noindex = false, schemaType = 'WebPage', crumbs = [], schema = [] } = Astro.props;
 // Link previews (Slack, LinkedIn, iMessage …) need absolute URLs.
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const shareImage = new URL(image ?? `${base}og-image.jpg`, Astro.site).href;
+
+// Structured data (schema.org JSON-LD), one graph per page. Site-wide: the company and the website. Per page: the
+// page itself, its breadcrumb trail, and whatever the page adds (an Article, the Kestrel product …).
+const abs = (path: string) => new URL(`${base}${path}`, Astro.site).href;
+const siteUrl = abs('');
+const orgId = `${siteUrl}#organization`;
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: brand.name,
+    alternateName: brand.product,
+    url: siteUrl,
+    logo: { '@type': 'ImageObject', url: abs('apple-touch-icon.png'), width: 180, height: 180 },
+    image: abs('og-image.jpg'),
+    description: site.description,
+  },
+  { '@type': 'WebSite', '@id': `${siteUrl}#website`, name: brand.name, alternateName: brand.product, url: siteUrl, inLanguage: 'en', publisher: { '@id': orgId } },
+];
+if (!noindex) {
+  const trail: [string, string][] = crumbs.length ? [['Home', ''], ...crumbs] : [];
+  graph.push({
+    '@type': schemaType,
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${siteUrl}#website` },
+    about: { '@id': orgId },
+    primaryImageOfPage: { '@type': 'ImageObject', url: shareImage },
+    ...(trail.length ? { breadcrumb: { '@id': `${pageUrl}#breadcrumb` } } : {}),
+  });
+  if (trail.length) graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
+    itemListElement: trail.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path ? `${path}/` : '') })),
+  });
+  graph.push(...schema);
+}
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en" class="is-loading">
@@ -33,7 +83,7 @@ const shareImage = new URL(image ?? `${base}og-image.jpg`, Astro.site).href;
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <meta name="theme-color" content="#f3ddd4" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:site_name" content={brand.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={pageUrl} />
@@ -42,6 +92,7 @@ const shareImage = new URL(image ?? `${base}og-image.jpg`, Astro.site).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImage} />
+    <script type="application/ld+json" set:html={jsonLd} />
     <link rel="preload" href={`${base}fonts/BDOGrotesk-VF.woff2`} as="font" type="font/woff2" crossorigin />
     <!-- Fallback: never keep the page locked if the bundle fails to boot. -->
     <script is:inline>document.documentElement.classList.add('has-js'); setTimeout(() => document.documentElement.classList.remove('is-loading'), 3000);</script>

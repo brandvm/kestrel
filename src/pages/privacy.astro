@@ -1,6 +1,7 @@
 ---
 /** Privacy Policy. Linked from the footer. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pages } from '@/data/seo';
 import LegalDoc from '@/components/legal/LegalDoc.astro';
 import { site } from '@/data/site';
 
@@ -21,7 +22,7 @@ const toc = [
 ];
 const email = 'privacy@kestrelrisklabs.com';
 ---
-<BaseLayout title={`Privacy Policy · ${site.name}`} description="How Kestrel Risk Labs handles information on this website and in the Kestrel platform." namespace="legal">
+<BaseLayout title={pages.privacy.title} description={pages.privacy.description} schemaType={pages.privacy.type} crumbs={[[pages.privacy.crumb, pages.privacy.path]]} namespace="legal">
   <LegalDoc title="Privacy Policy" lede="We collect as little as we can, keep it only as long as we need it, and never sell it. Here is exactly what that means." updated="December 8, 2026" toc={toc} contact={email}>
     <section id="scope">
       <h2>Who we are and what this covers</h2>

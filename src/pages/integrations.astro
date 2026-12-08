@@ -1,12 +1,13 @@
 ---
 /** Integrations page — Figma 82:15997 (the same two sections close the Platform page), then the shared demo card. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pages } from '@/data/seo';
 import PlatformIntegrations from '@/components/platform/PlatformIntegrations.astro';
 import PlatformSecurity from '@/components/platform/PlatformSecurity.astro';
 import Promo from '@/components/resources/Promo.astro';
 import '@/styles/resources.css';
 ---
-<BaseLayout title="Integrations · Kestrel" description="Connect brokers and custodians in minutes, or upload holdings as a CSV. Send alerts where your team already works." namespace="integrations">
+<BaseLayout title={pages.integrations.title} description={pages.integrations.description} schemaType={pages.integrations.type} crumbs={[[pages.integrations.crumb, pages.integrations.path]]} namespace="integrations">
   <PlatformIntegrations hero />
   <PlatformSecurity />
   <Promo />

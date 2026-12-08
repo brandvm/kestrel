@@ -3,6 +3,7 @@
 import { Image, getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pages, brand, articleTitle } from '@/data/seo';
 import ResourceCard from '@/components/resources/ResourceCard.astro';
 import Badge from '@/components/resources/Badge.astro';
 import Promo from '@/components/resources/Promo.astro';
@@ -21,8 +22,18 @@ const { Content } = await render(entry);
 const share = (await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const date = d.date?.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+// Article schema. A publish date only when the entry has one; the company is author and publisher.
+const url = new URL(`${base}resources/${entry.id}/`, Astro.site).href;
+const org = { '@id': new URL(`${base}#organization`, Astro.site).href };
+const article = {
+  '@type': 'Article', '@id': `${url}#article`, headline: d.title, description: d.summary, url,
+  image: new URL(share, Astro.site).href, inLanguage: 'en', articleSection: 'Resources', audience: { '@type': 'Audience', audienceType: d.audience },
+  timeRequired: `PT${d.minutes}M`, author: { '@type': 'Organization', name: `${brand.name} research team`, url: new URL(base, Astro.site).href }, publisher: org,
+  mainEntityOfPage: { '@id': `${url}#webpage` },
+  ...(d.date ? { datePublished: d.date.toISOString().slice(0, 10), dateModified: d.date.toISOString().slice(0, 10) } : {}),
+};
 ---
-<BaseLayout title={`${d.title.replace(/\.$/, '')} · Kestrel`} description={d.summary} image={share} namespace="resources">
+<BaseLayout title={articleTitle(d.title)} description={d.summary} image={share} crumbs={[[pages.resources.crumb, pages.resources.path], [d.title, `resources/${entry.id}`]]} schema={[article]} namespace="resources">
   <article class="section rs rs-article">
     <div class="rs-inner">
       <header class="rs-art-head" data-reveal-group>

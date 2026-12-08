@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pages } from '@/data/seo';
 import ResourceCard from '@/components/resources/ResourceCard.astro';
 import ResourceFeature from '@/components/resources/ResourceFeature.astro';
 import Promo from '@/components/resources/Promo.astro';
@@ -12,8 +13,12 @@ const all = (await getCollection('resources')).sort((a, b) => a.data.order - b.d
 const [lead, ...side] = all.filter((e) => e.data.featured).slice(0, 3);
 const filters = ['All', 'Hedge funds', 'Asset managers', 'Family offices', 'Banks'];
 const key = (e: (typeof all)[number]) => `${e.data.title} ${e.data.summary} ${e.data.audience}`.toLowerCase();
+// The articles on this page, in order, for search engines.
+const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const list = { '@type': 'ItemList', '@id': new URL(`${baseUrl}resources/#articles`, Astro.site).href, name: 'Kestrel field notes', numberOfItems: all.length,
+  itemListElement: all.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.data.title, url: new URL(`${baseUrl}resources/${e.id}/`, Astro.site).href })) };
 ---
-<BaseLayout title="Resources · Kestrel" description="Notes on positioning, rates, liquidity and reporting, for the teams who have to explain risk." namespace="resources">
+<BaseLayout title={pages.resources.title} description={pages.resources.description} schemaType={pages.resources.type} crumbs={[[pages.resources.crumb, pages.resources.path]]} schema={[list]} namespace="resources">
   <section class="section rs rs-top" aria-labelledby="rs-title">
     <div class="rs-inner">
       <header class="rs-head" data-reveal-group>

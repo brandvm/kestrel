@@ -2,11 +2,26 @@
 /** Platform page: pinned hero + scroll story (six feature steps, from the user's artifact),
  *  then Integrations and Security (Figma 82:15997). */
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pages } from '@/data/seo';
 import PlatformHero from '@/components/platform/PlatformHero.astro';
 import PlatformIntegrations from '@/components/platform/PlatformIntegrations.astro';
 import PlatformSecurity from '@/components/platform/PlatformSecurity.astro';
+// The product this page describes. No price or rating: those aren't public.
+const product = {
+  '@type': 'SoftwareApplication',
+  '@id': new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}platform/#software`, Astro.site).href,
+  name: 'Kestrel',
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'Portfolio risk monitoring',
+  operatingSystem: 'Web',
+  description: pages.platform.description,
+  url: new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}platform/`, Astro.site).href,
+  publisher: { '@id': new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}#organization`, Astro.site).href },
+  featureList: ['Live risk score for every holding', 'Early alerts with the reason in one sentence', 'Plain-English answers about your portfolio', 'Audit trail of signals, scores and actions', 'Custodian, broker and CSV connections'],
+  audience: { '@type': 'BusinessAudience', audienceType: 'Hedge funds, asset managers, family offices and banks' },
+};
 ---
-<BaseLayout title="Platform · Kestrel" description="Live risk scores, early alerts with reasons and plain-language AI insights for every holding, with integrations and bank-grade security." namespace="platform">
+<BaseLayout title={pages.platform.title} description={pages.platform.description} schemaType={pages.platform.type} crumbs={[[pages.platform.crumb, pages.platform.path]]} schema={[product]} namespace="platform">
   <PlatformHero />
   <PlatformIntegrations />
   <PlatformSecurity />

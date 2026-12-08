@@ -1,8 +1,8 @@
 export const site = {
   name: 'Kestrel',
   legalName: 'Kestrel Risk Labs',   // the company, for copyright and legal lines; name is the product
-  title: 'Kestrel — AI Risk Intelligence',
-  description: 'Kestrel watches every signal across your portfolio, so you see the threat long before the market does.',
+  title: 'Kestrel Risk Labs | AI risk monitoring for investment teams',   // same as pages.home in seo.ts
+  description: 'Kestrel watches prices, news and macro data across every holding and warns your team before a drop reaches the portfolio. Built for funds, family offices and banks.',
   // href is relative to the site base (BASE_URL is prepended in GNav). menu: the mega menu it opens (Figma 63:8281, 63:8364).
   nav: [
     { label: 'Platform', href: 'platform', expandable: true, menu: 'platform' },

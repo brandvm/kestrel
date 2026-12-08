@@ -1,6 +1,7 @@
 ---
 /** Solutions page — Figma 124:9542: hero, audience slider, what teams catch, field notes, demo card. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pages } from '@/data/seo';
 import SolutionsHero from '@/components/solutions/SolutionsHero.astro';
 import SolutionsSlider from '@/components/solutions/SolutionsSlider.astro';
 import SolutionsCatch from '@/components/solutions/SolutionsCatch.astro';
@@ -9,7 +10,7 @@ import Promo from '@/components/resources/Promo.astro';
 import '@/styles/resources.css';
 import '@/styles/solutions.css';
 ---
-<BaseLayout title="Solutions · Kestrel" description="How hedge funds, asset managers, family offices and banks use Kestrel to catch concentration, crowding, rate and liquidity risk early." namespace="solutions">
+<BaseLayout title={pages.solutions.title} description={pages.solutions.description} schemaType={pages.solutions.type} crumbs={[[pages.solutions.crumb, pages.solutions.path]]} namespace="solutions">
   <SolutionsHero />
   <SolutionsSlider />
   <SolutionsCatch />
