@@ -2,6 +2,10 @@
 // served straight from the static assets, which keeps those requests free and unlimited.
 //
 // POST /api/contact  — saves a Book a demo submission to D1 (table demo_requests).
+// email()            — mail to any @kestrelrisklabs.com address (Email Routing catch-all → this Worker)
+//                      is saved to D1 (table inbound_emails) and forwarded to FORWARD_TO when that's set.
+
+import PostalMime from 'postal-mime';
 
 const ROLES = ['Portfolio manager', 'CIO', 'Risk / Compliance', 'Analyst', 'Other'];
 const AUMS = ['<$100M', '$100M–$1B', '$1B–$10B', '$10B+'];
@@ -40,7 +44,44 @@ async function contact(request, env) {
   return json({ ok: true });
 }
 
+const TEXT_LIMIT = 200_000;   // characters of body kept per email; D1 rows must stay well under 2 MB
+
+const stripHtml = (html) => html
+  .replace(/<(style|script)[\s\S]*?<\/\1>/gi, '')
+  .replace(/<br\s*\/?>|<\/(p|div|tr|li|h[1-6])>/gi, '\n')
+  .replace(/<[^>]+>/g, '')
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+  .replace(/\n{3,}/g, '\n\n').trim();
+
+async function receiveEmail(message, env) {
+  const raw = await new Response(message.raw).arrayBuffer();
+  let mail = {};
+  try { mail = await PostalMime.parse(raw); } catch (err) { console.error('email parse failed', err); }
+
+  const forwardTo = (env.FORWARD_TO || '').trim();
+  let forwarded = null;
+  if (forwardTo) {
+    try { await message.forward(forwardTo); forwarded = forwardTo; }
+    catch (err) { console.error('email forward failed', err); }   // still stored below
+  }
+
+  const text = mail.text || (mail.html ? stripHtml(mail.html) : '');
+  const attachments = (mail.attachments || []).map((a) => ({ filename: a.filename || null, mimeType: a.mimeType, size: a.content?.byteLength ?? 0 }));
+  await env.FORMS.prepare(
+    `INSERT INTO inbound_emails (to_address, from_address, from_name, reply_to, subject, sent_at, body_text, attachments, size_bytes, forwarded_to)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  ).bind(
+    message.to, message.from, mail.from?.name || null, mail.replyTo?.[0]?.address || null,
+    (mail.subject || '').slice(0, 1000), mail.date || null, text.slice(0, TEXT_LIMIT),
+    attachments.length ? JSON.stringify(attachments) : null, message.rawSize ?? raw.byteLength, forwarded
+  ).run();
+}
+
 export default {
+  async email(message, env) {
+    await receiveEmail(message, env);
+  },
+
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname === '/api/contact') {

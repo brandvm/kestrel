@@ -29,6 +29,10 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Inbound email: Email Routing on kestrelrisklabs.com sends every address (catch-all) to this Worker,
+  // which stores it in D1 (table inbound_emails). Set FORWARD_TO to also forward each email to an inbox
+  // verified under Email Routing → Destination addresses; empty means store only.
+  "vars": { "FORWARD_TO": "" },
   "routes": [
     { "pattern": "www.kestrelrisklabs.com", "custom_domain": true }
   ],
