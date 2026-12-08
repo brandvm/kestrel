@@ -64,7 +64,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .legal-prose :global(section ul li) { position: relative; padding-left: calc(22 * var(--cu)); }
   .legal-prose :global(section ul li)::before { content: ''; position: absolute; left: calc(4 * var(--cu)); top: 0.72em; width: calc(6 * var(--cu)); height: calc(6 * var(--cu)); border-radius: 50%; background-color: #c9925e; }
   .legal-prose :global(strong) { font-weight: 500; color: var(--_colors---brand--ink); }
-  .legal-prose :global(section a) { color: var(--_colors---brand--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+  .legal-prose :global(section a), .legal-prose :global(section button) { color: var(--_colors---brand--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+  .legal-prose :global(section button) { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
   .legal .legal-sign { margin-top: calc(40 * var(--cu)); padding-top: calc(28 * var(--cu)); border-top: 1px solid #4527241a; font-size: calc(13 * var(--cu)); color: #7c5d5d; }
 
   @media (max-width: 899px) {

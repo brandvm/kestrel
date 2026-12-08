@@ -10,6 +10,7 @@ import { site } from '@/data/site';
 import { brand, type SchemaPageType } from '@/data/seo';
 import GNav from '@/components/global/GNav.astro';
 import GFooter from '@/components/global/GFooter.astro';
+import CookieConsent from '@/components/global/CookieConsent.astro';
 
 /** footer: false when the page renders the footer itself (home: inside the #demo window). */
 interface Props {
@@ -75,13 +76,15 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <html lang="en" class="is-loading">
   <head>
     <meta charset="utf-8" />
-    <!-- Google Tag Manager (GTM-PXK5D5Z2). Consent Mode: analytics and ads storage start denied in the EEA, UK and
-         Switzerland, where no consent banner asks for them yet, and granted elsewhere. -->
+    <!-- Google Tag Manager (GTM-PXK5D5Z2) with Consent Mode. Defaults: analytics storage denied in the EEA, UK and
+         Switzerland and granted elsewhere; ad storage always denied. A choice made in the cookie banner
+         (G | Cookie Consent, kept in localStorage) is replayed here, before the container loads. -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'] });
       gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      try { var cc = localStorage.getItem('kestrel-consent'); if (cc === 'granted' || cc === 'denied') gtag('consent', 'update', { analytics_storage: cc }); } catch (e) {}
       gtag('js', new Date());
       dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     </script>
@@ -127,6 +130,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
         {footer && <GFooter />}
       </div>
     </div>
+    <CookieConsent />
     <!-- Film grain (Osmo "Film Grain Effect", SVG variant): fixed texture over the whole page. -->
     <div class="grain" data-grain-animate="true" aria-hidden="true">
       <svg class="grain__svg"><filter id="grain-filter"><feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="3" seed="2" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter></svg>

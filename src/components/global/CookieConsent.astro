@@ -1,0 +1,81 @@
+---
+/**
+ * G | Cookie Consent — asks once whether Google Analytics may set cookies, then drives Google Consent Mode.
+ * The choice is kept in localStorage ('kestrel-consent': 'granted' | 'denied'); BaseLayout's head script replays it
+ * before Tag Manager loads. Any element with [data-cookie-settings] (footer, Privacy Policy) opens the banner again.
+ */
+import Button from '@/components/ui/Button.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section class="cc" id="cookie-consent" role="dialog" aria-modal="false" aria-labelledby="cc-title" aria-describedby="cc-text" data-component="G | Cookie Consent" hidden>
+  <p class="cc-title" id="cc-title">Cookies, briefly</p>
+  <p class="cc-text" id="cc-text">We’d like to use Google Analytics cookies to count visits and see which pages are read. No advertising, no profiles. You can change your mind any time from the footer. <a href={`${base}privacy/#cookies`}>Privacy Policy</a></p>
+  <div class="cc-actions">
+    <Button variant="outline" type="button" data-consent="denied">Decline</Button>
+    <Button type="button" data-consent="granted">Accept analytics</Button>
+  </div>
+</section>
+
+<style>
+  .cc {
+    position: fixed; left: var(--_spacing---24); bottom: var(--_spacing---24); z-index: 150;
+    width: min(27em, calc(100vw - 2 * var(--_spacing---24)));
+    padding: 1.5em; border-radius: var(--_radius---20);
+    font-size: max(13px, min(1em, 15px));
+    color: var(--_colors-semantic---text--primary);
+    background-color: var(--_colors---brand--blush-soft);
+    box-shadow: 0 0 0 1px var(--_colors---ink-tint--ink-8), 0 1.5em 3em -1em #45272433;
+    transition: opacity var(--_motion---duration) var(--_motion---ease-out), translate var(--_motion---duration) var(--_motion---ease-out);
+  }
+  .cc[hidden] { display: none; }
+  .cc.is-entering { opacity: 0; translate: 0 var(--_motion---shift); }
+  .cc-title {
+    margin: 0; font-family: var(--_typography-role---family--h4); font-weight: var(--_typography-role---weight--h4);
+    font-size: 1.2857em; line-height: var(--_typography-scale---line-height--tight); letter-spacing: var(--_typography-scale---letter-spacing--heading);
+  }
+  .cc-text {
+    margin: 0.6667em 0 0; font-family: var(--_typography-role---family--body);
+    line-height: var(--_typography-role---line-height--body); color: var(--_colors-semantic---text--secondary);
+  }
+  .cc-text a { color: var(--_colors-semantic---text--primary); text-decoration: underline; text-underline-offset: 0.2em; }
+  .cc-actions { display: flex; gap: var(--_spacing---8); margin-top: 1.25em; }
+  .cc-actions :global(.button) { flex: 1; }
+  .cc-actions :global(.button-color) { flex: 1; }
+  @media (max-width: 599px) {
+    .cc { left: var(--_spacing---12); right: var(--_spacing---12); bottom: var(--_spacing---12); width: auto; padding: 1.25em; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cc { transition: none; } }
+</style>
+
+<script>
+  const KEY = 'kestrel-consent';
+  const banner = document.getElementById('cookie-consent');
+  // BaseLayout's head script defines gtag(); Consent Mode only reads the `arguments` objects it pushes, not arrays.
+  const w = window as unknown as { gtag?: (...a: unknown[]) => void; dataLayer?: unknown[] };
+
+  const stored = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+
+  const show = () => {
+    if (!banner) return;
+    banner.hidden = false;
+    banner.classList.add('is-entering');
+    requestAnimationFrame(() => requestAnimationFrame(() => banner.classList.remove('is-entering')));
+  };
+  const hide = () => { if (banner) banner.hidden = true; };
+
+  const choose = (value: 'granted' | 'denied') => {
+    try { localStorage.setItem(KEY, value); } catch { /* private mode: the choice lasts this page only */ }
+    w.gtag?.('consent', 'update', { analytics_storage: value });
+    (w.dataLayer ??= []).push({ event: 'consent_update', analytics_consent: value });
+    hide();
+  };
+
+  banner?.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) =>
+    b.addEventListener('click', () => choose(b.dataset.consent as 'granted' | 'denied')));
+
+  document.addEventListener('click', (e) => {
+    if ((e.target as Element).closest?.('[data-cookie-settings]')) { e.preventDefault(); show(); banner?.querySelector<HTMLElement>('[data-consent="granted"]')?.focus(); }
+  });
+
+  if (!stored()) show();
+</script>
