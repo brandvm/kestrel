@@ -1,0 +1,117 @@
+---
+/** Privacy Policy. Linked from the footer. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LegalDoc from '@/components/legal/LegalDoc.astro';
+import { site } from '@/data/site';
+
+const toc = [
+  { id: 'scope', label: 'Who we are and what this covers' },
+  { id: 'collect', label: 'Information we collect' },
+  { id: 'use', label: 'How we use information' },
+  { id: 'cookies', label: 'Cookies and analytics' },
+  { id: 'sharing', label: 'Sharing and service providers' },
+  { id: 'portfolio', label: 'Portfolio and customer data' },
+  { id: 'retention', label: 'Retention' },
+  { id: 'security', label: 'Security' },
+  { id: 'rights', label: 'Your rights and choices' },
+  { id: 'transfers', label: 'International transfers' },
+  { id: 'children', label: 'Children' },
+  { id: 'changes', label: 'Changes to this policy' },
+  { id: 'contact', label: 'Contact us' },
+];
+const email = 'privacy@kestrelrisklabs.com';
+---
+<BaseLayout title={`Privacy Policy · ${site.name}`} description="How Kestrel Risk Labs handles information on this website and in the Kestrel platform." namespace="legal">
+  <LegalDoc title="Privacy Policy" lede="We collect as little as we can, keep it only as long as we need it, and never sell it. Here is exactly what that means." updated="December 8, 2026" toc={toc} contact={email}>
+    <section id="scope">
+      <h2>Who we are and what this covers</h2>
+      <p>{site.legalName} (“Kestrel”, “we”, “us”) builds Kestrel, a risk intelligence platform for investment teams. This policy explains how we handle personal information when you visit kestrelrisklabs.com (the “Site”) and when your organisation uses the Kestrel platform (the “Service”).</p>
+      <p>Where your organisation has a separate agreement with us, that agreement and its data processing terms take precedence over this policy for data processed through the Service.</p>
+    </section>
+
+    <section id="collect">
+      <h2>Information we collect</h2>
+      <h3>When you browse the Site</h3>
+      <p>The Site does not ask you to create an account, does not use advertising or analytics cookies, and does not build a profile of you. Like any website, our hosting provider receives standard technical information with each request, such as your IP address, browser type and the page requested, and keeps it in short-lived server logs.</p>
+      <h3>When you contact us or request a demo</h3>
+      <p>If you choose to get in touch, we receive what you give us: typically your name, work email, company, role and the approximate size of the assets you manage, along with anything you write in your message.</p>
+      <h3>When your organisation uses the Service</h3>
+      <ul>
+        <li><strong>Account information:</strong> names, work email addresses and roles of the people your organisation invites.</li>
+        <li><strong>Usage information:</strong> sign-in events, settings, and actions taken on alerts, kept so your team has an audit trail.</li>
+        <li><strong>Portfolio data:</strong> holdings and related records your organisation connects or uploads. See <a href="#portfolio">Portfolio and customer data</a>.</li>
+      </ul>
+    </section>
+
+    <section id="use">
+      <h2>How we use information</h2>
+      <ul>
+        <li>To respond to enquiries and arrange the demos you request.</li>
+        <li>To provide, maintain and secure the Service, including risk scores, alerts and reports.</li>
+        <li>To keep an accurate record of actions taken in the Service, so your team can show what it knew and when.</li>
+        <li>To send service messages, such as security notices and changes to these terms.</li>
+        <li>To meet our legal obligations and enforce our agreements.</li>
+      </ul>
+      <p>We do not sell personal information, and we do not use it for third-party advertising. We do not use your organisation’s portfolio data to train models offered to other customers.</p>
+    </section>
+
+    <section id="cookies">
+      <h2>Cookies and analytics</h2>
+      <p>The Site sets no cookies and runs no analytics or tracking scripts. Fonts and images are served from our own domain, so no third party learns which pages you read.</p>
+      <p>The Service uses only the cookies it needs to keep you signed in and to protect your session. These are strictly necessary and cannot be switched off without breaking sign-in.</p>
+    </section>
+
+    <section id="sharing">
+      <h2>Sharing and service providers</h2>
+      <p>We share personal information only with providers that help us run the Site and the Service, under contracts that limit their use of it to the work they do for us. These include hosting and content delivery (Cloudflare), cloud infrastructure, email delivery and customer support tools.</p>
+      <p>We may also disclose information if the law requires it, to protect the rights and safety of our customers or others, or as part of a merger or acquisition, in which case this policy will continue to apply.</p>
+    </section>
+
+    <section id="portfolio">
+      <h2>Portfolio and customer data</h2>
+      <p>Data your organisation brings into the Service belongs to your organisation. We process it on your organisation’s instructions, only to provide the Service, and we act as its processor. Access within Kestrel is limited to the small number of staff who need it to support your account, and every access is logged.</p>
+      <p>When your agreement ends, we delete or return customer data within 30 days, unless the law requires us to keep it longer.</p>
+    </section>
+
+    <section id="retention">
+      <h2>Retention</h2>
+      <ul>
+        <li><strong>Server logs:</strong> up to 30 days.</li>
+        <li><strong>Enquiries and demo requests:</strong> up to 24 months after our last contact, unless you become a customer.</li>
+        <li><strong>Service account and audit records:</strong> for the length of your organisation’s agreement, and then as set out in that agreement.</li>
+      </ul>
+    </section>
+
+    <section id="security">
+      <h2>Security</h2>
+      <p>We encrypt data in transit and at rest, restrict access by role, require multi-factor authentication for staff, and review access regularly. No system is perfectly secure, but we design ours to limit what any single failure can expose, and we will tell affected customers promptly if a breach occurs.</p>
+    </section>
+
+    <section id="rights">
+      <h2>Your rights and choices</h2>
+      <p>Depending on where you live, you may have the right to access, correct, delete or receive a copy of your personal information, and to object to or restrict how we use it. To make a request, write to <a href={`mailto:${email}`}>{email}</a>. We will respond within 30 days and will not treat you differently for exercising your rights.</p>
+      <p>If your information is held in the Service on behalf of your employer, we will pass your request to them and help them answer it.</p>
+      <p>You also have the right to complain to your local data protection authority.</p>
+    </section>
+
+    <section id="transfers">
+      <h2>International transfers</h2>
+      <p>We and our providers may process information outside your country. Where we do, we use recognised safeguards, such as standard contractual clauses, so your information keeps the same level of protection.</p>
+    </section>
+
+    <section id="children">
+      <h2>Children</h2>
+      <p>The Site and the Service are made for professional investors. They are not directed at children, and we do not knowingly collect information from anyone under 16.</p>
+    </section>
+
+    <section id="changes">
+      <h2>Changes to this policy</h2>
+      <p>We may update this policy as the Site and the Service change. We will post the new version here with a new date, and tell customers directly about any material change before it takes effect.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact us</h2>
+      <p>For any question about this policy or your information, write to <a href={`mailto:${email}`}>{email}</a>.</p>
+    </section>
+  </LegalDoc>
+</BaseLayout>

@@ -1,0 +1,74 @@
+---
+/** Legal document (Privacy Policy, Terms of Use). Laid out like a resource article: title block, a sticky
+ *  "On this page" card, and the document itself in the article prose column. The page passes the sections as
+ *  plain markup in the slot: one <section id> with an <h2> per entry in `toc`, so the card can link to them. */
+import '@/styles/resources.css';
+import { site } from '@/data/site';
+
+interface Props {
+  title: string;
+  lede: string;
+  /** Shown as "Last updated …". */
+  updated: string;
+  /** In page order: the id of each <section> in the slot, and its heading. */
+  toc: { id: string; label: string }[];
+  /** Where questions about this document go. */
+  contact: string;
+}
+const { title, lede, updated, toc, contact } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<article class="section rs rs-article legal" aria-labelledby="legal-title">
+  <div class="rs-inner">
+    <header class="rs-art-head" data-reveal-group>
+      <a class="rs-back" href={base} data-reveal>←&nbsp; Back to home</a>
+      <div class="rs-meta" data-reveal><span class="rs-tag">Legal</span><span>Last updated {updated}</span></div>
+      <div class="rs-art-titles"><h1 class="rs-h1 is-article" id="legal-title" data-reveal="lines">{title}</h1><p class="rs-lede" data-reveal>{lede}</p></div>
+    </header>
+    <div class="rs-columns legal-columns">
+      <aside class="rs-facts legal-toc" aria-label="On this page" data-reveal>
+        <p class="rs-facts-label">On this page</p>
+        <ol>{toc.map((t, i) => <li><a href={`#${t.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{t.label}</a></li>)}</ol>
+        <p class="legal-contact">Questions about this document? Write to <a href={`mailto:${contact}`}>{contact}</a>.</p>
+      </aside>
+      <div class="rs-prose legal-prose" data-prose>
+        <slot />
+        <p class="legal-sign">{site.legalName}</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .legal { padding-bottom: calc(140 * var(--cu)); }
+  .legal-columns { margin-top: calc(90 * var(--cu)); }
+
+  .legal-toc ol { display: flex; flex-direction: column; counter-reset: none; }
+  .legal-toc li { border-bottom: 1px solid #45272414; }
+  .legal-toc li:last-child { border-bottom: 0; }
+  .legal-toc a { display: flex; gap: calc(14 * var(--cu)); padding-block: calc(11 * var(--cu)); font-size: calc(13 * var(--cu)); line-height: 1.35; transition: opacity var(--_motion---duration-fast) var(--_motion---ease-out); }
+  .legal-toc a:hover { opacity: 0.6; }
+  .legal-toc a span { flex: none; width: calc(18 * var(--cu)); color: #7c5d5d; font-variant-numeric: tabular-nums; }
+  .legal .legal-contact { margin-top: calc(18 * var(--cu)); padding-top: calc(18 * var(--cu)); border-top: 1px solid #45272414; font-size: calc(12 * var(--cu)); line-height: 1.5; color: #7c5d5d; }
+  .legal .legal-contact a { color: var(--_colors---brand--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+
+  /* The slot's markup: numbered sections, sub-headings, bullet lists and inline links. */
+  .legal-prose { counter-reset: legal; }
+  .legal-prose :global(section) { display: flex; flex-direction: column; gap: calc(18 * var(--cu)); scroll-margin-top: calc(110 * var(--cu)); counter-increment: legal; }
+  .legal-prose :global(section + section) { margin-top: calc(26 * var(--cu)); padding-top: calc(40 * var(--cu)); border-top: 1px solid #4527241a; }
+  .legal-prose :global(h2) { font-family: var(--_typography-role---family--display); font-weight: 400; font-size: calc(30 * var(--cu)); line-height: 1.25; letter-spacing: -0.03em; }
+  .legal-prose :global(h2)::before { content: counter(legal, decimal-leading-zero); display: block; margin-bottom: calc(10 * var(--cu)); font-family: var(--_typography-scale---family--ui); font-size: calc(12 * var(--cu)); letter-spacing: 0.06em; color: #b5574b; }
+  .legal-prose :global(h3) { margin: calc(6 * var(--cu)) 0 0; font-family: var(--_typography-scale---family--ui); font-weight: 500; font-size: calc(16 * var(--cu)); line-height: 1.4; }
+  .legal-prose :global(section p), .legal-prose :global(section li) { font-size: calc(16 * var(--cu)); line-height: 1.65; color: #452724d9; }
+  .legal-prose :global(section ul) { display: flex; flex-direction: column; gap: calc(10 * var(--cu)); }
+  .legal-prose :global(section ul li) { position: relative; padding-left: calc(22 * var(--cu)); }
+  .legal-prose :global(section ul li)::before { content: ''; position: absolute; left: calc(4 * var(--cu)); top: 0.72em; width: calc(6 * var(--cu)); height: calc(6 * var(--cu)); border-radius: 50%; background-color: #c9925e; }
+  .legal-prose :global(strong) { font-weight: 500; color: var(--_colors---brand--ink); }
+  .legal-prose :global(section a) { color: var(--_colors---brand--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+  .legal .legal-sign { margin-top: calc(40 * var(--cu)); padding-top: calc(28 * var(--cu)); border-top: 1px solid #4527241a; font-size: calc(13 * var(--cu)); color: #7c5d5d; }
+
+  @media (max-width: 899px) {
+    .legal { padding-bottom: 5em; }
+    .legal-columns { margin-top: 2.5em; }
+  }
+</style>

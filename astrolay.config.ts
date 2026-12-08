@@ -37,6 +37,7 @@ export default defineConfig({
         SolutionsSlider: {},
         SolutionsCatch: {},
         SolutionsNotes: {},
+        LegalDoc: {},
       },
       markup: true,
     },
@@ -61,6 +62,7 @@ export default defineConfig({
     SolutionsSlider: { file: 'src/components/solutions/SolutionsSlider.astro' },
     SolutionsCatch: { file: 'src/components/solutions/SolutionsCatch.astro' },
     SolutionsNotes: { file: 'src/components/solutions/SolutionsNotes.astro' },
+    LegalDoc: { file: 'src/components/legal/LegalDoc.astro' },
   },
   tokens: {
     files: ['src/styles/global.css', 'src/styles/tokens.css'],

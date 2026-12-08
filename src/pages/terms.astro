@@ -1,0 +1,111 @@
+---
+/** Terms of Use. Linked from the footer. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LegalDoc from '@/components/legal/LegalDoc.astro';
+import { site } from '@/data/site';
+
+const toc = [
+  { id: 'agreement', label: 'Agreement to these terms' },
+  { id: 'service', label: 'The Site and the Service' },
+  { id: 'advice', label: 'Not investment advice' },
+  { id: 'use', label: 'Acceptable use' },
+  { id: 'ip', label: 'Intellectual property' },
+  { id: 'data', label: 'Your data' },
+  { id: 'third-party', label: 'Third-party data and links' },
+  { id: 'warranty', label: 'Disclaimers' },
+  { id: 'liability', label: 'Limitation of liability' },
+  { id: 'indemnity', label: 'Indemnity' },
+  { id: 'termination', label: 'Suspension and termination' },
+  { id: 'law', label: 'Governing law' },
+  { id: 'changes', label: 'Changes to these terms' },
+  { id: 'contact', label: 'Contact us' },
+];
+const email = 'legal@kestrelrisklabs.com';
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<BaseLayout title={`Terms of Use · ${site.name}`} description="The terms that apply when you use the Kestrel Risk Labs website and the Kestrel platform." namespace="legal">
+  <LegalDoc title="Terms of Use" lede="The ground rules for using our website and the Kestrel platform, written to be read, not skimmed past." updated="December 8, 2026" toc={toc} contact={email}>
+    <section id="agreement">
+      <h2>Agreement to these terms</h2>
+      <p>These terms apply to your use of kestrelrisklabs.com (the “Site”) and the Kestrel platform (the “Service”), both provided by {site.legalName} (“Kestrel”, “we”, “us”). By using the Site or the Service, you agree to them. If you use the Service on behalf of an organisation, you confirm that you can bind that organisation to these terms.</p>
+      <p>Where your organisation has signed a separate subscription agreement with us, that agreement governs its use of the Service, and these terms fill any gaps.</p>
+    </section>
+
+    <section id="service">
+      <h2>The Site and the Service</h2>
+      <p>The Site describes Kestrel and lets you contact us. The Service monitors the holdings your organisation connects, produces risk scores, alerts and reports, and keeps a record of the actions your team takes. Access to the Service requires an account set up by us or by your organisation.</p>
+      <p>We improve the Service continually. We may add, change or retire features, and will give customers reasonable notice before removing anything they rely on.</p>
+    </section>
+
+    <section id="advice">
+      <h2>Not investment advice</h2>
+      <p>Kestrel is an early-warning tool. Scores, alerts, summaries and suggested next steps are information to support your own judgement. They are not investment, legal, tax or accounting advice, and they are not a recommendation to buy, sell or hold any security.</p>
+      <p>Markets move in ways no model fully anticipates. Decisions about your portfolio, and responsibility for them, remain with you and your organisation. Our <a href={`${home}resources/why-we-watch-not-trade`}>note on why we watch and don’t trade</a> explains this choice.</p>
+    </section>
+
+    <section id="use">
+      <h2>Acceptable use</h2>
+      <p>You agree not to:</p>
+      <ul>
+        <li>access the Service without authorisation, or share your credentials with anyone else;</li>
+        <li>probe, scan or test the security of the Site or the Service without our written permission;</li>
+        <li>copy, scrape, resell or redistribute the Service or its outputs outside your organisation;</li>
+        <li>reverse engineer the Service, or use it to build a competing product;</li>
+        <li>upload anything you have no right to share, or that contains malicious code;</li>
+        <li>use the Site or the Service in breach of any law or regulation that applies to you.</li>
+      </ul>
+    </section>
+
+    <section id="ip">
+      <h2>Intellectual property</h2>
+      <p>The Site, the Service, the Kestrel name and mark, and all related software, designs and content belong to {site.legalName} or our licensors. We grant you a limited, non-exclusive, non-transferable right to use them as these terms allow. Everything else is reserved.</p>
+      <p>If you send us feedback, we may use it to improve Kestrel without any obligation to you.</p>
+    </section>
+
+    <section id="data">
+      <h2>Your data</h2>
+      <p>Your organisation keeps all rights in the data it brings into the Service. You give us permission to process that data only to provide and support the Service for you. How we handle personal information is set out in our <a href={`${home}privacy`}>Privacy Policy</a>.</p>
+    </section>
+
+    <section id="third-party">
+      <h2>Third-party data and links</h2>
+      <p>The Service draws on market, news and reference data from third-party providers. We choose them with care, but we do not control them and cannot guarantee that their data is complete, accurate or on time. Links to other websites are for convenience; we are not responsible for their content.</p>
+    </section>
+
+    <section id="warranty">
+      <h2>Disclaimers</h2>
+      <p>We work hard to keep the Site and the Service accurate and available. Except where your subscription agreement says otherwise, both are provided “as is” and “as available”, without warranties of any kind, whether express or implied, including fitness for a particular purpose and non-infringement. We do not promise that the Service will be uninterrupted, error-free, or that it will detect every risk.</p>
+    </section>
+
+    <section id="liability">
+      <h2>Limitation of liability</h2>
+      <p>To the fullest extent the law allows, Kestrel will not be liable for any indirect, incidental, special or consequential loss, or for any loss of profits, revenue, data or investment value, arising from your use of the Site or the Service or from decisions made using them.</p>
+      <p>Our total liability for any claim relating to the Site or the Service is limited to the amount your organisation paid us for the Service in the twelve months before the claim arose, or one hundred US dollars if you have not paid us anything. Nothing in these terms limits liability that cannot be limited by law.</p>
+    </section>
+
+    <section id="indemnity">
+      <h2>Indemnity</h2>
+      <p>You agree to cover Kestrel against claims and costs arising from your breach of these terms or your misuse of the Site or the Service.</p>
+    </section>
+
+    <section id="termination">
+      <h2>Suspension and termination</h2>
+      <p>We may suspend or end access to the Service if these terms are seriously breached, or if we must do so to protect the Service, other customers or to comply with the law. Where we can, we will warn you first and give you the chance to put things right. Sections that by their nature should survive, such as intellectual property, disclaimers and limitation of liability, continue after access ends.</p>
+    </section>
+
+    <section id="law">
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of the Province of Ontario and the federal laws of Canada that apply there. The courts of Toronto, Ontario have exclusive jurisdiction over any dispute, unless your subscription agreement provides otherwise.</p>
+    </section>
+
+    <section id="changes">
+      <h2>Changes to these terms</h2>
+      <p>We may update these terms from time to time. We will post the new version here with a new date and, for material changes, tell customers directly before they take effect. Continuing to use the Site or the Service after that means you accept the updated terms.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact us</h2>
+      <p>Questions about these terms can be sent to <a href={`mailto:${email}`}>{email}</a>.</p>
+    </section>
+  </LegalDoc>
+</BaseLayout>

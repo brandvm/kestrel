@@ -6,7 +6,7 @@ export const footer = {
     { title: 'Platform', links: [['Risk score', 'platform#risk-score'], ['Early alerts', 'platform#early-alerts'], ['AI insights', 'platform#ai-insights'], ['Integrations', 'integrations']] },
     { title: 'Solutions', links: [['Hedge funds', 'solutions#hedge-funds'], ['Asset managers', 'solutions#asset-managers'], ['Family offices', 'solutions#family-offices'], ['Banks', 'solutions#banks']] },
     { title: 'Resources', links: [['Blog', 'resources'], ['Docs', '#'], ['Changelog', '#'], ['Book a demo', 'contact']] },
-    { title: 'Company', links: [['About', 'company'], ['Security', 'platform#security'], ['Privacy', '#'], ['Terms', '#']] },
+    { title: 'Company', links: [['About', 'company'], ['Security', 'platform#security'], ['Privacy', 'privacy'], ['Terms', 'terms']] },
   ],
   social: [
     { label: 'Instagram', icon: 'images/footer/instagram.svg', href: '#' },

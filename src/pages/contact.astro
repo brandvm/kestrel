@@ -15,10 +15,14 @@ import { site } from '@/data/site';
 </BaseLayout>
 
 <style>
-  /* Figma 146:4504 (Mari): two separate cards on white, 12px frame and gap. The height is fixed (866px);
-     on wider screens only the two cards get wider. */
+  /* Figma 146:4504 (Mari): two separate cards on white, 12px frame and gap, drawn at 14px in a 1440 × 890 frame.
+     On bigger screens the cards fill the window's height and everything scales up with the tighter of its width
+     or height (never below the design size), so large displays don't get a small island with empty bands. */
   .contact { min-height: 100vh; min-height: 100svh; padding: 12px; display: flex; align-items: center; background-color: #fff; }
-  .contact-window { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; height: 866px; font-size: 14px; }
+  .contact-window { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; 
+    font-size: max(14px, min(100vw / 1440 * 14, (100svh - 24px) / 866 * 14));
+    height: max(100svh - 24px, 61.857em);   /* 866px at the design size */
+  }
   .contact-window > :global(*) { border-radius: 24px; }
   .contact-window > :global(.contact-side) { background-color: var(--_colors---brand--blush-soft); }
   @media (max-width: 899px) { .contact { align-items: flex-start; } .contact-window { grid-template-columns: minmax(0, 1fr); height: auto; } }
