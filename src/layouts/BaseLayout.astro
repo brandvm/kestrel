@@ -75,6 +75,17 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <html lang="en" class="is-loading">
   <head>
     <meta charset="utf-8" />
+    <!-- Google Tag Manager (GTM-PXK5D5Z2). Consent Mode: analytics and ads storage start denied in the EEA, UK and
+         Switzerland, where no consent banner asks for them yet, and granted elsewhere. -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'] });
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date());
+      dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    </script>
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-PXK5D5Z2"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -104,6 +115,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <script is:inline>document.documentElement.classList.add('has-js'); setTimeout(() => document.documentElement.classList.remove('is-loading'), 3000);</script>
   </head>
   <body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PXK5D5Z2" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
     <div class="g-components" aria-hidden="true" data-component="G | Components"></div>
     <div class="g-page-w" data-component="G | Page W" data-barba="wrapper">
       <a class="skip-link" href="#main">Skip to content</a>
