@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// Hosted on Cloudflare (wrangler.jsonc, deployed by .github/workflows/deploy.yml) at the domain root. SITE_URL sets the absolute origin used for
+// Hosted on Cloudflare (wrangler.jsonc, built and deployed by Cloudflare Workers Builds on push to main) at the domain root. SITE_URL sets the absolute origin used for
 // canonical, Open Graph and sitemap URLs. PAGES_BASE is kept for a sub-path build (the old GitHub Pages
 // deploy used /kestrel); asset paths in markup are relative (images/…), so they work under either base.
 const base = process.env.PAGES_BASE ?? '/';
