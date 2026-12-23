@@ -19,7 +19,9 @@ import { story } from '@/data/story';
 <style>
   .section.home-intro { position: absolute; inset: 0; z-index: 4; padding: 0; background-color: transparent; overflow: visible; pointer-events: none; }
   .home-intro-wrapper { position: relative; height: 100%; }
-  .home-intro-beat { position: absolute; inset: 0; display: flex; align-items: center; will-change: transform, opacity; }
+  /* Hidden until the scroll story runs: all three beats sit over the dashboard, and only the story's inline opacity
+     (scripts/story/scroll-story.ts) says which one shows. Opacity only: the story clears its inline visibility. */
+  .home-intro-beat { position: absolute; inset: 0; display: flex; align-items: center; opacity: 0; will-change: transform, opacity; }
   .home-intro-beat.is-left { padding-left: 11.5em; }   /* 184px from the 1380 row = Figma 206 in the 1440 frames */
   .home-intro-beat.is-right { padding-left: 55em; }    /* 880px */
   .home-intro-beat.is-center { justify-content: center; }
